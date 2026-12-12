@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<style>.mascot-deco,.mascot-shadow,.mascot-spark,.mascot-steam,.mascot-confetti,.mascot-dots,.mascot-drop,.mascot-glow,.mascot-puffs,.mascot-puff,.mascot-zzz,.mascot-mark,.mascot-bubbles{display:none!important}</style>
+<defs><filter id="edge" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4.69"/>
+<feComponentTransfer result="grown"><feFuncA type="linear" slope="14" intercept="-1.1"/></feComponentTransfer>
+<feFlood flood-color="#14383b"/><feComposite in2="grown" operator="in"/>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" fill="#ffcb62"/>
+<g filter="url(#edge)"><svg x="31.04" y="27.8" width="445.27" height="445.27" overflow="visible" xmlns="http://www.w3.org/2000/svg" viewBox="14 -5 152 152" class="mascot-svg pose-idle" role="img" aria-label="Sargui">
+    <g stroke="#14383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#63c594" class="mascot-body">
+    
+    <path fill="#63c594" d="M22 78C13 39 44 14 74 31Q92 27 106 31C142 13 171 45 158 80C181 128 9 140 22 78Z"/>
+    <path fill="#fff1b7" stroke="none" d="M23 84 Q89 67 158 84 C163 124 23 128 23 84"/>
+    <g fill="#217469" stroke="none"><path d="M24 50Q47 27 76 48Q40 40 22 72M155 51Q133 27 104 48Q141 40 158 72"/>
+    <circle cx="89" cy="47" r="5"/><circle cx="79" cy="40" r="3"/><circle cx="100" cy="39" r="3"/></g>
+    <g class="mascot-eyes" fill="#fffcdf"><ellipse cx="54" cy="64" rx="21" ry="23"/><ellipse cx="126" cy="64" rx="21" ry="23"/>
+    <g class="mascot-pupils" stroke="none"><ellipse cx="56" cy="66" rx="14" ry="17" fill="#14383b"/><circle cx="52" cy="59" r="5" fill="white"/><circle cx="61" cy="72" r="2" fill="#8ae5df"/><ellipse cx="124" cy="66" rx="14" ry="17" fill="#14383b"/><circle cx="120" cy="59" r="5" fill="white"/><circle cx="129" cy="72" r="2" fill="#8ae5df"/></g></g>
+    <g stroke="none" fill="#fa9873"><ellipse cx="43" cy="91" rx="10" ry="5"/><ellipse cx="137" cy="91" rx="10" ry="5"/></g>
+    <path d="M84 79h.5M96 79h.5"/><g class="mascot-mouth"><path fill="none" d="M72 92q18 14 36 0"/></g></g></svg></g>
+</svg>

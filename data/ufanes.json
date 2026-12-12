@@ -1,0 +1,74 @@
+{
+  "id": "ufanes",
+  "name": "Ses Fonts Ufanes",
+  "town": "Campanet",
+  "km": 2.9,
+  "minutes": "40–60",
+  "arrival": "Ermita de Sant Miquel",
+  "pin": [39.793156, 2.963417],
+  "entrance": "Gabellí Petit",
+  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes",
+  "checked": null,
+  "stamp": "springs",
+  "access": {
+    "es": "La finca no tiene aparcamiento propio. Aparcad solo donde esté permitido y buscad la entrada de la finca cerca de la ermita.",
+    "ca": "La finca no té aparcament propi. Aparcau només on estigui permès i cercau l’entrada de la finca a prop de l’ermita.",
+    "en": "The estate has no dedicated car park. Park only where permitted and look for the estate gate near the chapel."
+  },
+  "steps": [
+    [
+      "gate",
+      { "es": "Entrada de Gabellí Petit", "ca": "Entrada de Gabellí Petit", "en": "Gabellí Petit gate" },
+      {
+        "es": "Entrad por la barrera de la finca y seguid el camino junto al torrente y los campos.",
+        "ca": "Entrau per la barrera de la finca i seguiu el camí devora el torrent i els camps.",
+        "en": "Go through the estate gate and follow the track beside the streambed and fields."
+      }
+    ],
+    [
+      "fork",
+      { "es": "La bifurcación", "ca": "La bifurcació", "en": "The fork" },
+      {
+        "es": "Buscad las señales hacia el encinar. Seguid las indicaciones de la finca en el cruce.",
+        "ca": "Cercau els senyals cap a l’alzinar. Seguiu les indicacions de la finca a la cruïlla.",
+        "en": "Look for signs to the holm oak woods. Follow the directions posted at the junction."
+      }
+    ],
+    [
+      "centre",
+      { "es": "Centro de interpretación", "ca": "Centre d’interpretació", "en": "Interpretation centre" },
+      {
+        "es": "Buscad el edificio de piedra. Si os apetece, tomad el desvío señalizado al talayot y al torrent de Biniatró.",
+        "ca": "Cercau l’edifici de pedra. Si vos ve de gust, agafau el desviament senyalitzat cap al talaiot i el torrent de Biniatró.",
+        "en": "Look for the stone building. The signed side trip to the talayot and Torrent de Biniatró is optional."
+      }
+    ],
+    [
+      "springs",
+      { "es": "Ses Fonts Ufanes", "ca": "Ses Fonts Ufanes", "en": "Ses Fonts Ufanes" },
+      {
+        "es": "Buscad las fuentes entre las encinas. El agua solo brota a veces. ¡Aunque estén secas, el sello es vuestro!",
+        "ca": "Cercau les fonts entre les alzines. L’aigua només brolla de vegades. Encara que estiguin eixutes, el segell és vostre!",
+        "en": "Look for the springs among the oaks. They only flow sometimes. Even if the rocks are dry, you’ve earned the stamp!"
+      }
+    ],
+    [
+      "woods",
+      { "es": "Vuelta por el encinar", "ca": "Tornada per l’alzinar", "en": "Back through the woods" },
+      {
+        "es": "Seguid el circuito señalizado al salir del bosque. ¿Veis los algarrobos al abrirse el paisaje?",
+        "ca": "Seguiu el circuit senyalitzat en sortir del bosc. Veis els garrovers quan s’obre el paisatge?",
+        "en": "Follow the marked loop out of the woods. Can you spot the carob trees as the landscape opens up?"
+      }
+    ],
+    [
+      "return",
+      { "es": "De nuevo en la entrada", "ca": "De nou a l’entrada", "en": "Back at the gate" },
+      {
+        "es": "Retomad el camino de entrada hasta la barrera de Gabellí Petit. ¿Qué os gustaría dibujar?",
+        "ca": "Tornau pel camí d’entrada fins a la barrera de Gabellí Petit. Què vos agradaria dibuixar?",
+        "en": "Rejoin the approach path and return to the Gabellí Petit gate. What would you like to draw?"
+      }
+    ]
+  ]
+}

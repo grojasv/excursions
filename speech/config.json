@@ -1,0 +1,9 @@
+{
+ "langs":["es","ca","en"],
+ "provider":"piper",
+ "voices":{
+  "es":{"voice":"es_ES-davefx-medium"},
+  "ca":{"voice":"ca_ES-upc_pau-x_low"},
+  "en":{"provider":"kokoro","voice":"am_michael"}
+ }
+}

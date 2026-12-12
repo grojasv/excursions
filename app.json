@@ -1,0 +1,68 @@
+{
+  "id": "excursions",
+  "name": "Excursions",
+  "mascot": "Sargui",
+  "short": "Excursió",
+  "pitch": "Explore Mallorca together and turn family walks into a scrapbook of stamps, photos and drawings.",
+  "description": "Descubre Mallorca en familia con Sargui y guarda sellos, fotos y dibujos de cada excursión.",
+  "langs": [
+    "ca",
+    "es",
+    "en"
+  ],
+  "lang": "es",
+  "colors": {
+    "light": "#fbf7eb",
+    "dark": "#122a24",
+    "theme": "#185540",
+    "og": "#185540",
+    "ogInk": "#fff7df",
+    "icon": "#ffcb62",
+    "ink": "#14383b"
+  },
+  "subdomain": "excursions",
+  "url": "https://excursions.rvlabs.app/",
+  "repo": "https://github.com/grojasv/excursions",
+  "birthday": "12-12",
+  "shelf": {
+    "blurb": "Explore Mallorca together and turn family walks into a scrapbook of stamps, photos and drawings."
+  },
+  "costume": {
+    "into": ".mascot-body",
+    "ink": "#14383b",
+    "stroke": 4,
+    "head": {
+      "x": 90,
+      "y": 30,
+      "w": 80,
+      "tilt": -4
+    },
+    "eyes": {
+      "x": 90,
+      "y": 64,
+      "w": 114
+    },
+    "hand": {
+      "x": 145,
+      "y": 135,
+      "w": 40,
+      "tilt": 8
+    },
+    "poses": {
+      "cheer": {
+        "hand": {
+          "x": 163,
+          "y": 106,
+          "tilt": 12
+        }
+      }
+    }
+  },
+  "sound": {
+    "timbre": "soft",
+    "jingle": {
+      "notes": "D5:0.5 A5:0.5 B5:0.25 A5:0.25 D6:1",
+      "tempo": 170
+    }
+  }
+}

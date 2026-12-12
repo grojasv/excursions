@@ -1,0 +1,6 @@
+{
+ "hello":{"es":["¡Soy Sargui! ¿Vamos de excursión?"],"ca":["Som en Sargui! Anam d’excursió?"],"en":["I’m Sargui! Ready for a walk?"]},
+ "poke":{"es":["¿Cuántas hojas distintas puedes encontrar?","¿Oyes el agua entre las piedras?"],"ca":["Quantes fulles diferents pots trobar?","Sents l’aigua entre les pedres?"],"en":["How many different leaves can you spot?","Can you hear water between the rocks?"]},
+ "secret":{"es":["¡Mi cola sabe dibujar espirales!"],"ca":["La meva coa sap dibuixar espirals!"],"en":["My tail can draw spirals!"]},
+ "stamp":{"es":["¡Un sello para vuestro cuaderno!"],"ca":["Un segell per al vostre quadern!"],"en":["A stamp for your scrapbook!"]}
+}

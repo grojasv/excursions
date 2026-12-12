@@ -1,0 +1,288 @@
+/* RV Labs kit: the few styles the kit's own pieces need. Load it before the app's stylesheet, so the app can restyle anything:
+ *   <link rel="stylesheet" href="kit/kit.css">
+ * Every colour and size is a custom property with a fallback: first the kit's (--kit-*), then the token most RV Labs apps
+ * already have (--ink, --card, --edge, --muted, --brand), then a value that works with no app token at all, light or dark:
+ * the system colours Canvas and CanvasText (they follow color-scheme), currentColor, or a fixed accent. Text inside a kit
+ * surface inherits the surface's colour instead of naming --ink again. An app sets --kit-* only where its own tokens differ:
+ *   --kit-ink, --kit-card, --kit-edge, --kit-muted, --kit-accent, --kit-on-accent, --kit-danger, --kit-radius, --kit-shadow, --kit-font
+ */
+
+/* ---------- the sheet (Kit.sheet: What's new, More, Your data) ---------- */
+.kit-sheet {
+  width: min(560px, 100vw); max-width: 100vw; max-height: min(86dvh, 720px); margin: auto auto 0; padding: 0; border: 0;
+  border-radius: var(--kit-radius, 18px) var(--kit-radius, 18px) 0 0; overflow: auto;
+  background: var(--kit-card, var(--card, Canvas)); color: var(--kit-ink, var(--ink, CanvasText)); font: inherit; font-family: var(--kit-font, inherit);
+  border-top: 2.5px solid var(--kit-edge, var(--edge, currentColor)); box-shadow: 0 -8px 30px rgb(0 0 0 / 22%);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.kit-sheet::backdrop { background: rgb(10 10 30 / 45%); }
+.kit-sheet[open] { animation: kit-sheet-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.05); }
+.kit-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px;
+  background: inherit; border-bottom: 1.5px dashed var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 55%, transparent))); }
+.kit-sheet-head h2 { flex: 1; margin: 0; font-size: 1.2rem; line-height: 1.2; }
+.kit-sheet-x { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid currentColor; background: none; color: inherit; font: inherit; font-size: 1rem; cursor: pointer; }
+.kit-sheet-body { padding: 10px 16px 18px; overflow-wrap: anywhere; }
+.kit-sheet .news { padding: 0; }
+
+/* ---------- What's new (kit/news.js): its own item class, so an app's .card never changes it by accident ---------- */
+.kit-news { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.kit-news-item { display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 12px 14px; border-radius: var(--kit-radius, 16px);
+  background: var(--kit-card, var(--card, Canvas)); color: var(--kit-ink, var(--ink, CanvasText)); border: 2px solid var(--kit-edge, var(--edge, currentColor)); }
+.kit-news-item .news-emoji { font-size: 1.6rem; line-height: 1; }
+.kit-news-item small { font-weight: 800; color: var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 70%, transparent))); }
+.kit-news-item p { margin: 2px 0 0; }
+.kit-news-sub { margin: 4px 0 0; color: var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 70%, transparent))); }
+
+/* ---------- the footer line and the More sheet ---------- */
+.kit-ver-name { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.kit-more-btn, .kit-link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.kit-more-sec + .kit-more-sec { margin-top: 16px; padding-top: 12px; border-top: 1.5px dashed var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 55%, transparent))); }
+.kit-more-sec h3 { margin: 4px 0 6px; font-size: 1.05rem; }
+.kit-dot { display: inline-block; flex: none; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--kit-danger, #ff3b6b);
+  margin: 0 0 0 4px; vertical-align: 2px; font-style: normal; }
+/* 1.3.2: a footer separator the line breaks at, left at the end or the start of a line, is hidden (it keeps its width: nothing moves). */
+.kit-sep-cut { visibility: hidden; }
+/* 1.3.2: tap areas of about 44 px for the footer's links and buttons and the install button, without moving or resizing
+ * anything: an invisible box around each one, as big as footer.js measured there is room for (--kit-hit-*, 0 until measured).
+ * :where() keeps these at no specificity, so an app's own rule for the same ::after (a hit area of its own) wins. */
+:where(.kit-ver a, .kit-ver button, .kit-install, .kit-sheet-x) { position: relative; }
+:where(.kit-ver a, .kit-ver button, .kit-install)::after { content: ""; position: absolute; top: calc(-1 * var(--kit-hit-t, 0px)); right: calc(-1 * var(--kit-hit-r, 0px));
+  bottom: calc(-1 * var(--kit-hit-b, 0px)); left: calc(-1 * var(--kit-hit-l, 0px)); }
+/* The sheet's close button: 44 × 44 to tap whatever size it is drawn (36 px in the kit, 40 in some apps); its header has the room. */
+:where(.kit-sheet-x)::after { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)); }
+/* 1.6.1: .kit-tap on any link or button of the app's: a tap of at least 44 × 44 without changing how it looks or where anything sits
+ * (an invisible ::after, centred on it, that grows only where it is smaller than 44 px). For the app's name in the top bar
+ * (<a class="brand kit-tap">), an icon drawn at 32 px, a short text link. Leave 44 px of room around its middle (docs/CONVENTIONS.md § 10).
+ * :where(): no specificity, so the app's own position or ::after on the same element wins (and a tap area of its own stays its). */
+:where(.kit-tap) { position: relative; }
+:where(.kit-tap)::after { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)); }
+
+/* ---------- the language switch (kit/i18n.js L.switcher, 1.5) ----------
+ * The kit owns its shape: CA · ES · EN, every button the same width, 40 px tall and at least 44 px wide, each taking a tap of
+ * 44 × 44 (an invisible ::after; the tap areas never overlap). The app owns only its look, through these tokens (docs/KIT.md):
+ *   --kit-langs-gap          0: one joined pill (default); more than 0: separate buttons that far apart (i18n.js sets kit-langs-joined)
+ *   --kit-langs-radius       corner radius (999px: round)        --kit-langs-edge, --kit-langs-edge-width   the outline (2px)
+ *   --kit-langs-bg, --kit-langs-ink         a button at rest    --kit-langs-on-bg, --kit-langs-on-ink      the current language
+ *   --kit-langs-shadow       the pill's (or each button's) shadow (none)
+ *   --kit-langs-font, --kit-langs-weight, --kit-langs-size, --kit-langs-tracking   the letters (inherit, 800, 0.78rem, normal)
+ *   --kit-langs-ring         the keyboard focus ring (currentColor)
+ * One button's own look (1.6.1), set on that button (.langs > [data-lang="ca"]), any background (a colour, gradients, a flag):
+ *   --kit-lang-bg            that button at rest (else --kit-langs-bg; in a joined pill, else the pill's)
+ *   --kit-lang-on-bg         that button when it is the current language (else --kit-langs-on-bg)
+ * (--kl-bg on a button, which apps used before 1.6.1, still works: it is what --kit-lang-bg replaces.)
+ * The selectors are a little heavier on purpose ([role="group"], [data-lang]): an app's old `.langs button` rules cannot reshape it. */
+.kit-langs {
+  --kl-w: var(--kit-langs-edge-width, 2px);
+  --kl-r: var(--kit-langs-radius, 999px);
+  --kl-edge: var(--kit-langs-edge, var(--kit-edge, var(--edge, currentColor)));
+  --kl-bg: var(--kit-langs-bg, var(--kit-card, var(--card, Canvas)));
+  --kl-ink: var(--kit-langs-ink, var(--kit-ink, var(--ink, CanvasText)));
+  --kl-shadow: var(--kit-langs-shadow, none);
+}
+.kit-langs:empty { display: inline-block; min-inline-size: 136px; min-block-size: 44px; } /* before the script fills it: the top bar keeps its place */
+.kit-langs[role="group"] {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; flex: none;
+  column-gap: var(--kit-langs-gap, 0px); row-gap: 0; inline-size: auto; block-size: auto; min-inline-size: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible;
+}
+.kit-langs[role="group"] > button[data-lang] {
+  position: relative; box-sizing: border-box; display: grid; place-items: center; block-size: 40px; min-block-size: 0; min-inline-size: 44px; max-inline-size: none;
+  margin: 0; padding: 0 6px; appearance: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+  font-family: var(--kit-langs-font, inherit); font-weight: var(--kit-langs-weight, 800); font-size: var(--kit-langs-size, 0.78rem); font-style: normal;
+  letter-spacing: var(--kit-langs-tracking, normal); line-height: 1; text-transform: none;
+  border: var(--kl-w) solid var(--kl-edge); border-radius: var(--kl-r); background: var(--kit-lang-bg, var(--kl-bg)); color: var(--kl-ink); box-shadow: var(--kl-shadow);
+  transform: none; opacity: 1;
+}
+/* 44 × 44 to tap whatever is drawn: grows only where the button is smaller than 44 (in height: 2 px above and below), never sideways
+ * into a neighbour (every button is at least 44 wide). */
+.kit-langs[role="group"] > button[data-lang]::after { content: ""; position: absolute; inset: min(0px, calc(50% - 22px)); border-radius: 0; background: none; }
+.kit-langs[role="group"] > button[data-lang][aria-pressed="true"] { background: var(--kit-lang-on-bg, var(--kit-langs-on-bg, var(--kit-accent, var(--brand, #0000a8)))); color: var(--kit-langs-on-ink, var(--kit-on-accent, var(--on-brand, #fff))); }
+.kit-langs[role="group"] > button[data-lang]:focus-visible { z-index: 1; outline: 2px solid var(--kit-langs-ring, currentColor); outline-offset: 2px; }
+/* One joined pill: the outline, background and shadow are the group's; the buttons inside are flat, the end ones follow its corners. */
+.kit-langs-joined[role="group"] { border: var(--kl-w) solid var(--kl-edge); border-radius: var(--kl-r); background: var(--kl-bg); box-shadow: var(--kl-shadow); }
+.kit-langs-joined[role="group"] > button[data-lang] { border: 0; border-radius: 0; box-shadow: none; }
+.kit-langs-joined[role="group"] > button[data-lang]:not([aria-pressed="true"]) { background: var(--kit-lang-bg, transparent); }
+.kit-langs-joined[role="group"] > button[data-lang]:first-child { border-start-start-radius: max(0px, calc(var(--kl-r) - var(--kl-w))); border-end-start-radius: max(0px, calc(var(--kl-r) - var(--kl-w))); }
+.kit-langs-joined[role="group"] > button[data-lang]:last-child { border-start-end-radius: max(0px, calc(var(--kl-r) - var(--kl-w))); border-end-end-radius: max(0px, calc(var(--kl-r) - var(--kl-w))); }
+.kit-langs-joined[role="group"] > button[data-lang]:focus-visible { outline-offset: -4px; }
+
+/* ---------- the speech bubble (.kit-bubble, 1.5) ----------
+ * One bubble for every app: <p class="kit-bubble" data-tail="left">…</p>. The kit owns its shape: the outline, the tail (joined to the
+ * outline, no seam), where the tail sits, the room it needs, the pop. The app owns its look, through these tokens (docs/KIT.md),
+ * and its place and its letters with plain CSS (margin, flex, width, font-size, font-weight, line-height, text-align):
+ *   data-tail                left | right | top | bottom | none (or no attribute): the side the tail is on
+ *   --kit-tail-at            where the tail's middle is on that side: a length from the top (left, right) or the left (top, bottom),
+ *                            so it stays by the mascot's mouth however many lines the text takes (28px). A percentage (or a
+ *                            calc() with one) only places the tail: the room the kit keeps for it is then the default's (1.6.1)
+ *   --kit-bubble-edge, --kit-bubble-edge-width   the outline (--kit-edge, --edge, currentColor; 2px)
+ *   --kit-bubble-bg          the fill: OPAQUE (--kit-card, --card, Canvas). A see-through one is laid over Canvas, so it looks solid
+ *   --kit-bubble-ink         the letters (--kit-ink, --ink, CanvasText)
+ *   --kit-bubble-radius      the corners (18px)
+ *   --kit-bubble-shadow      a filter: drop-shadow() functions, not box-shadow, so the tail has it too (none).
+ *                            box-shadow: 3px 4px 0 X → drop-shadow(3px 4px 0 X); a soft one: half the blur, no spread
+ *   --kit-bubble-pad-y, --kit-bubble-pad-x       the room round the text, inside the outline (10px, 14px)
+ *   --kit-bubble-font        the font family (inherit)
+ * The tail is two triangles drawn behind the text (::before in the outline's colour, ::after the fill, which covers the outline
+ * where they meet); it is 11 px deep, so leave 12 px or more between the bubble and what it points at. Never style the bubble's border,
+ * background, radius, shadow, padding, filter or overflow, or its ::before and ::after: kit/tools/bubble.mjs fails an app that does. */
+.kit-bubble {
+  --kb-w: var(--kit-bubble-edge-width, 2px);
+  --kb-r: var(--kit-bubble-radius, 18px);
+  --kb-edge: var(--kit-bubble-edge, var(--kit-edge, var(--edge, currentColor)));
+  --kb-bg: var(--kit-bubble-bg, var(--kit-card, var(--card, Canvas)));
+  --kb-depth: 11px;
+  --kb-room: calc(var(--kb-r) + var(--kb-depth) + 1px);          /* a corner to the tail's middle: the tail never runs into a corner */
+  --kb-at: max(var(--kb-room), var(--kit-tail-at, 28px));
+  /* 1.6.1: the same as a plain length, for the side's minimum size: --kb-tail-len is registered as a <length> (below), so a
+   * percentage there (of the bubble, where it places the tail) becomes 28px instead of a share of the bubble's parent. */
+  --kb-tail-len: var(--kit-tail-at, 28px);
+  --kb-at-len: max(var(--kb-room), var(--kb-tail-len));
+  /* The tail's middle along its side, from the inside of the outline (where the tail is placed from): --kit-tail-at is from the outside. */
+  --kb-anchor: clamp(calc(var(--kb-room) - var(--kb-w)), calc(var(--kb-at) - var(--kb-w)), calc(100% + var(--kb-w) - var(--kb-room)));
+}
+@property --kb-tail-len { syntax: "<length>"; inherits: false; initial-value: 28px; }
+:where(.kit-bubble) { position: relative; margin: 0; max-width: 100%; } /* the app places it as it likes (position: absolute too, its own max-width) */
+.kit-bubble[class] {
+  isolation: isolate; box-sizing: border-box; min-width: 0;
+  padding: var(--kit-bubble-pad-y, 10px) var(--kit-bubble-pad-x, 14px);
+  /* The outline is a transparent border over a background in the outline's colour, and the fill is clipped inside it: the outer curve
+   * is drawn in the outline's colour only, so no light hairline shows between it and a hard shadow at the corners. Under the fill,
+   * Canvas: a see-through --kit-bubble-bg still makes an opaque bubble (the tail must cover the outline where they meet). */
+  border: var(--kb-w) solid transparent; border-radius: var(--kb-r); outline-offset: 2px; box-shadow: none;
+  background: linear-gradient(var(--kb-bg), var(--kb-bg)) padding-box, linear-gradient(Canvas, Canvas) padding-box, linear-gradient(var(--kb-edge), var(--kb-edge)) border-box;
+  color: var(--kit-bubble-ink, var(--kit-ink, var(--ink, CanvasText))); font-family: var(--kit-bubble-font, inherit);
+  filter: var(--kit-bubble-shadow, none); overflow: visible; clip-path: none;
+  /* 1.6.1: whole words. break-word, not anywhere: the bubble's smallest width (min-content) is its longest word, never one letter,
+   * so a bubble sized by its text (fit-content, a min-content or auto track, position: absolute) keeps its words; a word breaks only
+   * where it is longer than the room the layout gives (max-width: 100% above keeps such a word from carrying the bubble off it).
+   * min-width stays 0: a row whose mascot does not give way still never runs off the screen (docs/KIT.md, the bubble's room). */
+  overflow-wrap: break-word;
+}
+/* A side with the tail is long enough for it, so a one-line bubble keeps the tail where a three-line one has it. */
+.kit-bubble:is([data-tail="left"], [data-tail="right"])[class] { min-height: calc(var(--kb-at-len) + var(--kb-room)); align-content: center; }
+.kit-bubble:is([data-tail="top"], [data-tail="bottom"])[class] { min-width: min(100%, calc(var(--kb-at-len) + var(--kb-room))); min-height: calc(2 * var(--kb-r)); }
+/* A triangle pointing left with its base on the edge, then turned to the tail's side. ::before has the outline's colour and reaches 1 px
+ * into the outline; ::after is the fill, reaching over the outline into the bubble, its tip pulled in by the outline's width × √2 so
+ * its 45° flanks leave an outline as thick as the bubble's. Both are decorative: no text, no events, nothing for a screen reader. */
+.kit-bubble:is([data-tail="left"], [data-tail="right"], [data-tail="top"], [data-tail="bottom"])[class]::before,
+.kit-bubble:is([data-tail="left"], [data-tail="right"], [data-tail="top"], [data-tail="bottom"])[class]::after {
+  --kb-reach: calc(var(--kb-depth) + var(--kb-w) + 2px);
+  --kb-point: calc(var(--kb-reach) - var(--kb-depth));
+  --kb-base: calc(var(--kb-reach) + 1px);
+  --kb-half: calc(var(--kb-depth) + 1px);
+  --kb-in: 0px;
+  content: ""; position: absolute; z-index: -1; pointer-events: none; box-sizing: content-box;
+  top: var(--kb-y); left: var(--kb-x); right: auto; bottom: auto; inline-size: auto; block-size: auto;
+  width: calc(2 * var(--kb-reach)); height: calc(2 * var(--kb-reach)); margin: calc(-1 * var(--kb-reach)); padding: 0; border: 0; border-radius: 0;
+  background: linear-gradient(var(--kb-bg), var(--kb-bg)) Canvas; box-shadow: none; filter: none; opacity: 1;
+  transform: rotate(var(--kb-turn));
+  clip-path: polygon(calc(var(--kb-point) + var(--kb-in)) 50%, var(--kb-base) calc(50% - var(--kb-half)), var(--kb-base) calc(50% + var(--kb-half)));
+}
+.kit-bubble[data-tail][class]::before { background: linear-gradient(var(--kb-edge), var(--kb-edge)); }
+.kit-bubble[data-tail][class]::after {
+  --kb-in: calc(var(--kb-w) * 1.414214);
+  --kb-base: calc(var(--kb-reach) + var(--kb-w) + 1px);
+  --kb-half: calc(var(--kb-depth) + var(--kb-w) + 1px - var(--kb-in));
+}
+.kit-bubble[data-tail="left"] { --kb-x: calc(-1 * var(--kb-w)); --kb-y: var(--kb-anchor); --kb-turn: 0deg; transform-origin: left calc(var(--kb-anchor) + var(--kb-w)); }
+.kit-bubble[data-tail="right"] { --kb-x: calc(100% + var(--kb-w)); --kb-y: var(--kb-anchor); --kb-turn: 180deg; transform-origin: right calc(var(--kb-anchor) + var(--kb-w)); }
+.kit-bubble[data-tail="top"] { --kb-x: var(--kb-anchor); --kb-y: calc(-1 * var(--kb-w)); --kb-turn: 90deg; transform-origin: calc(var(--kb-anchor) + var(--kb-w)) top; }
+.kit-bubble[data-tail="bottom"] { --kb-x: var(--kb-anchor); --kb-y: calc(100% + var(--kb-w)); --kb-turn: -90deg; transform-origin: calc(var(--kb-anchor) + var(--kb-w)) bottom; }
+/* The pop: the app adds .pop when the bubble says something new (remove it, read offsetWidth, add it again). It grows out of the tail. */
+@media (prefers-reduced-motion: no-preference) {
+  .kit-bubble.pop[class] { animation: kit-bubble-pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+}
+@keyframes kit-bubble-pop { from { opacity: 0; transform: scale(0.85); } }
+
+/* ---------- the share card's preview sheet (kit/share.js) ---------- */
+.kit-sh-hint { margin: 0 0 8px; color: var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 70%, transparent))); }
+.kit-sh-frame { display: grid; place-items: center; min-height: 120px; }
+.kit-sh-img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52dvh, 460px); border-radius: 12px;
+  border: 2px solid var(--kit-edge, var(--edge, currentColor)); box-shadow: 0 6px 18px rgb(0 0 0 / 18%); }
+.kit-sh-wait { margin: 0; color: var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 70%, transparent))); }
+.kit-sh-actions { justify-content: center; }
+.kit-sh-msg { margin: 6px 0 0; text-align: center; font-weight: 700; }
+/* A phone on its side (640 × 360): the card on the left, the buttons beside it, so both stay on the screen (1.3.1; share.js
+ * also lowers the image's max-height when the app's buttons or the text size would still push them below the sheet). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .kit-share .kit-sheet-body { display: grid; grid-template-columns: auto minmax(8rem, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; align-items: start; }
+  .kit-share .kit-sh-hint { grid-column: 1 / -1; }
+  .kit-share .kit-sh-frame { grid-row: 2 / span 2; min-height: 0; }
+  .kit-share .kit-sh-img { max-height: calc(86dvh - 7.5rem); }
+  .kit-share .kit-sh-actions { flex-direction: column; align-items: stretch; margin-top: 0; }
+  .kit-share .kit-sh-msg { grid-column: 2; }
+}
+
+/* ---------- Your data (kit/backup.js) ---------- */
+.kit-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
+.kit-btn { cursor: pointer; }
+.kit-row .kit-btn:not(.btn) { border: 2px solid var(--kit-edge, var(--edge, currentColor)); border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 800;
+  background: var(--kit-accent, var(--brand, #0000a8)); color: var(--kit-on-accent, var(--on-brand, #fff)); }
+.kit-row label.kit-btn { display: inline-flex; align-items: center; gap: 6px; }
+.kit-bk-hint { margin: 0 0 6px; color: var(--kit-muted, var(--muted, color-mix(in srgb, currentColor 70%, transparent))); }
+.kit-bk-last { margin: 6px 0; }
+.kit-bk-msg, .kit-bk-fail { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-weight: 700;
+  background: color-mix(in srgb, var(--kit-danger, #e5383b) 14%, transparent); color: inherit; }
+.kit-bk-facts { margin: 6px 0; padding-left: 20px; }
+.kit-bk-facts li { margin: 3px 0; }
+.btn.kit-danger, .kit-row .kit-danger:not(.btn) { background: var(--kit-danger, #e5383b); color: #fff; }
+.kit-btn[disabled] { opacity: 0.6; cursor: wait; }
+
+/* ---------- the voice picker (kit/speech.js): wraps under the Try button instead of running off the sheet ----------
+ * width: 100% (a percentage) keeps the longest voice name out of the select's own minimum width, so even a box sized to its
+ * content (a grid, a fieldset, an inline-block) never grows past the screen for it; flex-basis still sets its size in the row. */
+.kit-sp-pick { flex: 1 1 12em; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 7px 10px; font: inherit; font-weight: 700;
+  border: 2px solid var(--kit-edge, var(--edge, currentColor)); border-radius: 12px; background: var(--kit-card, var(--card, Canvas)); color: inherit;
+  text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.kit-sp-try { flex: none; max-width: 100%; }
+.kit-sp-hint { margin: 0 0 6px; }
+
+/* ---------- the plain toast (only when the app has none of its own) ---------- */
+.kit-toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(92vw, 440px);
+  padding: 10px 14px; border-radius: 14px; font-weight: 700; text-align: center;
+  background: var(--kit-card, var(--card, Canvas)); color: var(--kit-ink, var(--ink, CanvasText)); border: 2px solid var(--kit-edge, var(--edge, currentColor));
+  box-shadow: var(--kit-shadow, 0 6px 18px rgb(0 0 0 / 18%)); }
+
+/* ---------- costumes (kit/season.js): a hat may stick out of the mascot's box ----------
+ * The holder of a dressed mascot (the SVG's parent) gets --kit-hat-room (the room the costume needs above the mascot, as a share of
+ * its height: 0.18) and --kit-hat-room-px (the same in pixels at its current size). Reserve it where the hat would hide something:
+ *   .hero .mascot { padding-top: var(--kit-hat-room-px, 0px); }   */
+svg[data-kit-costume] { overflow: visible; }
+
+/* ---------- the intro (kit/intro.js): while <html> has .kit-intro, only the intro layer shows ---------- */
+.kit-intro:not(.kit-intro-inplace) body > :not(.kit-intro-layer) { visibility: hidden; }
+.kit-intro-layer.kit-intro-inplace { position: absolute; inset: 0; z-index: 5; }
+
+/* ---------- secrets (kit/secrets.js) ---------- */
+.kit-spin { animation: kit-spin 0.8s cubic-bezier(0.4, 0, 0.3, 1); }
+.kit-jump { animation: kit-jump 0.7s cubic-bezier(0.3, 0.7, 0.4, 1); }
+/* !important: the glow lasts 1.6 s and must win over the app's own mascot filter; secrets.js passes that filter in --kit-glow-base, so it stays */
+.kit-glow { filter: var(--kit-glow-base, ) drop-shadow(0 0 6px var(--kit-glow, #ffd23f)) drop-shadow(0 0 2px var(--kit-glow, #ffd23f)) !important; }
+.kit-confetti { position: fixed; z-index: 70; width: 9px; height: 13px; border-radius: 2px; pointer-events: none; }
+.kit-party { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+.kit-party img { position: absolute; top: -150px; width: clamp(64px, 20vw, 96px); height: auto; animation: kit-fall linear both; }
+.kit-party-calm { display: grid; place-items: center; align-content: end; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.kit-party-calm .kit-party-row { display: flex; gap: 4px; padding: 10px 12px; border-radius: 18px; background: var(--kit-card, var(--card, Canvas));
+  border: 2px solid var(--kit-edge, var(--edge, currentColor)); box-shadow: var(--kit-shadow, 0 6px 18px rgb(0 0 0 / 18%)); }
+.kit-party-calm img { position: static; width: clamp(40px, 13vw, 60px); animation: none; }
+.kit-party-calm p { margin: 8px 0 0; font-weight: 900; font-size: 1.3rem; color: var(--kit-ink, var(--ink, CanvasText)); }
+
+@keyframes kit-sheet-in { from { transform: translateY(40px); opacity: 0; } }
+@keyframes kit-spin { to { transform: rotate(360deg); } }
+@keyframes kit-jump { 30% { transform: translateY(-26px) scale(1.04, 0.96); } 55% { transform: translateY(0) scale(1.06, 0.92); } 75% { transform: translateY(-8px); } }
+@keyframes kit-fall { to { transform: translateY(calc(100dvh + 320px)) rotate(var(--kit-spin, 360deg)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-sheet[open], .kit-spin, .kit-jump, .kit-party img { animation: none !important; }
+}
+
+/* ---------- the mascot's rim on a dark background (1.4) ----------
+ * A mascot's dark outline, hair or clothes sink into a dark background. --kit-rim is a thin warm edge round whatever it is put on
+ * (four hard shadows, one to each side: crisp, where a blurred glow goes hazy at 32 px). The app sets it on its mascot in its
+ * dark theme only, and nothing on light: the usual way is the app's own token, --halo: none on light, --halo: var(--kit-rim)
+ * on dark, and filter: var(--halo) on the mascot, the toast's head and wherever else the mascot shows.
+ * --kit-rim-ink changes the colour (set it on :root). */
+:root {
+  --kit-rim-ink: rgb(245 231 204 / 78%);
+  --kit-rim: drop-shadow(1px 0 0 var(--kit-rim-ink)) drop-shadow(-1px 0 0 var(--kit-rim-ink)) drop-shadow(0 1px 0 var(--kit-rim-ink)) drop-shadow(0 -1px 0 var(--kit-rim-ink));
+}
