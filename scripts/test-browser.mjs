@@ -273,19 +273,52 @@ await test(
     await page.setInputFiles('#file', join(ROOT, 'icons/icon-192.png'));
     await page.waitForSelector('figure:nth-child(2)');
     await click('postcard');
-    await page.waitForFunction(
-      () => document.querySelector('#preview')?.getContext('2d').getImageData(0, 0, 1, 1).data[3],
-    );
+    const ready = () => page.waitForSelector('[data-act=share]:enabled');
     const png = () => page.locator('#preview').evaluate((c) => c.toDataURL());
-    const before = await png();
-    await click('photos');
-    await page.click('#choices button');
-    await page.waitForFunction((src) => document.querySelector('#preview').toDataURL() !== src, before);
+    await ready();
+    assert.equal(await page.isChecked('#include'), true);
+    assert.equal(await page.locator('#choices [aria-pressed=true]').count(), 2);
+    const all = await png();
+    await page.click('#choices summary');
+    await page.locator('#choices button').first().click();
+    await ready();
+    const photoOnly = await png();
+    assert.notEqual(photoOnly, all);
+    await page.click('#include');
+    await ready();
+    const stampOnly = await png();
+    assert.notEqual(stampOnly, photoOnly);
+    await page.click('#include');
+    await ready();
+    assert.equal(await png(), photoOnly);
+    await page.locator('#choices button').first().click();
+    await ready();
+    assert.equal(await png(), all);
+    await page.evaluate(() => {
+      Object.defineProperties(navigator, {
+        canShare: { configurable: true, value: ({ files }) => files.length === 1 },
+        share: {
+          configurable: true,
+          value: async ({ files }) => {
+            window.shared = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.readAsDataURL(files[0]);
+            });
+          },
+        },
+      });
+    });
+    await click('share');
+    await page.waitForFunction(() => window.shared);
+    assert.equal(await page.evaluate(() => window.shared), all);
     const [dl] = await Promise.all([page.waitForEvent('download'), click('download')]);
-    assert.equal(readFileSync(await dl.path()).toString('base64'), (await png()).split(',')[1]);
-    await click('stamp');
-    await page.waitForFunction((src) => document.querySelector('#preview').toDataURL() === src, before);
+    assert.equal(readFileSync(await dl.path()).toString('base64'), all.split(',')[1]);
     await page.click('.nav a:last-child');
+    await page.evaluate(() => {
+      delete navigator.canShare;
+      delete navigator.share;
+    });
     await click('backup');
     const [copy] = await Promise.all([page.waitForEvent('download'), page.click('.kit-bk-export')]);
     const data = JSON.parse(readFileSync(await copy.path()));
@@ -308,6 +341,43 @@ await test(
     assert.equal(await page.evaluate(async () => (await Journal.all()).length), 2);
   },
 );
+await test('dated impression, drawing-only visits and larger albums', { motion: 'reduce' }, async (page) => {
+  await hub(page);
+  const id = '1700000000000';
+  await page.evaluate(async (id) => {
+    const c = document.createElement('canvas'),
+      ctx = c.getContext('2d');
+    ctx.fillStyle = 'red';
+    ctx.fillRect(0, 0, c.width, c.height);
+    await Journal.put({
+      walk: 'ufanes',
+      id,
+      date: '2024-02-29',
+      draft: [],
+      media: [{ kind: 'art', src: c.toDataURL() }],
+    });
+  }, id);
+  await page.goto(URL_ + '#/visit/' + id);
+  assert.match(await page.getAttribute('.earned .stamp', 'aria-label'), /29\.02\.2024/);
+  await page.click('[data-act=postcard]');
+  await page.waitForSelector('[data-act=share]:enabled');
+  assert.equal(await page.locator('#choices [aria-pressed=true]').count(), 1);
+  await page.evaluate(async (id) => {
+    const v = await Journal.get(id);
+    v.media = Array(7).fill(v.media[0]);
+    await Journal.put(v);
+  }, id);
+  await page.reload();
+  await page.waitForSelector('[data-act=share]:enabled');
+  assert.equal(await page.locator('#choices [aria-pressed=true]').count(), 7);
+  assert.ok(await page.locator('#preview').evaluate((c) => c.height > 1400));
+  await page.click('#include');
+  await page.waitForSelector('[data-act=share]:enabled');
+  assert.equal(await page.locator('#preview').evaluate((c) => c.height), 1080);
+  await page.reload();
+  await page.waitForSelector('[data-act=share]:enabled');
+  assert.ok(await page.isChecked('#include'));
+});
 for (const [width, height, text = 100] of [
   [360, 640],
   [390, 844],

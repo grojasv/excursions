@@ -1,5 +1,16 @@
 [
   {
+    "id": 3,
+    "version": "0.3.0",
+    "date": "2026-12-12",
+    "emoji": "🎨",
+    "text": {
+      "es": "La postal lleva el sello de las fuentes con la fecha de tu visita. Incluye tus fotos y dibujos salvo que los desactives.",
+      "ca": "La postal du el segell de les fonts amb la data de la visita. Inclou les fotos i els dibuixos si no els desactives.",
+      "en": "Your postcard now has a dated springs stamp. Photos and drawings are included unless you switch them off."
+    }
+  },
+  {
     "id": 2,
     "version": "0.2.0",
     "date": "2026-12-12",

@@ -46,9 +46,15 @@
     erase: tr('Goma', 'Goma', 'Eraser'),
     save: tr('Guardar dibujo', 'Desa el dibuix', 'Save drawing'),
     postcard: tr('Compartir excursión', 'Comparteix l’excursió', 'Share the walk'),
-    stamp: tr('Solo sello', 'Només segell', 'Stamp only'),
-    photos: tr('Con fotos', 'Amb fotos', 'With photos'),
-    choose: tr('Elige hasta dos fotos', 'Tria fins a dues fotos', 'Choose up to two photos'),
+    includeMedia: tr('Incluir fotos y dibujos', 'Inclou fotos i dibuixos', 'Include photos and drawings'),
+    choose: tr('Elegir imágenes', 'Tria les imatges', 'Choose images'),
+    photoLabel: tr('Foto', 'Foto', 'Photo'),
+    drawingLabel: tr('Dibujo', 'Dibuix', 'Drawing'),
+    previewError: tr(
+      'No se pudo crear la postal. Prueba con menos imágenes.',
+      'No s’ha pogut crear la postal. Prova amb menys imatges.',
+      'Couldn’t create the postcard. Try fewer images.',
+    ),
     share: tr('Compartir', 'Comparteix', 'Share'),
     download: tr('Guardar imagen', 'Desa la imatge', 'Save image'),
     backup: tr('Copia de seguridad', 'Còpia de seguretat', 'Back up or restore'),
@@ -233,10 +239,49 @@ ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${
  <div class="pair">${i ? link('step/' + i, 'prev', true) : ''}${i + 1 < w.steps.length ? link('step/' + (i + 2), 'next', i >= 3) : link('walk', 'steps', true)}</div>${guideTools()}${discover(s[0])}<small>${t('warning')}</small>${attribution()}`;
     },
   };
-  function stamp() {
-    return `<svg xmlns="http://www.w3.org/2000/svg" class="stamp" viewBox="0 0 160 160" fill="none" stroke="#bc502b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 80 80)"><circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="68" stroke-width="2" stroke-dasharray="3 4"/>
- <path fill="#bc502b" d="M56 84Q39 65 54 65Q43 42 65 50Q64 27 80 38Q96 17 106 29T109 56Q125 67 102 73Q108 91 86 83Q81 100 56 84Z"/>
- <path d="M55 86L99 41M67 74l-2-14M79 62l15 1M81 60V47M68 74h13" stroke="#fff4d8" stroke-width="3"/><path d="M45 95l13-13M38 109q10-8 21 0t21 0 21 0 21 0M51 122q8-6 15 0t15 0 15 0 15 0"/></g></svg>`;
+  // Each walk owns a motif. Put the date on the ink impression only after a visit.
+  const motifs = {
+    ufanes: `<g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M56 147l43-38 17 10 39-39 40 37 15-12 37 37" stroke-width="4" fill="none"/>
+      <path d="M135 100l20-20 21 21-14-6-6 7-7-8z" stroke="none"/>
+      <g transform="translate(6 0)">
+        <path d="M87 169Q104 144 87 121L71 110l5-4 19 10-2-26 8 2 3 28 24-19 4 5-23 27q-3 19 12 35l-17-5-7 6-1-8z"/>
+        <path d="M56 110q-3-14 12-17-1-14 15-14 7-17 24-10 14-8 22 6 14-2 17 13 13 8 0 17l-15-1-9-5-16 7-10-6-17 8-7-2q-14 12-16 4" stroke-width="2"/>
+        <path d="M72 94l10-4m9-10 9-3m18 10 7-2m-26 52 3 16" stroke="#fff9df" fill="none" stroke-width="3"/>
+      </g>
+      <path d="M147 167q-11-18-27-15 11-11 30 3-7-22-21-26 21-3 29 24 3-31 22-38-11 12-13 37 16-21 34-15-19 5-28 25 15-12 27-4-17 0-22 11z" stroke="none"/>
+      <g stroke="none"><circle cx="158" cy="122" r="4"/><circle cx="185" cy="125" r="3"/><circle cx="135" cy="139" r="3"/>
+      <path d="M55 175l10-14 16-3 12 16zm137-2 12-19 16-5 12 9 10 15z"/></g>
+      <path d="M65 182q10-6 21 0t21 0 21 0 21 0 21 0 21 0 21 0 21 0M95 192q10-5 21 0t21 0 21 0 21 0 21 0" fill="none" stroke-width="4"/>
+    </g>`,
+  };
+  function stamp(visit) {
+    const w = walk(),
+      ink = '#ae4326',
+      paper = '#fff8e4';
+    const date = visit?.date.split('-').reverse().join('.');
+    // Independent glyphs let multiple SVG stamps coexist without shared path IDs.
+    function arc(label, radius, span, bottom = false) {
+      const letters = Array.from(label.toUpperCase());
+      return letters
+        .map((ch, i) => {
+          const angle = span * (i / (letters.length - 1) - 0.5) * (bottom ? -1 : 1);
+          return `<text transform="rotate(${angle} 150 150)" x="150" y="${150 + (bottom ? radius : -radius)}">${esc(ch)}</text>`;
+        })
+        .join('');
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="stamp" viewBox="0 0 300 300" width="900" height="900" role="img" aria-label="${esc(w.name)} ${date || ''}">
+    <g transform="rotate(-7 150 150)" stroke="${ink}" fill="${ink}" font-family="Arial,sans-serif" text-anchor="middle" font-weight="900">
+      <circle cx="150" cy="150" r="143" fill="${paper}" stroke-width="6"/>
+      <circle cx="150" cy="150" r="135" fill="none" stroke-width="2" stroke-dasharray="2 2"/>
+      <circle cx="150" cy="150" r="101" fill="none" stroke-width="3"/>
+      <g font-size="24">${arc(w.name, 107, 149)}</g>
+      <g font-size="21">${arc(w.town, 128, 73, true)}</g>
+      <path d="M32 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3zM268 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3z" stroke="none"/>
+      <g transform="translate(15 14) scale(.9)">${motifs[visit?.walk || w.id]}</g>
+      <rect x="65" y="198" width="170" height="37" rx="5" fill="${ink}" stroke="${paper}" stroke-width="4"/>
+      <text x="150" y="225" font-family="monospace" font-size="23" stroke="none" fill="${paper}">${date || 'MALLORCA'}</text>
+    </g></svg>`;
   }
   let claiming = false,
     reveal = false;
@@ -283,7 +328,7 @@ ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${
           ? visits
               .map(
                 (v) =>
-                  `<a class="tile entry" href="#/visit/${v.id}">${stamp()}<div><h2>${walk().name}</h2>${dateFmt(v.date)}</div>${v.media.length ? `<img src="${v.media.at(-1).src}" alt="">` : ''}</a>`,
+                  `<a class="tile entry" href="#/visit/${v.id}">${stamp(v)}<div><h2>${walk().name}</h2>${dateFmt(v.date)}</div>${v.media.length ? `<img src="${v.media.at(-1).src}" alt="">` : ''}</a>`,
               )
               .join('') + button('new', true)
           : `<div class="empty">${mascot('idle')}<p>${t('empty')}</p>${link('walk', 'walks')}</div>`) +
@@ -314,7 +359,7 @@ ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${
     view.innerHTML =
       back('book', 'family') +
       `<div class="page"><h1>${walk().name}</h1>${dateFmt(v.date)}
- <div class="earned">${stamp()}${mascot('cheer')}</div>
+ <div class="earned">${stamp(v)}${mascot('cheer')}</div>
  <div class="gallery">${v.media.map((m, i) => `<figure><img alt="${t(m.kind === 'art' ? 'draw' : 'photo')}" src="${m.src}"><button aria-label="${t('remove')}" data-remove="${i}">×</button></figure>`).join('')}</div>
  <div class="pair">${button('photo')}${button('draw')}</div><input hidden type="file" accept="image/*" id="file">
  ${button('postcard', true)}${link('step/5', 'resume', true)}</div>`;
@@ -443,110 +488,125 @@ ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${
   }
   const vector = (svg) => load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
   routes.postcard = visitRoute((v, active) => {
-    const photos = v.media.filter((m) => m.kind === 'photo');
+    const included = v.media.map(() => true);
     view.innerHTML =
       back('visit/' + v.id, 'family') +
-      `<h1>${t('postcard')}</h1><canvas width="1080" height="1080" id="preview"></canvas>
- <div class="pair modes">${button('stamp')}${button('photos', true)}</div>
- <div hidden id="choices">${photos.length ? t('choose') : link('visit/' + v.id, 'photo', true)}<div class="gallery">${photos.map((m) => `<button><img src="${m.src}" alt="${t('photo')}"></button>`).join('')}</div></div>
- <div class="pair">${button('share')}${button('download', true)}</div>`;
+      `<h1>${t('postcard')}</h1>
+      ${v.media.length ? `<label class="include-media"><input id="include" type="checkbox" role="switch" checked>${t('includeMedia')}</label>` : ''}
+      <canvas width="1080" height="1080" id="preview" aria-label="${esc(walk().name + ' · ' + dateFmt(v.date))}"></canvas>
+      <div id="preview-error" role="alert"></div>
+      <div class="pair">${button('share')}${button('download', true)}</div>
+      ${
+        v.media.length
+          ? `<details id="choices"><summary>${t('choose')} <span></span></summary>
+        <div class="media-options">${v.media.map((m, i) => `<button aria-pressed="true" aria-label="${t(m.kind === 'art' ? 'drawingLabel' : 'photoLabel')} ${i + 1}"><img src="${m.src}" alt=""></button>`).join('')}</div>
+      </details>`
+          : ''
+      }`;
     const canvas = $('preview'),
-      ctx = canvas.getContext('2d'),
-      chosen = new Set(),
+      toggle = $('include'),
       options = [...view.querySelectorAll('#choices button')];
+    const actions = view.querySelectorAll('[data-act=share],[data-act=download]');
     let revision = 0,
       file;
+    const artwork = Promise.all([vector(stamp(v)), vector(mascot('cheer'))]);
     async function preview() {
-      const rev = ++revision;
+      const rev = ++revision,
+        current = () => active() && rev === revision;
       file = null;
-      const actions = view.querySelectorAll('[data-act=share],[data-act=download]');
       actions.forEach((b) => (b.disabled = true));
-      options.forEach((b, i) => {
-        b.setAttribute('aria-pressed', chosen.has(i));
-        b.disabled = chosen.size >= 2 && !chosen.has(i);
-      });
-      const [seal, lizard, ...pictures] = await Promise.all([
-        vector(stamp()),
-        vector(mascot('cheer')),
-        ...[...chosen].map((i) => load(photos[i].src)),
-      ]);
-      if (!active() || rev !== revision) return;
-      ctx.fillStyle = '#fffae9';
-      ctx.fillRect(0, 0, 1080, 1080);
-      ctx.strokeStyle = '#30644d';
-      ctx.lineWidth = 7;
-      ctx.strokeRect(28, 28, 1024, 1024);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#185540';
-      ctx.font = '900 94px system-ui';
-      ctx.fillText(walk().name, 540, 160, 950);
-      ctx.font = 'bold 45px system-ui';
-      ctx.fillText('Campanet · Mallorca', 540, 235);
-      const size = pictures.length ? 340 : 590;
-      ctx.drawImage(seal, 540 - size * 0.79, 285, size, size);
-      ctx.drawImage(lizard, 540 + size * 0.12, 285 + size * 0.22, size * 0.7, size * 0.77);
-      pictures.forEach((im, i) => {
-        const w = pictures.length === 1 ? 690 : 420,
-          h = 290,
-          s = Math.max(w / im.width, h / im.height);
-        ctx.save();
-        ctx.translate(pictures.length === 1 ? 540 : 310 + i * 460, 802);
-        ctx.rotate(i ? 0.04 : -0.04);
-        ctx.fillStyle = 'white';
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = '#4334';
-        ctx.fillRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24);
-        ctx.shadowBlur = 0;
-        ctx.drawImage(
-          im,
-          (im.width - w / s) / 2,
-          (im.height - h / s) / 2,
-          w / s,
-          h / s,
-          -w / 2,
-          -h / 2,
-          w,
-          h,
-        );
-        ctx.restore();
-      });
-      ctx.font = 'bold 32px system-ui';
-      ctx.fillText(App.NAME, 540, 1015);
-      canvas.toBlob((blob) => {
-        if (rev === revision && blob) {
-          file = new File([blob], 'ses-fonts-ufanes.png', { type: 'image/png' });
-          actions.forEach((b) => (b.disabled = false));
+      $('preview-error').textContent = '';
+      const media = v.media.filter((_, i) => toggle.checked && included[i]);
+      if (toggle) {
+        $('choices').hidden = !toggle.checked;
+        $('choices').querySelector('span').textContent = '(' + media.length + '/' + v.media.length + ')';
+        options.forEach((b, i) => b.setAttribute('aria-pressed', included[i]));
+      }
+      // Keep the date legible and fit whole drawings, including the corners.
+      // Grow the grid for bigger albums while keeping mobile canvas memory bounded.
+      const cols = Math.max(2, Math.ceil(Math.sqrt(media.length * 0.72)));
+      const rows = Math.ceil(media.length / cols),
+        cell = 936 / cols;
+      const height = media.length ? 810 + Math.round(rows * cell * 0.85) : 1080;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      try {
+        const [seal, lizard] = await artwork;
+        if (!current()) return;
+        ctx.fillStyle = '#fffae9';
+        ctx.fillRect(0, 0, 1080, height);
+        ctx.strokeStyle = '#30644d';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(28, 28, 1024, height - 56);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#185540';
+        ctx.font = '900 84px system-ui';
+        ctx.fillText(walk().name, 540, 141, 940);
+        ctx.font = 'bold 40px system-ui';
+        ctx.fillText(walk().town + ' · Mallorca', 540, 207);
+        const size = media.length ? 478 : 660;
+        ctx.drawImage(seal, 540 - size * 0.755, 245, size, size);
+        ctx.drawImage(lizard, 540 + size * 0.2, 245 + size * 0.35, size * 0.55, size * 0.605);
+        for (let i = 0; i < media.length; i++) {
+          const im = await load(media[i].src);
+          if (!current()) return;
+          const row = Math.floor(i / cols),
+            count = Math.min(cols, media.length - row * cols);
+          const scale = Math.min((count === 1 ? 864 : cell * 0.89) / im.width, (cell * 0.72) / im.height);
+          const w = im.width * scale,
+            h = im.height * scale;
+          ctx.save();
+          ctx.translate(540 + ((i % cols) - (count - 1) / 2) * cell, 728 + (row + 0.5) * cell * 0.85);
+          ctx.rotate(i % 2 ? 0.033 : -0.033);
+          ctx.fillStyle = '#fff';
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = '#4334';
+          ctx.shadowOffsetY = 5;
+          const border = cell * 0.026;
+          ctx.fillRect(-w / 2 - border, -h / 2 - border, w + 2 * border, h + 2 * border);
+          ctx.shadowColor = 'transparent';
+          ctx.drawImage(im, -w / 2, -h / 2, w, h);
+          ctx.restore();
         }
-      });
+        ctx.font = 'bold 32px system-ui';
+        ctx.fillText(App.NAME, 540, height - 58);
+        // Chrome can defer toBlob indefinitely while a phone is scrolling.
+        // Encode the bounded preview once and send those exact bytes to both actions.
+        const blob = await fetch(canvas.toDataURL('image/png')).then((response) => response.blob());
+        if (!current()) return;
+        if (!blob.size || blob.type !== 'image/png') throw Error('PNG');
+        file = new File([blob], v.walk + '-' + v.date + '.png', { type: 'image/png' });
+        actions.forEach((b) => (b.disabled = false));
+      } catch {
+        if (current()) $('preview-error').textContent = t('previewError');
+      }
     }
+    if (toggle) toggle.onchange = preview;
     options.forEach(
       (b, i) =>
         (b.onclick = () => {
-          if (!chosen.delete(i)) chosen.add(i);
+          included[i] = !included[i];
+          if (!included.some(Boolean)) {
+            toggle.checked = false;
+            included.fill(true);
+          }
           preview();
         }),
     );
-    function mode(withPhotos) {
-      $('choices').hidden = !withPhotos;
-      view.querySelector('[data-act=stamp]').classList.toggle('ghost', withPhotos);
-      view.querySelector('[data-act=photos]').classList.toggle('ghost', !withPhotos);
-      if (!withPhotos) {
-        chosen.clear();
-        preview();
-      }
-    }
-    acts.photos = () => mode(true);
-    acts.stamp = () => mode(false);
     acts.download = () => {
+      if (!file) return;
       const a = document.createElement('a');
-      a.download = 'ses-fonts-ufanes.png';
-      a.href = canvas.toDataURL();
+      a.download = file.name;
+      a.href = URL.createObjectURL(file);
       a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     };
     acts.share = async () => {
-      if (!file || !navigator.canShare?.({ files: [file] })) return App.toast(t('noShare'));
+      if (!file) return;
+      const files = [file];
+      if (!navigator.canShare?.({ files })) return App.toast(t('noShare'));
       try {
-        await navigator.share({ files: [file] });
+        await navigator.share({ files });
       } catch (e) {
         if (e.name !== 'AbortError') App.toast(t('noShare'));
       }

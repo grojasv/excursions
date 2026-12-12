@@ -22,7 +22,7 @@ Pick a town or use your location to estimate the straight-line distance to the c
 
 ## Keep a memory
 
-Draw, add a photo or save just the stamp. Each return visit can have its own dated page. The postcard starts with the stamp alone and can include up to two photos you choose. Preview it before sharing or saving the PNG.
+Draw, add a photo or save just the stamp. Each return visit can have its own dated page. The postcard shows the dated Ses Fonts Ufanes stamp and includes every saved photo and drawing from that visit by default. Switch off all images for a stamp-only card or deselect individual ones under Choose images. Preview it before sharing or saving the PNG.
 
 The scrapbook lives in this browser. Export a backup from the scrapbook before moving phones or clearing site data. A backup includes private photos and drawings. Location is optional and held in memory only. Google Maps opens separately.
 
