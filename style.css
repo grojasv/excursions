@@ -287,3 +287,34 @@ canvas{display:block;width:100%;max-width:480px;margin:18px auto;border-radius:1
 .scene.s0{background-position:center .2%}
 .hero h1{overflow-wrap:anywhere;min-width:0}
 body{overflow-wrap:anywhere}
+
+/* Leaflet images and discoveries */
+.open-image{display:block;color:inherit;padding:0;background:none;border:0;position:relative;width:100%}
+.field-photo{margin:12px 0}
+.field-photo img,.diagram img{display:block;width:100%;border-radius:16px}
+.field-photo img{aspect-ratio:2.08;object-fit:cover}
+.field-photo span{position:absolute;bottom:10px;right:10px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;color:white;background:#12392dde;font-size:.9rem;font-weight:750}
+.field-photo figcaption,.credit,.attribution,#aquifer small{display:block;color:var(--muted);font-size:.8rem;margin-top:6px}
+.attribution{margin:16px 0}
+.guide-tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.guide-tools button,.viewer button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:var(--tint);border:0;border-radius:12px;font-weight:750;color:var(--ink);padding:6px}
+.stop-thumb{width:60px;height:46px;object-fit:cover;border-radius:10px;margin:8px 4px 8px 0}
+.discovery{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.byline{display:flex;align-items:center;gap:8px;color:var(--rust);font-size:.94rem;font-weight:800;margin-bottom:8px}
+.byline svg{width:44px;flex-shrink:0}
+.discovery strong{display:block;border-top:1px dashed var(--line);padding-top:12px}
+.discovery .field-photo img{aspect-ratio:auto;max-height:360px;object-position:center 70%}
+.weather [aria-pressed=false]{background:transparent;color:var(--brand)}
+.viewer{width:min(94vw,800px);background:var(--bg);color:var(--ink);border:0;border-radius:20px;padding:16px;max-height:94dvh;overscroll-behavior:contain}
+.viewer::backdrop{background:#071d19cf}
+.viewer header,.viewer-actions{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.viewer .dismiss{flex:0 0 44px;margin-left:auto;font-size:1.55rem}
+.viewer-actions{margin-top:12px}
+.viewer .attribution{margin-bottom:0}
+.viewer .frame{overflow:auto;max-height:60dvh;cursor:zoom-in}
+.frame img{width:100%;display:block;max-height:60dvh;object-fit:contain}
+.frame.enlarged{cursor:zoom-out}
+.frame.enlarged img{width:225%;max-height:none;max-width:none}
+body:has(.viewer[open]){overflow:hidden}
+@media(max-height:500px){.viewer .frame,.frame img{max-height:45dvh}}
+.story-name{display:block;font-weight:550;line-height:1.3;margin-top:3px}.stop-thumb+div{min-width:0;padding:9px 0}

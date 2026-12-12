@@ -6,11 +6,12 @@
 // SHELL lists every file the app needs offline (scripts/validate.mjs checks that each one exists).
 // The recorded voice clips are not in it: kit/speech.js keeps them in its own cache, `<repo>-speech`, across releases
 // (their file names never change meaning), so this worker leaves that cache and those requests alone.
-const CACHE = 'excursions-0.1.0';
+const CACHE = 'excursions-0.2.0';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'walks.js', 'journal.js', 'mascot.js', 'kit/speech.js', 'sound.js', 'manifest.webmanifest', 'CHANGELOG.md', 'app.json',
   'kit/core.js', 'kit/i18n.js', 'kit/intro.js', 'kit/update.js', 'kit/install.js', 'kit/news.js', 'kit/footer.js', 'kit/backup.js', 'kit/season.js', 'kit/secrets.js', 'kit/sound.js', 'kit/share.js', 'kit/kit.css',
   'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'data/lines.json', 'data/news.json', 'data/ufanes.json', 'data/mallorca.jpg', 'speech/manifest.json'];
+  'data/lines.json', 'data/news.json', 'data/ufanes.json', 'data/mallorca.jpg', 'speech/manifest.json',
+  'data/ufanes/gate.jpg', 'data/ufanes/woods.jpg', 'data/ufanes/wren.jpg', 'data/ufanes/centre.jpg', 'data/ufanes/springs.jpg', 'data/ufanes/stream.jpg', 'data/ufanes/carobs.jpg', 'data/ufanes/bridge.jpg', 'data/ufanes/map.jpg', 'data/ufanes/dry.jpg', 'data/ufanes/rain.jpg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

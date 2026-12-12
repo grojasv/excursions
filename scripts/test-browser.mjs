@@ -193,6 +193,43 @@ await test(
     await page.goto(`${URL_}#/walk`);
     await page.locator('ol li').first().waitFor();
     assert.equal(await page.locator('ol li').count(), 6, 'offline, the app and its data load from the cache');
+    await page.click('[data-image="map"]');
+    await page.locator('.viewer img').evaluate((img) => img.decode());
+    await page.click('.viewer .zoom');
+    await page.waitForSelector('.viewer .enlarged');
+    await page.keyboard.press('Escape');
+    await page.click('[data-image="gate"]');
+    const seen = new Set();
+    for (let i = 0; i < 8; i++) {
+      const src = await page.locator('.viewer img').evaluate(async (img) => {
+        await img.decode();
+        return img.src;
+      });
+      seen.add(src);
+      assert.ok(await page.innerText('.viewer .credit'));
+      await page.keyboard.press('ArrowRight');
+    }
+    assert.equal(seen.size, 8);
+    await page.click('.dismiss');
+    for (let i = 1; i <= 6; i++) {
+      await page.goto(URL_ + '#/step/' + i);
+      await page.waitForSelector('.dots .chosen:nth-child(' + i + ')');
+      await page.waitForSelector('.discovery strong');
+      await page
+        .locator('.field-photo img')
+        .first()
+        .evaluate((img) => img.decode());
+    }
+    await page.goto(URL_ + '#/step/4');
+    await page.locator('#aquifer img').evaluate((img) => img.decode());
+    await page.click('[data-weather="rain"]');
+    assert.match(
+      await page.locator('#aquifer img').evaluate(async (img) => {
+        await img.decode();
+        return img.src;
+      }),
+      /rain.jpg$/,
+    );
     await ctx.setOffline(false);
   },
 );
@@ -253,13 +290,11 @@ await test(
     const [copy] = await Promise.all([page.waitForEvent('download'), page.click('.kit-bk-export')]);
     const data = JSON.parse(readFileSync(await copy.path()));
     assert.equal(data.extra[0].media.length, 2);
-    await page
-      .locator('.kit-bk-import input')
-      .setInputFiles({
-        name: 'copy.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(data)),
-      });
+    await page.locator('.kit-bk-import input').setInputFiles({
+      name: 'copy.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
     await Promise.all([page.waitForEvent('load'), page.click('.kit-bk-yes')]);
     await page.waitForSelector('.entry');
     await page.goto(URL_ + '#/walk');

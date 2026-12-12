@@ -2,6 +2,11 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.2.0] - 2026-12-12
+### Changed
+- Add eight credited photographs, a zoomable route map, discoveries at all six stops and a dry versus rainy aquifer comparison. All are available offline.
+- Service worker cache `excursions-0.2.0`.
+
 ## [0.1.0] - 2026-12-12
 ### Added
 - Added Sargui, the Ses Fonts Ufanes pilot, optional proximity estimates, a local scrapbook with backup and shareable postcards.

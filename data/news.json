@@ -1,5 +1,16 @@
 [
   {
+    "id": 2,
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "emoji": "📷",
+    "text": {
+      "es": "Explora Ses Fonts Ufanes con ocho fotos, un mapa y seis descubrimientos con Sargui.",
+      "ca": "Explora ses Fonts Ufanes amb vuit fotos, un mapa i sis descobertes amb en Sargui.",
+      "en": "Explore Ses Fonts Ufanes with eight photos, a trail map and six discoveries with Sargui."
+    }
+  },
+  {
     "id": 1,
     "version": "0.1.0",
     "date": "2026-12-12",

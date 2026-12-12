@@ -107,17 +107,113 @@
 ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${photo(i + 1)}<div><h2>${name}</h2>${place(i ? 'Cala Millor' : 's’Albufera')}<small>${t('soon')}</small></div></article>`).join('')}</div>`,
   );
   const claim = () => button('claim');
+  Object.assign(T, {
+    album: tr('Fotos', 'Fotos', 'Photos'),
+    trailMap: tr('Mapa de la ruta', 'Mapa de la ruta', 'Trail map'),
+    closeGuide: tr('Cerrar', 'Tanca', 'Close'),
+    zoom: tr('Ampliar', 'Amplia', 'Zoom in'),
+    fit: tr('Ajustar', 'Ajusta', 'Fit'),
+    dry: tr('Época seca', 'Temps sec', 'Dry weather'),
+    rain: tr('Lluvia intensa', 'Pluja intensa', 'Heavy rain'),
+    discovery: tr('Descubre con Sargui', 'Descobreix amb en Sargui', 'Explore with Sargui'),
+    guideSource: tr('Fuente', 'Font', 'Source'),
+    loop: tr(
+      'Recorrido casi circular · 30–45 min según la guía, 40–60 min en familia.',
+      'Recorregut gairebé circular · 30–45 min segons la guia, 40–60 min en família.',
+      'Mostly circular · The guide estimates 30–45 min. Allow 40–60 min at family pace.',
+    ),
+  });
+  const imagePath = (id) => 'data/ufanes/' + id + '.jpg';
+  const picture = (id) => `<img src="${imagePath(id)}" alt="${esc(t(walk().images[id].title))}">`;
+  const photos = () => Object.values(walk().guide).flatMap((g) => (g.extra ? [g.photo, g.extra] : [g.photo]));
+  const openImage = (id, body, cls = '') =>
+    `<button class="open-image ${cls}" data-act="inspect" data-image="${id}">${body}</button>`;
+  const fieldPhoto = (id, cover = false) => `<figure class="field-photo">
+    ${openImage(id, picture(id) + `<span>${cover ? icon('photo') + ' ' + photos().length + ' ' + t('album').toLocaleLowerCase() : '⤢'}</span>`)}
+    <figcaption>${t(walk().images[id].title)} · ${walk().images[id].credit}</figcaption></figure>`;
+  const guideTools = () =>
+    `<div class="guide-tools">${openImage('map', icon('walks') + t('trailMap'))}${openImage('gate', icon('photo') + t('album') + ' (' + photos().length + ')')}</div>`;
+  const attribution = () =>
+    `<small class="attribution">${t('guideSource')} · <a href="${walk().source}" target="_blank" rel="noopener">Govern de les Illes Balears · El Monument Natural de Ses Fonts Ufanes ↗</a></small>`;
+
+  acts.inspect = (el) => {
+    const album = photos();
+    const ids = album.includes(el.dataset.image) ? album : [el.dataset.image];
+    let index = ids.indexOf(el.dataset.image);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'viewer';
+    dialog.setAttribute('aria-labelledby', 'image-title');
+    dialog.innerHTML = `<header><strong id="image-title"></strong><button class="dismiss" aria-label="${t('closeGuide')}">×</button></header>
+      <div class="frame" tabindex="0"></div><small class="credit"></small>
+      <div class="viewer-actions">${ids.length > 1 ? `<button aria-label="${t('prev')}">←</button><span aria-live="polite"></span><button aria-label="${t('next')}">→</button>` : ''}
+      <button class="zoom"></button></div>${attribution()}`;
+    const frame = dialog.querySelector('.frame'),
+      zoom = dialog.querySelector('.zoom');
+    function display(delta = 0) {
+      index = (index + delta + ids.length) % ids.length;
+      const id = ids[index],
+        item = walk().images[id];
+      dialog.querySelector('strong').textContent = t(item.title);
+      frame.innerHTML = picture(id);
+      frame.classList.remove('enlarged');
+      frame.scrollTo(0, 0);
+      zoom.textContent = t('zoom');
+      dialog.querySelector('.credit').textContent = item.credit;
+      if (ids.length > 1) dialog.querySelector('[aria-live]').textContent = index + 1 + ' / ' + ids.length;
+    }
+    zoom.onclick = () => {
+      zoom.textContent = t(frame.classList.toggle('enlarged') ? 'fit' : 'zoom');
+    };
+    frame.onclick = () => zoom.click();
+    if (ids.length > 1) {
+      const [prev, next] = dialog.querySelectorAll('.viewer-actions button');
+      prev.onclick = () => display(-1);
+      next.onclick = () => display(1);
+      dialog.onkeydown = (e) => {
+        if (frame.classList.contains('enlarged')) return;
+        if (e.key === 'ArrowRight') display(1);
+        if (e.key === 'ArrowLeft') display(-1);
+      };
+    }
+    dialog.querySelector('.dismiss').onclick = () => dialog.close();
+    dialog.onclose = () => dialog.remove();
+    view.append(dialog);
+    display();
+    dialog.showModal();
+  };
+  function waterState(id) {
+    return `${openImage(id, picture(id), 'diagram')}<small>${walk().images[id].credit}</small><p>${t(walk().water[id])}</p>`;
+  }
+  acts.weather = (el) => {
+    view.querySelectorAll('[data-act=weather]').forEach((b) => b.setAttribute('aria-pressed', b === el));
+    $('aquifer').innerHTML = waterState(el.dataset.weather);
+  };
+  function discover(id) {
+    const g = walk().guide[id];
+    return `<section class="discovery">
+      <div class="byline">${Mascot.head('idle')}${t('discovery')}</div>
+      <h2>${t(g.title)}</h2><p>${t(g.story)}</p>
+      ${g.extra ? fieldPhoto(g.extra) : ''}
+      ${
+        id === 'springs'
+          ? `<div class="pair weather">${['dry', 'rain'].map((k) => `<button class="btn" aria-pressed="${k === 'dry'}" data-act="weather" data-weather="${k}">${t(k)}</button>`).join('')}</div>
+      <div id="aquifer" aria-live="polite">${waterState('dry')}</div>`
+          : ''
+      }
+      <strong>${t(g.prompt)}</strong>
+    </section>`;
+  }
   routes.walk = {
     tab: 'home',
     render() {
       const w = walk();
       view.innerHTML =
         back('', 'walks') +
-        `<h1>${w.name}</h1>${place(w.town)}${photo(0)}${stats()}
+        `<h1>${w.name}</h1>${place(w.town)}${fieldPhoto('springs', true)}${stats()}
  <div class="pair">${link('step/1', 'route')}<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('map')} ↗</a></div>
- <section class="paper"><strong>${t('arrive')}</strong> · ${w.arrival}<br><strong>${t('start')}</strong> · ${w.entrance}<p>${t(w.access)}</p>
+ ${guideTools()}<section class="paper"><p>${t('loop')}</p><strong>${t('arrive')}</strong> · ${w.arrival}<br><strong>${t('start')}</strong> · ${w.entrance}<p>${t(w.access)}</p>
  <small>${t('warning')} <a href="${w.source}" target="_blank" rel="noopener">${t('source')} ↗</a></small></section>
- <h2>${t('steps')}</h2><ol>${w.steps.map(([id, title], i) => `<li><a href="#/step/${i + 1}">${t(title)} ${id === w.stamp ? stamp() : ''}<span>›</span></a></li>`).join('')}</ol>${claim()}<p id="offline"></p>`;
+ <h2>${t('steps')}</h2><ol>${w.steps.map(([id, title], i) => `<li><a href="#/step/${i + 1}"><img class="stop-thumb" alt="" src="${imagePath(w.guide[id].photo)}"><div>${t(title)}<small class="story-name">${t(w.guide[id].title)}</small></div> ${id === w.stamp ? stamp() : ''}<span>›</span></a></li>`).join('')}</ol>${claim()}${attribution()}<p id="offline"></p>`;
       navigator.serviceWorker?.ready.then(() => {
         if ($('offline')) $('offline').textContent = '✓ ' + t('offline');
       });
@@ -133,8 +229,8 @@ ${['Sa Roca', 'Sa Punta de n’Amer'].map((name, i) => `<article class="tile">${
       view.innerHTML =
         back('walk', 'steps') +
         `<div class="dots">${w.steps.map((_, n) => `<a href="#/step/${n + 1}" class="${i === n ? 'chosen' : ''}">${n + 1}</a>`).join('')}</div>
- ${photo(0)}<h1>${t(s[1])}</h1><p class="instruction">${t(s[2])}</p>${i >= w.steps.findIndex((x) => x[0] === w.stamp) ? claim() : ''}
- <div class="pair">${i ? link('step/' + i, 'prev', true) : ''}${i + 1 < w.steps.length ? link('step/' + (i + 2), 'next', i >= 3) : link('walk', 'steps', true)}</div><small>${t('warning')}</small>`;
+ ${fieldPhoto(w.guide[s[0]].photo)}<h1>${t(s[1])}</h1><p class="instruction">${t(s[2])}</p>${i >= w.steps.findIndex((x) => x[0] === w.stamp) ? claim() : ''}
+ <div class="pair">${i ? link('step/' + i, 'prev', true) : ''}${i + 1 < w.steps.length ? link('step/' + (i + 2), 'next', i >= 3) : link('walk', 'steps', true)}</div>${guideTools()}${discover(s[0])}<small>${t('warning')}</small>${attribution()}`;
     },
   };
   function stamp() {

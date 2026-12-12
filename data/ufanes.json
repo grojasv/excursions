@@ -5,7 +5,10 @@
   "km": 2.9,
   "minutes": "40–60",
   "arrival": "Ermita de Sant Miquel",
-  "pin": [39.793156, 2.963417],
+  "pin": [
+    39.793156,
+    2.963417
+  ],
   "entrance": "Gabellí Petit",
   "source": "https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes",
   "checked": null,
@@ -18,34 +21,50 @@
   "steps": [
     [
       "gate",
-      { "es": "Entrada de Gabellí Petit", "ca": "Entrada de Gabellí Petit", "en": "Gabellí Petit gate" },
       {
-        "es": "Entrad por la barrera de la finca y seguid el camino junto al torrente y los campos.",
-        "ca": "Entrau per la barrera de la finca i seguiu el camí devora el torrent i els camps.",
-        "en": "Go through the estate gate and follow the track beside the streambed and fields."
+        "es": "Entrada de Gabellí Petit",
+        "ca": "Entrada de Gabellí Petit",
+        "en": "Gabellí Petit gate"
+      },
+      {
+        "es": "Entrad por la barrera junto a la ermita. Seguid el torrent de Sant Miquel entre los campos. A la izquierda se ven las casas de las dos fincas.",
+        "ca": "Entrau per la barrera devora l’ermita. Seguiu el torrent de Sant Miquel entre els camps. A l’esquerra veureu les cases de les dues finques.",
+        "en": "Enter by the chapel and follow the track beside Torrent de Sant Miquel. Look left across the fields for the two farmhouses."
       }
     ],
     [
       "fork",
-      { "es": "La bifurcación", "ca": "La bifurcació", "en": "The fork" },
       {
-        "es": "Buscad las señales hacia el encinar. Seguid las indicaciones de la finca en el cruce.",
-        "ca": "Cercau els senyals cap a l’alzinar. Seguiu les indicacions de la finca a la cruïlla.",
-        "en": "Look for signs to the holm oak woods. Follow the directions posted at the junction."
+        "es": "La bifurcación",
+        "ca": "La bifurcació",
+        "en": "The fork"
+      },
+      {
+        "es": "Los dos caminos llevan a las fuentes. El de la derecha es más llano. Buscad el puente del torrent de Teló y luego el portal de piedra del encinar.",
+        "ca": "Els dos camins duen a les fonts. El de la dreta és més planer. Cercau el pontet del torrent de Teló i després el portell de marès de l’alzinar.",
+        "en": "Both branches reach the springs. The right one is flatter. Look for the little bridge over Torrent de Teló, then the sandstone gateway into the woods."
       }
     ],
     [
       "centre",
-      { "es": "Centro de interpretación", "ca": "Centre d’interpretació", "en": "Interpretation centre" },
       {
-        "es": "Buscad el edificio de piedra. Si os apetece, tomad el desvío señalizado al talayot y al torrent de Biniatró.",
-        "ca": "Cercau l’edifici de pedra. Si vos ve de gust, agafau el desviament senyalitzat cap al talaiot i el torrent de Biniatró.",
-        "en": "Look for the stone building. The signed side trip to the talayot and Torrent de Biniatró is optional."
+        "es": "Centro de interpretación",
+        "ca": "Centre d’interpretació",
+        "en": "Interpretation centre"
+      },
+      {
+        "es": "Al salir del centro, la señal de la derecha indica el desvío opcional al talayot y al torrent de Biniatró. Para ir a las fuentes, seguid el camino de la izquierda.",
+        "ca": "En sortir del centre, el senyal de la dreta indica el desviament opcional al talaiot i al torrent de Biniatró. Per anar a les fonts, seguiu el camí de l’esquerra.",
+        "en": "As you leave the centre, a sign on the right points to the optional talayot and Torrent de Biniatró detour. The left path leads to the springs."
       }
     ],
     [
       "springs",
-      { "es": "Ses Fonts Ufanes", "ca": "Ses Fonts Ufanes", "en": "Ses Fonts Ufanes" },
+      {
+        "es": "Ses Fonts Ufanes",
+        "ca": "Ses Fonts Ufanes",
+        "en": "Ses Fonts Ufanes"
+      },
       {
         "es": "Buscad las fuentes entre las encinas. El agua solo brota a veces. ¡Aunque estén secas, el sello es vuestro!",
         "ca": "Cercau les fonts entre les alzines. L’aigua només brolla de vegades. Encara que estiguin eixutes, el segell és vostre!",
@@ -54,7 +73,11 @@
     ],
     [
       "woods",
-      { "es": "Vuelta por el encinar", "ca": "Tornada per l’alzinar", "en": "Back through the woods" },
+      {
+        "es": "Vuelta por el encinar",
+        "ca": "Tornada per l’alzinar",
+        "en": "Back through the woods"
+      },
       {
         "es": "Seguid el circuito señalizado al salir del bosque. ¿Veis los algarrobos al abrirse el paisaje?",
         "ca": "Seguiu el circuit senyalitzat en sortir del bosc. Veis els garrovers quan s’obre el paisatge?",
@@ -63,12 +86,230 @@
     ],
     [
       "return",
-      { "es": "De nuevo en la entrada", "ca": "De nou a l’entrada", "en": "Back at the gate" },
+      {
+        "es": "De nuevo en la entrada",
+        "ca": "De nou a l’entrada",
+        "en": "Back at the gate"
+      },
       {
         "es": "Retomad el camino de entrada hasta la barrera de Gabellí Petit. ¿Qué os gustaría dibujar?",
         "ca": "Tornau pel camí d’entrada fins a la barrera de Gabellí Petit. Què vos agradaria dibuixar?",
         "en": "Rejoin the approach path and return to the Gabellí Petit gate. What would you like to draw?"
       }
     ]
-  ]
+  ],
+  "images": {
+    "gate": {
+      "credit": "Esperança Perelló",
+      "title": {
+        "es": "El camino de entrada a Gabellí Petit",
+        "ca": "El camí d’entrada a Gabellí Petit",
+        "en": "The approach to Gabellí Petit"
+      }
+    },
+    "woods": {
+      "credit": "Neus Albertí",
+      "title": {
+        "es": "Leña apilada en el encinar",
+        "ca": "Llenya apilada a l’alzinar",
+        "en": "Wood stacked in the oak grove"
+      }
+    },
+    "wren": {
+      "credit": "Sebastià Torrens",
+      "title": {
+        "es": "El chochín y su cola levantada",
+        "ca": "El passaforadí amb la coa dreta",
+        "en": "A wren with its tail held high"
+      }
+    },
+    "centre": {
+      "credit": "Neus Albertí",
+      "title": {
+        "es": "El centro de interpretación entre las encinas",
+        "ca": "El centre d’interpretació entre les alzines",
+        "en": "The interpretation centre among the oaks"
+      }
+    },
+    "springs": {
+      "credit": "Neus Albertí",
+      "title": {
+        "es": "Ses Fonts Ufanes en plena actividad",
+        "ca": "Ses Fonts Ufanes brollant",
+        "en": "Ses Fonts Ufanes in full flow"
+      }
+    },
+    "stream": {
+      "credit": "Neus Albertí",
+      "title": {
+        "es": "El agua se abre paso entre los árboles",
+        "ca": "L’aigua s’obre pas entre els arbres",
+        "en": "Spring water flowing through the trees"
+      }
+    },
+    "carobs": {
+      "credit": "Biel Payeras",
+      "title": {
+        "es": "Los algarrobos de Gabellí Petit",
+        "ca": "Els garrovers de Gabellí Petit",
+        "en": "Carob trees at Gabellí Petit"
+      }
+    },
+    "bridge": {
+      "credit": "Esperança Perelló",
+      "title": {
+        "es": "El torrent de Teló a la salida de la finca",
+        "ca": "El torrent de Teló a la sortida de la finca",
+        "en": "Torrent de Teló at the edge of the estate"
+      }
+    },
+    "map": {
+      "credit": "Secretaria General de la Conselleria d’Agricultura, Pesca i Medi Natural · Cartografia",
+      "title": {
+        "es": "Mapa del recorrido",
+        "ca": "Mapa del recorregut",
+        "en": "Route map"
+      }
+    },
+    "dry": {
+      "credit": "Govern de les Illes Balears · IGME",
+      "title": {
+        "es": "El acuífero en época seca",
+        "ca": "L’aqüífer en època seca",
+        "en": "The aquifer in dry weather"
+      }
+    },
+    "rain": {
+      "credit": "Govern de les Illes Balears · IGME",
+      "title": {
+        "es": "El acuífero con lluvias intensas",
+        "ca": "L’aqüífer amb pluges intenses",
+        "en": "The aquifer after heavy rain"
+      }
+    }
+  },
+  "guide": {
+    "gate": {
+      "photo": "gate",
+      "title": {
+        "es": "Dos fincas, un paisaje",
+        "ca": "Dues finques, un paisatge",
+        "en": "Two estates, one landscape"
+      },
+      "story": {
+        "es": "Las casas de Gabellí Gran y Gabellí Petit eran el corazón de dos fincas agrícolas. Las fuentes y su entorno están protegidos desde 2001.",
+        "ca": "Les cases de Gabellí Gran i Gabellí Petit eren el cor de dues finques agrícoles. Les fonts i el seu entorn estan protegits des del 2001.",
+        "en": "Gabellí Gran and Gabellí Petit each had a farmhouse where people ran the estate. The springs and the land around them have been protected since 2001."
+      },
+      "prompt": {
+        "es": "¿Veis dónde terminan los campos y empieza el bosque?",
+        "ca": "Veis on acaben els camps i comença el bosc?",
+        "en": "Can you spot where the fields turn into forest?"
+      }
+    },
+    "fork": {
+      "photo": "woods",
+      "extra": "wren",
+      "title": {
+        "es": "¿Quién remueve las hojas?",
+        "ca": "Qui remena les fulles?",
+        "en": "Who’s rustling the leaves?"
+      },
+      "story": {
+        "es": "Un mirlo busca comida en el suelo. Más abajo, entre los arbustos, el chochín esconde un nido redondo cubierto de musgo y líquenes.",
+        "ca": "Una mèl·lera cerca menjar a terra. Entre les mates, el passaforadí amaga un niu rodó cobert de molsa i líquens.",
+        "en": "A blackbird may be hunting under the leaves. In the low bushes a tiny wren hides its ball-shaped nest under moss and lichens."
+      },
+      "prompt": {
+        "es": "Quedaos en silencio diez segundos. ¿Cuántos cantos distinguís?",
+        "ca": "Feis silenci deu segons. Quants de cants distingiu?",
+        "en": "Stay quiet for ten seconds. How many different calls can you hear?"
+      }
+    },
+    "centre": {
+      "photo": "centre",
+      "title": {
+        "es": "De refugio de ovejas a museo",
+        "ca": "De sestadors a museu",
+        "en": "From sheep shelter to museum"
+      },
+      "story": {
+        "es": "Aquí descansaban las ovejas. Hoy hay exposiciones y baños. En el desvío, tres grandes losas forman la puerta que queda del antiguo talayot.",
+        "ca": "Aquí descansaven les ovelles. Avui hi ha exposicions i banys. Al desviament, tres grans lloses formen el portal que queda de l’antic talaiot.",
+        "en": "Sheep once rested here. Today the building houses exhibits and toilets. On the side trail, three huge slabs still frame the entrance to a prehistoric stone tower called a talayot."
+      },
+      "prompt": {
+        "es": "¿Cómo levantaríais la piedra de arriba sin una grúa?",
+        "ca": "Com aixecaríeu la pedra de damunt sense grua?",
+        "en": "How would you lift the top stone without a crane?"
+      }
+    },
+    "springs": {
+      "photo": "springs",
+      "extra": "stream",
+      "title": {
+        "es": "El camino secreto del agua",
+        "ca": "El camí amagat de l’aigua",
+        "en": "Where does the water hide?"
+      },
+      "story": {
+        "es": "La lluvia de una zona de 46 km² alimenta las fuentes. Las dos salidas principales se llaman s’Ufana Grossa y s’Ufana Petita.",
+        "ca": "La pluja d’una zona de 46 km² alimenta les fonts. Les dues sortides principals s’anomenen s’Ufana Grossa i s’Ufana Petita.",
+        "en": "Rain falling across 46 km² feeds the springs. The two main outlets are called s’Ufana Grossa and s’Ufana Petita."
+      },
+      "prompt": {
+        "es": "¿Qué dibujo se parece más a lo que veis hoy?",
+        "ca": "Quin dibuix s’assembla més al que veis avui?",
+        "en": "Which picture best matches what you see today?"
+      }
+    },
+    "woods": {
+      "photo": "carobs",
+      "title": {
+        "es": "¿Un árbol en tu helado?",
+        "ca": "Un arbre al teu gelat?",
+        "en": "A tree in your ice cream?"
+      },
+      "story": {
+        "es": "El algarrobo crece con poca agua. Sus vainas se usaban para alimentar al ganado. Hoy la harina de sus semillas ayuda a espesar algunos helados.",
+        "ca": "El garrover creix amb poca aigua. Les garroves servien per alimentar el bestiar. Avui la farina de garroví ajuda a espessir alguns gelats.",
+        "en": "Carob trees need little water. Farmers once fed the pods to livestock. Today the seeds make a thickener used in some ice creams."
+      },
+      "prompt": {
+        "es": "Buscad una vaina larga y curva sin arrancarla.",
+        "ca": "Cercau una garrova llarga i corbada sense arrencar-la.",
+        "en": "Can you spot a long curved pod without picking it?"
+      }
+    },
+    "return": {
+      "photo": "bridge",
+      "title": {
+        "es": "El viaje hasta s’Albufera",
+        "ca": "El viatge fins a s’Albufera",
+        "en": "All the way to s’Albufera"
+      },
+      "story": {
+        "es": "El agua sigue el torrent de Teló. Cerca de la ermita se une a otros torrentes y cruza el llano de Sa Pobla hacia s’Albufera. Una parte llega al mar.",
+        "ca": "L’aigua segueix el torrent de Teló. Devora l’ermita s’ajunta amb altres torrents i travessa el pla de sa Pobla cap a s’Albufera. Una part arriba a la mar.",
+        "en": "The water runs down Torrent de Teló. Near the chapel it joins other streams and crosses the Sa Pobla plain to the wetlands of s’Albufera. Some reaches the sea."
+      },
+      "prompt": {
+        "es": "Trazad con el dedo el viaje de una gota hasta el mar.",
+        "ca": "Dibuixau amb el dit el viatge d’una gota fins a la mar.",
+        "en": "Trace a raindrop’s journey to the sea with your finger."
+      }
+    }
+  },
+  "water": {
+    "dry": {
+      "es": "El agua se guarda en grietas y cuevas de la roca caliza. Si el nivel queda por debajo de las salidas, el bosque parece seco.",
+      "ca": "L’aigua queda dins les encletxes i coves de la roca calcària. Si el nivell queda per davall de les sortides, el bosc sembla eixut.",
+      "en": "Rainwater collects in cracks and caves in the limestone. When the water level is below the outlets, the forest floor looks dry."
+    },
+    "rain": {
+      "es": "Con mucha lluvia el nivel sube hasta las grietas de la superficie. El agua brota entre los árboles hasta que el nivel vuelve a bajar.",
+      "ca": "Quan plou molt, el nivell puja fins a les encletxes de la superfície. L’aigua brolla entre els arbres fins que el nivell torna a baixar.",
+      "en": "Heavy rain raises the water level to cracks at the surface. Water bursts out among the trees until the level drops again."
+    }
+  }
 }

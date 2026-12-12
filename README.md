@@ -18,7 +18,7 @@
 
 Pick a town or use your location to estimate the straight-line distance to the chapel near the start. Follow the six stops at Ses Fonts Ufanes and collect Sargui’s stamp at the springs, even on a dry day. Sa Roca and Sa Punta de n’Amer are coming soon.
 
-**Pilot guide.** The arrival pin, parking and junctions still need an on-foot check. Follow signs and local instructions. The landscapes are illustrations. See the [official visitor information](https://caib.es/sites/espaisnaturalsprotegits/es/monumento_natural_de_ses_fonts_ufanes/) before setting out.
+**Pilot guide.** The arrival pin, parking and junctions still need an on-foot check. Follow signs and local instructions. The catalogue uses illustrations. Each stop has a credited photograph and a family activity. Open Photos to browse the eight pictures or Trail map to zoom in. At the springs, switch between dry weather and heavy rain to explore the aquifer. The guide, gallery and map are available offline after installation. See the [official visitor information](https://caib.es/sites/espaisnaturalsprotegits/es/monumento_natural_de_ses_fonts_ufanes/) before setting out.
 
 ## Keep a memory
 
