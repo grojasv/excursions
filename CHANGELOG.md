@@ -2,6 +2,11 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.3.1] - 2026-12-23
+### Changed
+- **Kit 1.7.1** (from 1.6.1), installed by the kit-update workflow after this app's tests passed with it. What changed: [the skeleton's docs/KIT.md](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md).
+- Service worker cache `excursions-0.3.1`.
+
 ## [0.3.0] - 2026-12-12
 ### Changed
 - Give Ses Fonts Ufanes a dated oak and springs stamp. Include every saved photo and drawing in the postcard by default with individual and global opt-outs.
