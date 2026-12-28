@@ -15,6 +15,7 @@
     { id: 'cuber' },
     { id: 'es-trenc' },
     { id: 'boquer' },
+    { id: 'freu' },
   ];
   for (const w of LIST) if (!w.soon) App.need(w.id, null);
 

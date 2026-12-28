@@ -2,6 +2,14 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.5.0] - 2026-12-28
+### Added
+- **Es Salt des Freu** (Orient), the ninth walk (`data/freu.json`): six stops down to the waterfall, with the old mill, the springs and the rock that grows over leaves. Nine credited photos, a map drawn from OpenStreetMap data and its own stamp. The stamp is won at the first view of the falls, dry or not, and a family that finds the stream too strong is told not to cross and to take it all the same.
+### Changed
+- The README no longer counts the walks in words.
+### Fixed
+- The stamps of the island keep fully clear of the "where do you start" button with big text.
+
 ## [0.4.1] - 2026-12-28
 ### Fixed
 - With big text or a wide font a stamp could sit under the "where do you start" button of the island: stamps keep clear of it.

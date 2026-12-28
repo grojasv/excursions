@@ -339,7 +339,7 @@
       from = view.querySelector('.from').getBoundingClientRect(),
       bubble = $('bubble').getBoundingClientRect(),
       corner = wide ? undefined : [bubble.left - box.left + parseFloat(getComputedStyle($('bubble')).maxWidth) + size / 2 + 2, Math.min(host.top + 12, bubble.top) - box.top - size / 2];
-    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], [from.right - box.left + size / 2, from.bottom - box.top + size / 2 - 6], corner);
+    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], [from.right - box.left + size / 2, from.bottom - box.top + size / 2], corner);
     isle.style.setProperty('--spot', `${size}px`);
     isle.style.setProperty('--card-h', `${wide ? 0 : at.height}px`);
     view.querySelectorAll('.spot').forEach((b, i) => {

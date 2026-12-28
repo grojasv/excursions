@@ -1,0 +1,386 @@
+{
+  "id": "freu",
+  "name": "Es Salt des Freu",
+  "town": "Orient",
+  "km": 3,
+  "minutes": "90–120",
+  "level": "medium",
+  "tagline": {
+    "es": "Cuando ha llovido, el agua salta 41 metros.",
+    "ca": "Quan ha plogut, l’aigua hi bota 41 metres.",
+    "en": "After rain, the water leaps 41 metres."
+  },
+  "pin": [
+    39.7329,
+    2.7427
+  ],
+  "arrival": "Ma-2100, km 8,5 (Bunyola – Orient)",
+  "entrance": "Camí des Freu",
+  "loop": {
+    "es": "Ida y vuelta por el mismo camino, unos 3 km en total. Hasta el Salt hay entre 20 y 30 minutos, y unos 10 más para bajar hasta el pie. En familia, con paradas, contad entre una hora y media y dos.",
+    "ca": "Anada i tornada pel mateix camí, uns 3 km en total. Fins as Salt hi ha entre 20 i 30 minuts, i uns 10 més per baixar fins al peu. En família, amb aturades, comptau-hi entre una hora i mitja i dues.",
+    "en": "There and back the same way, about 3 km in all. It is 20 to 30 minutes to the falls, and about 10 more down to the foot of them. As a family, with stops, allow an hour and a half to two hours."
+  },
+  "access": {
+    "es": "No hay aparcamiento, solo unos pocos sitios junto a la carretera. Id temprano y no tapéis el paso: algún día de mucha gente la han tenido que cortar. Buscad el cartel de madera «Santa Maria: 2 h 40 min».",
+    "ca": "No hi ha aparcament, només uns quants llocs vora la carretera. Anau-hi prest i no tapeu el pas: qualque dia de molta gent l’han hagut de tallar. Cercau el cartell de fusta «Santa Maria: 2 h 40 min».",
+    "en": "There is no car park, just a few places by the road. Go early and don’t block the way: on very busy days the road has had to be closed. Look for the wooden sign “Santa Maria: 2 h 40 min”."
+  },
+  "warning": {
+    "es": "Las piedras mojadas resbalan mucho: llevad botas y no os acerquéis al borde del Salt. Si el torrente baja con fuerza, no lo crucéis. El camino pasa por fincas privadas: cerrad las barreras y no encendáis fuego.",
+    "ca": "Les pedres banyades llenegen molt: duis botes i no vos acosteu a la vora des Salt. Si el torrent baixa fort, no el passeu. El camí travessa finques privades: tancau les barreres i no hi encengueu foc.",
+    "en": "Wet stones are very slippery: wear boots and keep away from the edge of the falls. If the stream is running fast, don’t cross it. The path goes through private land: close the gates and light no fires."
+  },
+  "season": {
+    "es": "Los mejores días son los de después de llover, de octubre a abril. En verano puede estar seco del todo. Es un sitio frío: llevad abrigo y unos calcetines de repuesto.",
+    "ca": "Els millors dies són els de després de ploure, d’octubre a abril. A l’estiu pot estar ben eixut. Hi fa fresca: duis abric i uns calcetins de recanvi.",
+    "en": "The best days are after rain, from October to April. In summer it can be completely dry. It is a chilly place: bring a warm layer and spare socks."
+  },
+  "source": "https://intranet.caib.es/geoturfront/fichero/download/700/LIG%20SALT%20DES%20FREU%20CAT.pdf",
+  "sourceName": "Govern de les Illes Balears · Llocs d’interès geològic, Salt des Freu",
+  "sources": [
+    {
+      "url": "https://intranet.caib.es/geoturfront/fichero/download/700/LIG%20SALT%20DES%20FREU%20CAT.pdf",
+      "for": "start at km 8.5, the wooden sign, 20 minutes, difficulty 2 of 3, 41 m with falls of 22 and 15 m, the mill that used the upper fall, how travertine is made, slippery rocks, dry in summer"
+    },
+    {
+      "url": "https://www.turismepetit.com/excursion/excursion-es-salt-des-freu/",
+      "for": "the walk with children (November 2026): stony path, two fences with steps, the stream from stone to stone, 20 to 30 minutes and 10 more to the foot, no car park, no fires, a cold place"
+    },
+    {
+      "url": "https://en.arabalears.cat/society/salto-freu-through-which-the-life-of-the-orient-valley-seeps_130_5613568.html",
+      "for": "the springs, the ruined houses, the three convicts of August 1804 (after Tomàs Vibot), muleteers and shepherds (January 2026)"
+    },
+    {
+      "url": "https://www.mallorca.com/en/guide/sights/es-salt-des-freu",
+      "for": "October to April and after rain, parking by the road"
+    },
+    {
+      "url": "https://www.ultimahora.es/noticias/part-forana/2021/01/17/1230651/saturacion-del-salt-des-freu-obliga-cerrar-carretera-bunyola.html",
+      "for": "the road closed on a busy day (January 2021)"
+    },
+    {
+      "url": "https://thingstodoinmallorca.org/places/es-salt-des-freu/",
+      "for": "3.1 km there and back, private land, the stream drains the Orient valley"
+    },
+    {
+      "url": "https://dcvb.iec.cat/results.asp?word=freu",
+      "for": "freu: a strait of sea, and in Mallorca a narrow way between two mountains"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=16/39.7280/2.7450",
+      "for": "coordinates"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the map, drawn from its data (ODbL)"
+    }
+  ],
+  "checked": null,
+  "cover": "foot",
+  "stamp": "falls",
+  "claim": {
+    "es": "¡Ya vemos el Salt!",
+    "ca": "Ja veim es Salt!",
+    "en": "We can see the falls!"
+  },
+  "prompt": {
+    "es": "Si el agua del Salt fuera un animal, ¿cuál sería?",
+    "ca": "Si l’aigua des Salt fos un animal, quin seria?",
+    "en": "If the falling water were an animal, which one would it be?"
+  },
+  "steps": [
+    [
+      "start",
+      {
+        "es": "El camino del Freu",
+        "ca": "El camí des Freu",
+        "en": "The Freu path"
+      },
+      {
+        "es": "Seguid el camino de piedras hacia abajo, con los campos al lado. Cuando paséis una barrera, ¡el último la cierra!",
+        "ca": "Seguiu el camí de pedres cap avall, amb els camps al costat. Quan passeu una barrera, el darrer la tanca!",
+        "en": "Follow the stony path downhill, with the fields beside you. When you go through a gate, the last one through closes it!"
+      }
+    ],
+    [
+      "houses",
+      {
+        "es": "Las fuentes y las casas viejas",
+        "ca": "Les fonts i les cases velles",
+        "en": "The springs and the old houses"
+      },
+      {
+        "es": "A la derecha hay dos fuentes y, más abajo, a la izquierda, las paredes de unas casas. No entréis: pueden caer piedras.",
+        "ca": "A la dreta hi ha dues fonts i, més avall, a l’esquerra, les parets d’unes cases. No hi entreu: hi poden caure pedres.",
+        "en": "There are two springs on your right and, further down on the left, the walls of some old houses. Don’t go in: stones could fall."
+      }
+    ],
+    [
+      "stream",
+      {
+        "es": "De piedra en piedra",
+        "ca": "De pedra en pedra",
+        "en": "From stone to stone"
+      },
+      {
+        "es": "Pasad la valla por la escalerita y cruzad el torrente de piedra en piedra. Si baja fuerte, no paséis: el sello de la parada 4 es vuestro igual.",
+        "ca": "Passau la tanca per l’escaleta i travessau el torrent de pedra en pedra. Si baixa fort, no el passeu: el segell de l’aturada 4 és vostre igualment.",
+        "en": "Climb over the fence by its little steps and cross the stream from stone to stone. If it is running fast, don’t cross: the stamp at stop 4 is yours all the same."
+      }
+    ],
+    [
+      "falls",
+      {
+        "es": "El Salt, desde arriba",
+        "ca": "Es Salt, des de dalt",
+        "en": "The falls from above"
+      },
+      {
+        "es": "Bajad por el camino del bosque hasta ver el Salt. Quedaos en el camino, lejos del borde. ¡El sello es vuestro, con agua o sin ella!",
+        "ca": "Baixau pel camí del bosc fins que vegeu es Salt. Quedau-vos al camí, enfora de la vora. El segell és vostre, amb aigua o sense!",
+        "en": "Go down the woodland path until you see the falls. Stay on the path, well away from the edge. The stamp is yours, water or no water!"
+      }
+    ],
+    [
+      "mill",
+      {
+        "es": "El molino viejo",
+        "ca": "El molí vell",
+        "en": "The old mill"
+      },
+      {
+        "es": "Junto al Salt están las paredes de un molino. Miradlo de cerca, pero no trepéis.",
+        "ca": "Vora es Salt hi ha les parets d’un molí. Mirau-lo de prop, però no vos hi enfileu.",
+        "en": "Next to the falls stand the walls of a mill. Have a close look, but don’t climb on it."
+      }
+    ],
+    [
+      "foot",
+      {
+        "es": "Al pie del Salt",
+        "ca": "Al peu des Salt",
+        "en": "At the foot of the falls"
+      },
+      {
+        "es": "Diez minutos de bajada, con curvas y piedras. Si ha llovido mucho, podéis dar media vuelta antes. Volved por el mismo camino.",
+        "ca": "Deu minuts de baixada, amb voltes i pedres. Si ha plogut molt, podeu fer mitja volta abans. Tornau pel mateix camí.",
+        "en": "Ten minutes down a steep, stony zigzag. If it has rained a lot, you can turn back before this. Go back the same way."
+      }
+    ]
+  ],
+  "images": {
+    "valley": {
+      "credit": "Antoni Sureda",
+      "title": {
+        "es": "El valle de Orient. Al fondo, el paso entre las montañas",
+        "ca": "La vall d’Orient. Al fons, el pas entre les muntanyes",
+        "en": "The Orient valley. At the back, the gap in the mountains"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:VallOrient2.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "wood": {
+      "credit": "Pau Cabot",
+      "title": {
+        "es": "Un encinar de la sierra de Tramuntana",
+        "ca": "Un alzinar de la serra de Tramuntana",
+        "en": "A holm oak wood in the Tramuntana mountains"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Alzinar.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "stream": {
+      "credit": "gnosne",
+      "title": {
+        "es": "El agua entre las piedras",
+        "ca": "L’aigua entre les pedres",
+        "en": "The water among the stones"
+      },
+      "source": "https://www.flickr.com/photos/gnosne/12618206473/",
+      "licence": "CC BY 2.0"
+    },
+    "frogs": {
+      "credit": "airsynth",
+      "title": {
+        "es": "Ranas en el torrente de Coanegra. ¿Cuántas veis?",
+        "ca": "Granotes al torrent de Coanegra. Quantes en veis?",
+        "en": "Frogs in the Coanegra stream. How many can you see?"
+      },
+      "source": "https://www.flickr.com/photos/airsynth/13958181788/",
+      "licence": "CC BY 2.0"
+    },
+    "forest": {
+      "credit": "rinconabogado",
+      "title": {
+        "es": "Un salto pequeño, en medio del bosque",
+        "ca": "Un salt petit, enmig del bosc",
+        "en": "A little waterfall in the middle of the wood"
+      },
+      "source": "https://www.flickr.com/photos/152990287@N03/30894363707/",
+      "licence": "CC BY 2.0"
+    },
+    "falls": {
+      "credit": "Antoni Sureda",
+      "title": {
+        "es": "El agua que cae",
+        "ca": "L’aigua que cau",
+        "en": "The falling water"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:EsFreu.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "mill": {
+      "credit": "Chixoy",
+      "title": {
+        "es": "El molino viejo, en 2008",
+        "ca": "El molí vell, el 2008",
+        "en": "The old mill in 2008"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Mol%C3%AD_aiguader_des_Freu.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    "foot": {
+      "credit": "Margolum",
+      "title": {
+        "es": "El Salt, visto desde abajo",
+        "ca": "Es Salt, vist des de baix",
+        "en": "The falls, seen from below"
+      },
+      "source": "https://www.flickr.com/photos/margolum/6988039061/",
+      "licence": "CC BY-SA 2.0"
+    },
+    "moss": {
+      "credit": "Margolum",
+      "title": {
+        "es": "El agua baja sobre la roca y el musgo",
+        "ca": "L’aigua baixa per damunt la roca i la molsa",
+        "en": "The water runs down over rock and moss"
+      },
+      "source": "https://www.flickr.com/photos/margolum/6988033527/",
+      "licence": "CC BY-SA 2.0"
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta, con las paradas",
+        "ca": "Mapa aproximat de la ruta, amb les aturades",
+        "en": "Approximate map of the walk, with its stops"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  "guide": {
+    "start": {
+      "photo": "valley",
+      "title": {
+        "es": "¿Qué es un freu?",
+        "ca": "Què és un freu?",
+        "en": "What is a freu?"
+      },
+      "story": {
+        "es": "«Freu» quiere decir paso estrecho. Puede ser un brazo de mar entre dos islas o, como aquí, un paso entre dos montañas. ¡El agua y el camino se tienen que hacer sitio!",
+        "ca": "Un freu és un pas estret. Pot ser un braç de mar entre dues illes o, com aquí, un pas entre dues muntanyes. L’aigua i el camí s’hi han de fer lloc tots dos!",
+        "en": "“Freu” means a narrow way through. It can be a strip of sea between two islands or, like here, a gap between two mountains. The water and the path have to squeeze in together!"
+      },
+      "prompt": {
+        "es": "Mirad las montañas de delante. ¿Por dónde creéis que se escapa el agua del valle?",
+        "ca": "Mirau les muntanyes de davant. Per on creis que s’escapa l’aigua de la vall?",
+        "en": "Look at the mountains ahead. Where do you think the water gets out of the valley?"
+      }
+    },
+    "houses": {
+      "photo": "wood",
+      "title": {
+        "es": "Los tres ladrones",
+        "ca": "Els tres lladres",
+        "en": "The three robbers"
+      },
+      "story": {
+        "es": "En agosto de 1804, tres presos se escaparon de la cárcel de Palma. Llegaron hasta aquí, robaron en las casas del Freu y se llevaron un buen botín.",
+        "ca": "L’agost del 1804, tres presos es varen escapar de la presó de Palma. Varen arribar fins aquí, varen robar les cases des Freu i se’n varen dur un bon botí.",
+        "en": "In August 1804, three prisoners escaped from the jail in Palma. They came all the way here, robbed the Freu houses and got away with plenty of loot."
+      },
+      "prompt": {
+        "es": "Si fuerais los ladrones, ¿dónde esconderíais el tesoro? Elegid un escondite.",
+        "ca": "Si fóssiu els lladres, on amagaríeu el tresor? Triau un amagatall.",
+        "en": "If you were the robbers, where would you hide the treasure? Pick a hiding place."
+      }
+    },
+    "stream": {
+      "photo": "stream",
+      "extra": "frogs",
+      "title": {
+        "es": "El torrente que aparece y desaparece",
+        "ca": "El torrent que apareix i desapareix",
+        "en": "The stream that comes and goes"
+      },
+      "story": {
+        "es": "Este torrente recoge el agua de todo el valle de Orient. Después de llover baja lleno y hace mucho ruido. ¡En verano se puede secar del todo!",
+        "ca": "Aquest torrent recull l’aigua de tota la vall d’Orient. Després de ploure baixa ple i fa molt de renou. A l’estiu es pot eixugar del tot!",
+        "en": "This stream collects the water of the whole Orient valley. After rain it is full and very noisy. In summer it can dry up completely!"
+      },
+      "prompt": {
+        "es": "¿Cuántas piedras habéis pisado para cruzar? ¿Quién lo hace con menos?",
+        "ca": "Quantes pedres heu trepitjat per passar? Qui ho fa amb menys?",
+        "en": "How many stones did you step on to get across? Who can do it with the fewest?"
+      }
+    },
+    "falls": {
+      "photo": "falls",
+      "extra": "forest",
+      "title": {
+        "es": "Alto como una casa de trece pisos",
+        "ca": "Alt com una casa de tretze pisos",
+        "en": "As tall as a thirteen-storey building"
+      },
+      "story": {
+        "es": "El agua baja 41 metros, pero no de un solo salto. Primero da uno de 22 metros y después otro de 15. Entre los dos, corre y salpica sobre las piedras.",
+        "ca": "L’aigua baixa 41 metres, però no d’un sol bot. Primer en fa un de 22 metres i després un altre de 15. Entremig, corre i esquitxa per damunt les pedres.",
+        "en": "The water drops 41 metres, but not in one go. First it leaps 22 metres, and later another 15. In between, it runs and splashes over the stones."
+      },
+      "prompt": {
+        "es": "Cerrad los ojos. ¿A qué se parece el ruido del agua? Y si hoy no hay, ¿qué oís?",
+        "ca": "Tancau els ulls. A què s’assembla el renou de l’aigua? I si avui no n’hi ha, què sentiu?",
+        "en": "Close your eyes. What does the sound of the water remind you of? If there is none today, what can you hear?"
+      }
+    },
+    "mill": {
+      "photo": "mill",
+      "title": {
+        "es": "El torrente trabajaba",
+        "ca": "El torrent feia feina",
+        "en": "The stream had a job"
+      },
+      "story": {
+        "es": "¡Aquí el agua hacía harina! Con su fuerza giraba una piedra redonda y muy pesada, la muela, que aplastaba el grano. Por eso el molino está justo al lado del Salt.",
+        "ca": "Aquí l’aigua feia farina! Amb la seva força voltava una pedra rodona i molt feixuga, la mola, que esclafava el gra. Per això el molí és just devora es Salt.",
+        "en": "Here the water made flour! Its push turned a round, very heavy stone, the millstone, which crushed the grain. That is why the mill is right beside the falls."
+      },
+      "prompt": {
+        "es": "En la foto hay una muela rota, en el suelo. ¿La encontráis también aquí?",
+        "ca": "A la foto hi ha una mola rompuda, en terra. La trobau també aquí?",
+        "en": "There is a broken millstone on the ground in the photo. Can you find it here too?"
+      }
+    },
+    "foot": {
+      "photo": "foot",
+      "extra": "moss",
+      "title": {
+        "es": "La roca que crece",
+        "ca": "La roca que creix",
+        "en": "The rock that grows"
+      },
+      "story": {
+        "es": "El agua lleva un polvillo de piedra que no se ve. Al caer, se pega a hojas y ramas y se vuelve roca. La hoja se pudre, ¡pero queda su molde! Se llama travertino.",
+        "ca": "L’aigua duu un polsim de pedra que no es veu. Quan cau, el polsim s’aferra a fulles i branques i es torna roca. La fulla es podreix, però en queda el motlle! Es diu travertí.",
+        "en": "The water carries stone too fine to see. As it falls, the stone sticks to leaves and twigs and turns into rock. The leaf rots away, but its shape stays! It is called travertine."
+      },
+      "prompt": {
+        "es": "Buscad una roca llena de agujeritos. ¿Tiene la forma de una hoja o de una ramita?",
+        "ca": "Cercau una roca plena de foradets. Hi ha la forma d’una fulla o d’una branqueta?",
+        "en": "Look for a rock full of little holes. Can you find the shape of a leaf or a twig?"
+      }
+    }
+  }
+}

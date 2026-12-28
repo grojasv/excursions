@@ -134,6 +134,21 @@ window.Motifs = {
       <circle cx="137" cy="99" r="3" fill="#fff8e4" stroke="none"/>
       <path d="M90 133q15-4 28 1" stroke="#fff8e4" fill="none" stroke-width="3.5"/>
     </g>`,
+
+    freu: `<g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 92V80M112 90V76M206 124V108" fill="none" stroke-width="5"/>
+      <path d="M66 82q-5-14 10-17 6-10 18-5 9-7 19-1 14-3 16 9 11 4 4 13-3 3-9 3H72q-4 0-6-2z" stroke="none"/>
+      <path d="M184 111q-3-13 11-15 8-9 19-3 15-1 15 11 6 9-5 10h-35q-4 0-5-3z" stroke="none"/>
+      <path d="M78 74q9-4 17 0M196 104q8-3 15 0" stroke="#fff8e4" fill="none" stroke-width="3"/>
+      <path d="M58 174V112q2-14 14-18l22-6h32q18 1 18 18v20h46l34-4q12 2 14 16l4 36z" stroke="none"/>
+      <path d="M70 112l14-5M66 132l12 2M72 156l16-5M216 138l12 3M212 160l14-4" stroke="#fff8e4" fill="none" stroke-width="3.5"/>
+      <path d="M100 91h26q15 1 15 17v26h-31v-27q0-5-10-5z" fill="#fff8e4" stroke="none"/>
+      <path d="M112 98q8 1 8 10v19M125 98q7 2 7 11v18" fill="none" stroke-width="3.5"/>
+      <path d="M108 133h60q18 1 18 17v25h-34v-22q0-6-9-6h-35z" fill="#fff8e4" stroke="none"/>
+      <path d="M116 140h42q9 1 9 10v20M170 141q8 2 8 10v19" fill="none" stroke-width="3.5"/>
+      <circle cx="146" cy="168" r="3.5" fill="#fff8e4" stroke="none"/><circle cx="194" cy="166" r="3.5" fill="#fff8e4" stroke="none"/>
+      <path d="M62 183q11-5 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0M94 193q11-5 22 0t22 0 22 0 22 0 22 0" fill="none" stroke-width="4"/>
+    </g>`,
   },
 
   small: {
@@ -176,5 +191,9 @@ window.Motifs = {
       <path d="M27 21v3"/>
       <path d="M12 23l-1 8M15 23l1 7M21 23l2 8"/>
       <path d="M7 30l13 4 13-4"/>`,
+
+    freu: `<path d="M6 13h7v8h8v8"/>
+      <path d="M13 9q6 0 6 8M21 17q7 0 7 12M21 21q3 0 3 8"/>
+      <path d="M8 33q4-2 8 0t8 0 8 0"/>`,
   },
 };

@@ -15,7 +15,7 @@
 <p align="center"><img src="docs/phones.png" width="760" alt="The island with a corner in colour, a stop of a walk and a stamp postcard"></p>
 
 Mallorca starts in pencil. Every family walk you do brings one corner of the island back to colour and leaves its dated stamp.
-Do all eight and the whole island is in colour.
+Do them all and the whole island is in colour.
 
 ## What it does
 
@@ -38,6 +38,7 @@ Do all eight and the whole island is in colour.
 | La volta a Cúber | Escorca | 4.7 km, easy | A mirror of water among the highest mountains |
 | Es Trenc | Campos | 2.9 km, easy | Who broke es Trenc? The sand knows |
 | Vall de Bóquer | Pollença | 5.5 km, medium | A valley of goats and rocks that ends in the sea |
+| Es Salt des Freu | Orient | 3 km, medium | After rain, a waterfall that leaps 41 metres beside an old mill |
 
 **Places, times and distances are approximate.** The guides are written from official leaflets and local sources, and nobody has
 walked them for this app yet. Follow the signs, and check the source linked in each guide before you set out.

@@ -1,5 +1,16 @@
 [
   {
+    "id": 5,
+    "version": "0.5.0",
+    "date": "2026-12-28",
+    "emoji": "💦",
+    "text": {
+      "es": "¡Excursión nueva! Es Salt des Freu, una cascada en el bosque de Orient, con un molino viejo.",
+      "ca": "Excursió nova! Es Salt des Freu, un salt d’aigua dins el bosc d’Orient, amb un molí vell.",
+      "en": "New walk! Es Salt des Freu, a waterfall in the woods of Orient, with an old mill."
+    }
+  },
+  {
     "id": 4,
     "version": "0.4.0",
     "date": "2026-12-28",
