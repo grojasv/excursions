@@ -14,37 +14,42 @@
 
 <p align="center"><img src="docs/phones.png" width="760" alt="The island with a corner in colour, a stop of a walk and a stamp postcard"></p>
 
-## The island that gets its colours
+Mallorca starts in pencil. Every family walk you do brings one corner of the island back to colour and leaves its dated stamp.
+Do all eight and the whole island is in colour.
 
-The first screen is Mallorca, drawn in pencil. Tap a place to see how far it is, how long it takes and what is there. After the walk, its corner of the island turns to colour and keeps the dated stamp. Do all eight and the whole island is in colour.
+## What it does
 
-| Walk | Where | | What makes it special |
+- **The island is the first screen:** tap a place to see how far it is, how long it takes and what makes it special.
+- **A guide for every walk:** six or seven short stops, each with a photo, one thing to do, a true story and something to look for.
+- **A stamp for being there:** win it at the best spot of the walk, then watch the colour spread over the island.
+- **A family scrapbook:** add photos and drawings to each visit, and share a postcard with the stamp. They stay on your phone, with a backup when you want one.
+- **Works without a connection:** open a walk before you leave, and its photos are stored on your phone.
+- **On the RV Labs kit:** Sargui’s recorded voice, install, updates, What’s new, seasonal costumes and a few secrets.
+
+## The walks
+
+| Walk | Where | Distance | What makes it special |
 |---|---|---|---|
-| Ses Fonts Ufanes | Campanet | 2.9 km · easy | Now and then, water bursts out of the forest floor |
-| Sa Roca | s’Albufera | 3.5 km · easy | Spying on birds from the hides |
-| Sa Punta de n’Amer | Sant Llorenç | 4 km · easy | A little castle that kept watch for pirates |
-| Cala Mondragó | Santanyí | 3.3 km · easy | Two coves, a wood and clues to find |
-| Sa Dragonera | Andratx | 1.1 km · easy | The island where lizards are in charge (closed for works until 2027) |
-| La volta a Cúber | Escorca | 4.7 km · easy | A mirror of water among the highest mountains |
-| Es Trenc | Campos | 2.9 km · easy | Who broke es Trenc? The sand knows |
-| Vall de Bóquer | Pollença | 5.5 km · medium | A valley of goats and rocks that ends in the sea |
+| Ses Fonts Ufanes | Campanet | 2.9 km, easy | Now and then, water bursts out of the forest floor |
+| Sa Roca | s’Albufera | 3.5 km, easy | Spying on birds from the hides |
+| Sa Punta de n’Amer | Sant Llorenç | 4 km, easy | A little castle that kept watch for pirates |
+| Cala Mondragó | Santanyí | 3.3 km, easy | Two coves, a wood and clues to find |
+| Sa Dragonera | Andratx | 1.1 km, easy | The island where lizards are in charge (closed for works until 2027) |
+| La volta a Cúber | Escorca | 4.7 km, easy | A mirror of water among the highest mountains |
+| Es Trenc | Campos | 2.9 km, easy | Who broke es Trenc? The sand knows |
+| Vall de Bóquer | Pollença | 5.5 km, medium | A valley of goats and rocks that ends in the sea |
 
-## A family walk
+**Places, times and distances are approximate.** The guides are written from official leaflets and local sources, and nobody has
+walked them for this app yet. Follow the signs, and check the source linked in each guide before you set out.
 
-Each walk has a few short stops with a credited photograph, one thing to do and something to discover. Any family can win the stamp, also on a day when the springs are dry. Open a walk before you leave: its photos are stored and it works without a connection, and its page says when it is ready.
+## Run it locally
 
-Pick your town, or use your location once, to see straight-line distances. **Locations, times and distances are approximate.** The guides come from official leaflets and local sources; nobody has walked them for this app yet. Follow the signs and local instructions, and check the source linked on each page before setting out.
+```bash
+npm ci && npm start    # then open http://localhost:8786/  (Node.js 22; npm test also needs Google Chrome)
+```
 
-## Keep a memory
+## More
 
-Draw, add a photo or save just the stamp. Each return visit can have its own dated page. The postcard shows the walk's dated stamp and includes every saved photo and drawing from that visit by default. Switch off all images for a stamp-only card or deselect individual ones under Choose images. Preview it before sharing or saving the PNG.
+[How it’s built and tested](docs/DEVELOPMENT.md) · [Rules, and how to add a walk](SPEC.md) · [Changelog](CHANGELOG.md) · [The kit](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md)
 
-The scrapbook lives in this browser. Export a backup from the scrapbook before moving phones or clearing site data. A backup includes private photos and drawings. Your town is remembered on the phone. An exact location is optional and held in memory only. Google Maps opens separately.
-
-## Run locally
-
-Use Node.js 22 and Google Chrome. Run `npm ci`, then `npm start` and open [localhost](http://localhost:8786). Run `npm test` for the checks.
-
-[Development](docs/DEVELOPMENT.md) · [Rules and format of a walk](SPEC.md) · [Changelog](CHANGELOG.md)
-
-<p align="center"><sub>Part of <a href="https://rvlabs.app/">RV Labs</a> · small apps with big mascots.</sub></p>
+<p align="center"><sub>Part of <a href="https://rvlabs.app/">RV Labs</a>: small apps with big mascots.</sub></p>

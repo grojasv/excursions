@@ -16,6 +16,7 @@ All notable changes to Excursions. Format: [Keep a Changelog](https://keepachang
 - The town where the family starts is remembered on the phone, in a sheet behind a small pin. An exact position still never is.
 - A second visit to a walk is offered when its stamp is claimed again another day, instead of from the scrapbook.
 - The way on is always on screen in a walk's page, its stops and the drawing. One stylesheet instead of two layers.
+- The README has the shape of the other RV Labs apps, the list of walks and a new picture, in English.
 - Texts about the springs moved to `data/ufanes.json`.
 - With bigger text the photo of a stop gets smaller, so what to do stays above the button.
 - Two photos of Ses Fonts Ufanes: `stream.jpg` is 1200 px high, and `springs.jpg` loses the white edge of its scan.

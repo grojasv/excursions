@@ -1,5 +1,5 @@
 // Phone screenshots of the app for the README: node scripts/shots.mjs [outDir]
-// Takes the island, a step and a postcard at 390 × 844 (deviceScaleFactor 3), Catalan UI, light theme, from this copy,
+// Takes the island, a step and a postcard at 390 × 844 (deviceScaleFactor 3), English UI, light theme, from this copy,
 // then frames them into docs/phones.png. The single shots stay in outDir (default: a temporary folder) to look at.
 // Change the screens below when they change: pick the two or three most attractive ones, with the mascot in at least one.
 import { chromium } from 'playwright-core';
@@ -16,10 +16,10 @@ const server = await serve();
 const browser = await chromium.launch({ channel: 'chrome' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, locale: 'en-GB', colorScheme: 'light', hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'no-preference' });
 const page = await ctx.newPage();
-// Catalan, muted.
+// English (the README is), muted.
 await page.addInitScript((id) => {
   if (localStorage.getItem(`${id}.lang`)) return;
-  for (const [k, v] of Object.entries({ lang: 'ca', mute: true })) localStorage.setItem(`${id}.${k}`, JSON.stringify(v));
+  for (const [k, v] of Object.entries({ lang: 'en', mute: true })) localStorage.setItem(`${id}.${k}`, JSON.stringify(v));
 }, STORE);
 // A real phone has a status bar on top (env(safe-area-inset-top)); the frame's camera pill stands for it, so leave it room.
 const shot = async (name) => { await page.addStyleTag({ content: '.top { padding-top: 40px !important; }' }); await page.evaluate(() => dispatchEvent(new Event('resize'))); await page.waitForTimeout(500); await page.screenshot({ path: join(out, `${name}.png`) }); };
