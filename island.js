@@ -303,6 +303,7 @@
       document.body.classList.toggle('all-colour', screen.all && !play);
       choose(chosen, { quiet: true });
       layout();
+      if (play && !calm()) view.querySelector('.isle').classList.add('playing'); // the card waits below: the island has the screen to itself
       await paint(active);
       if (play) await playColour(play, active);
     },
@@ -333,6 +334,7 @@
       corner = wide ? undefined : [bubble.left - box.left + parseFloat(getComputedStyle($('bubble')).maxWidth) + size / 2 + 2, Math.min(host.top + 12, bubble.top) - box.top - size / 2];
     const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], corner);
     isle.style.setProperty('--spot', `${size}px`);
+    isle.style.setProperty('--card-h', `${wide ? 0 : at.height}px`);
     view.querySelectorAll('.spot').forEach((b, i) => {
       b.style.left = `${spots[i][0]}px`;
       b.style.top = `${spots[i][1]}px`;
@@ -405,7 +407,6 @@
       return finish();
     }
     App.busy(true, 'colour');
-    isle.classList.add('playing');
     try {
       await wait(Kit.intro.on ? 2600 : 550); // she sees the island as it was
       if (!active()) return;
@@ -425,8 +426,10 @@
       isle.querySelector('.scene').animate({ transform: ['none', 'translateY(5px)', 'translateY(-2px)', 'none'] }, { duration: 260 });
       await Promise.all(washes.map((c, i) => c.animate({ opacity: [0, 1] }, { duration: 620, delay: i * 210, easing: 'ease-out', fill: 'forwards' }).finished));
       if (!active()) return;
-      finish();
       App.fx.burst(button);
+      await wait(800); // she looks at it before the card comes back
+      if (!active()) return;
+      finish();
       $('heroMascot').firstElementChild.animate({ transform: ['none', 'translateY(-16px)', 'none', 'translateY(-9px)', 'none'] }, { duration: 760, easing: 'ease-out' });
     } catch {
       /* she left in the middle: everything is saved */

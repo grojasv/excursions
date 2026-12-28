@@ -1,0 +1,374 @@
+{
+  "id": "sa-roca",
+  "name": "Sa Roca",
+  "town": "s’Albufera",
+  "km": 3.5,
+  "minutes": "120–180",
+  "level": "easy",
+  "tagline": {
+    "es": "Vamos a espiar pájaros sin que nos vean.",
+    "ca": "Anam a espiar ocells sense que ens vegin.",
+    "en": "Let’s spy on birds without being seen."
+  },
+  "pin": [
+    39.7991,
+    3.1191
+  ],
+  "arrival": "Pont dels Anglesos",
+  "entrance": "Centre de Recepció de sa Roca",
+  "loop": {
+    "es": "Un camino llano hasta sa Roca, una vuelta corta con dos observatorios y regreso por el mismo camino. La vuelta pide una hora y media con paradas; en total, en familia, entre dos y tres horas.",
+    "ca": "Un camí pla fins a sa Roca, una volta curta amb dos aguaits i tornada pel mateix camí. La volta demana una hora i mitja amb aturades; tot plegat, en família, entre dues i tres hores.",
+    "en": "A flat track to sa Roca, a short loop with two bird hides, and back the same way. The loop takes an hour and a half with stops; allow two to three hours in all as a family."
+  },
+  "access": {
+    "es": "La entrada es gratuita, pero hace falta un permiso. Lo dan en el Centro de Recepción, de 9 a 16 h, todos los días menos Navidad y Año Nuevo. El aparcamiento está junto a la entrada, en la carretera Ma-12.",
+    "ca": "L’entrada és gratuïta, però fa falta un permís. El donen al Centre de Recepció, de 9 a 16 h, cada dia manco Nadal i Cap d’Any. L’aparcament és devora l’entrada, a la carretera Ma-12.",
+    "en": "Entry is free, but you need a permit. Get it at the Reception Centre, 9 am to 4 pm, every day except Christmas Day and New Year’s Day. The car park is beside the entrance, on the Ma-12 road."
+  },
+  "warning": {
+    "es": "Los perros no pueden entrar, y en los observatorios no se puede comer. Llevad agua y repelente de mosquitos. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "Els cans no hi poden entrar, i dins els aguaits no es pot menjar. Duis aigua i repel·lent de moscards. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "No dogs, and no eating in the hides. Bring water and mosquito repellent. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "El Parque cierra a las 18 h de abril a septiembre, y a las 17 h de octubre a marzo. En abril y octubre pasan más aves de viaje. En verano, es Ras puede estar seco.",
+    "ca": "El Parc tanca a les 18 h d’abril a setembre, i a les 17 h d’octubre a març. A l’abril i a l’octubre hi passen més ocells de viatge. A l’estiu, es Ras pot estar eixut.",
+    "en": "The Park closes at 6 pm from April to September, and at 5 pm from October to March. More travelling birds pass through in April and October. In summer, es Ras can be dry."
+  },
+  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_de_sa_roca/",
+  "sourceName": "Govern de les Illes Balears · Itinerari de sa Roca",
+  "sources": [
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_de_sa_roca/",
+      "for": "the itinerary: distance, time, difficulty"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "for": "the leaflet of the itinerary: the way, Can Bateman, es Ras and its cows, the hill, the pond, the Watkinson hide, the animals"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486081",
+      "for": "the leaflet of the Colombars itinerary: the Gran Canal, its width and date, the 1,500 workers, the bridge and its five arches"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_se_albufera_de_mallorca/",
+      "for": "the name, the English company, opening hours, permit, access and car park, rules, best months"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487583",
+      "for": "opening hours, permit, rules, species brought back (gall faver, becvermell)"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=16/39.7975/3.1115",
+      "for": "the car park and the length of the whole walk, measured on its paths"
+    }
+  ],
+  "checked": null,
+  "cover": "gall",
+  "stamp": "hide",
+  "claim": {
+    "es": "¡Ya estamos en el observatorio!",
+    "ca": "Ja som a l’aguait!",
+    "en": "We’re in the hide!"
+  },
+  "prompt": {
+    "es": "¿Qué pájaro habéis visto desde el observatorio?",
+    "ca": "Quin ocell heu vist des de l’aguait?",
+    "en": "Which bird did you see from the hide?"
+  },
+  "steps": [
+    [
+      "bridge",
+      {
+        "es": "El pont dels Anglesos",
+        "ca": "El pont dels Anglesos",
+        "en": "Pont dels Anglesos"
+      },
+      {
+        "es": "Entrad por el pont dels Anglesos y seguid el camino recto, junto al Gran Canal. A un kilómetro está el Centro de Recepción: pedid allí el permiso.",
+        "ca": "Entrau pel pont dels Anglesos i seguiu el camí recte, devora el Gran Canal. A un quilòmetre hi ha el Centre de Recepció: demanau-hi el permís.",
+        "en": "Go in by Pont dels Anglesos (the Englishmen’s Bridge) and follow the straight track beside the Gran Canal. The Reception Centre is one kilometre away: ask for your permit there."
+      }
+    ],
+    [
+      "bateman",
+      {
+        "es": "Can Bateman",
+        "ca": "Can Bateman",
+        "en": "Can Bateman"
+      },
+      {
+        "es": "Junto a la Recepción, buscad una casa de piedra con tres arcos. Es Can Bateman, y dentro hay una exposición. Podéis verla ahora o a la vuelta.",
+        "ca": "Devora la Recepció cercau una casa de pedra amb tres arcs. És Can Bateman, i a dins hi ha una exposició. La podeu veure ara o en tornar.",
+        "en": "Near Reception, look for a stone house with three arches. This is Can Bateman, and there is an exhibition inside. See it now or on your way back."
+      }
+    ],
+    [
+      "ras",
+      {
+        "es": "El observatorio des Ras",
+        "ca": "L’aguait des Ras",
+        "en": "The hide at es Ras"
+      },
+      {
+        "es": "De Can Bateman sale un sendero estrecho, a mano izquierda. En unos 150 metros llegáis al observatorio, una caseta para mirar pájaros. Entrad despacio y hablad bajito.",
+        "ca": "De Can Bateman surt un caminoi estret, a mà esquerra. En uns 150 metres sou a l’aguait, una caseta per mirar ocells. Entrau-hi a poc a poc i xerrau baixet.",
+        "en": "A narrow path leaves Can Bateman on the left. In about 150 metres you reach the hide, a little hut for watching birds. Go in slowly and whisper."
+      }
+    ],
+    [
+      "hill",
+      {
+        "es": "El turó de sa Roca",
+        "ca": "El turó de sa Roca",
+        "en": "The hill of sa Roca"
+      },
+      {
+        "es": "Seguid el camino y cruzad el puentecito de madera. ¡Mirad si hay peces debajo! Después subid al montículo.",
+        "ca": "Seguiu el camí i passau el pontet de fusta. Mirau si hi ha peixos davall! Després pujau al turó.",
+        "en": "Follow the path and cross the little wooden bridge. Any fish underneath? Then climb the hill."
+      }
+    ],
+    [
+      "hide",
+      {
+        "es": "El observatorio Watkinson",
+        "ca": "L’aguait Watkinson",
+        "en": "The Watkinson hide"
+      },
+      {
+        "es": "Id hasta el cruce, justo después del canal des Sol. A mano izquierda, un camino estrecho lleva al observatorio. ¡Ya estáis: el sello es vuestro!",
+        "ca": "Anau fins a la cruïlla, just passat el canal des Sol. A mà esquerra, un camí estret du a l’aguait. Ja hi sou: el segell és vostre!",
+        "en": "Walk to the crossing, just past the Canal des Sol. On the left, a narrow path leads to the hide. You made it: the stamp is yours!"
+      }
+    ],
+    [
+      "back",
+      {
+        "es": "El pont de sa Roca",
+        "ca": "El pont de sa Roca",
+        "en": "Pont de sa Roca"
+      },
+      {
+        "es": "Salid del observatorio y volved unos pasos atrás, hasta el puente grande. Después volved a la Recepción y seguid el camino recto hasta la entrada.",
+        "ca": "Sortiu de l’aguait i tornau unes passes enrere, fins al pont gran. Després tornau a la Recepció i seguiu el camí recte fins a l’entrada.",
+        "en": "Leave the hide and walk a few steps back, to the big bridge. Then go back to Reception and take the straight track to the entrance."
+      }
+    ]
+  ],
+  "images": {
+    "canal": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486081",
+      "title": {
+        "es": "El Gran Canal y el bosque de la orilla",
+        "ca": "El Gran Canal i el bosc de la vorera",
+        "en": "The Gran Canal and the trees along its bank"
+      }
+    },
+    "bateman": {
+      "credit": "Vicenç Sastre",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "Can Bateman, dibujado",
+        "ca": "Can Bateman, dibuixat",
+        "en": "A drawing of Can Bateman"
+      }
+    },
+    "ras": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "Desde dentro del observatorio des Ras",
+        "ca": "Des de dins l’aguait des Ras",
+        "en": "Looking out from the hide at es Ras"
+      }
+    },
+    "becvermell": {
+      "credit": "Carlos Pache",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "Un macho de pato colorado",
+        "ca": "Un mascle de becvermell, una ànnera",
+        "en": "A male red-crested pochard, a kind of duck"
+      }
+    },
+    "turo": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "El cañizal, visto desde el turó de sa Roca",
+        "ca": "El canyissar, vist des del turó de sa Roca",
+        "en": "The reed bed from the top of the hill"
+      }
+    },
+    "llacuna": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "Las lagunas de sa Roca",
+        "ca": "Les llacunes de sa Roca",
+        "en": "The ponds of sa Roca"
+      }
+    },
+    "aguait": {
+      "credit": "Vicenç Sastre",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "El observatorio del Gran Canal, escondido entre los carrizos",
+        "ca": "L’aguait del Gran Canal, amagat dins el canyet",
+        "en": "The hide on the Gran Canal, tucked into the reeds"
+      }
+    },
+    "gall": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487583",
+      "title": {
+        "es": "Un calamón",
+        "ca": "Un gall faver",
+        "en": "A purple swamphen"
+      }
+    },
+    "cria": {
+      "credit": "Carlos Pache",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "Un calamón da de comer a sus pollos",
+        "ca": "Un gall faver dona menjar als pollets",
+        "en": "A purple swamphen feeding its chicks"
+      }
+    },
+    "pont": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486081",
+      "title": {
+        "es": "El pont de sa Roca",
+        "ca": "El pont de sa Roca",
+        "en": "Pont de sa Roca"
+      }
+    },
+    "map": {
+      "credit": "Vicenç Sastre",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486027",
+      "title": {
+        "es": "El recorrido de sa Roca, dibujado",
+        "ca": "El recorregut de sa Roca, dibuixat",
+        "en": "The sa Roca walk, drawn from above"
+      }
+    }
+  },
+  "guide": {
+    "bridge": {
+      "photo": "canal",
+      "title": {
+        "es": "El mar pequeño",
+        "ca": "La mar petita",
+        "en": "The little sea"
+      },
+      "story": {
+        "es": "Hace muchos siglos, aquí la gente hablaba árabe. A este lugar lo llamaban al-Buhayra, «el mar pequeño», y de ahí viene el nombre de s’Albufera.",
+        "ca": "Fa molts de segles, aquí la gent parlava àrab. D’aquest lloc en deien al-Buhayra, «la mar petita», i d’aquí ve el nom de s’Albufera.",
+        "en": "Many centuries ago, people here spoke Arabic. They called this place al-Buhayra, “the little sea”, and that is where the name s’Albufera comes from."
+      },
+      "prompt": {
+        "es": "Caminad un minuto sin decir nada. ¿Qué suena más fuerte: vuestros pasos, el viento o los pájaros?",
+        "ca": "Caminau un minut sense dir res. Què sentiu més fort: les vostres passes, el vent o els ocells?",
+        "en": "Walk for one minute without a word. What is loudest: your feet, the wind or the birds?"
+      }
+    },
+    "bateman": {
+      "photo": "bateman",
+      "title": {
+        "es": "La máquina que perdió contra el agua",
+        "ca": "La màquina que va perdre contra l’aigua",
+        "en": "The machine that lost to the water"
+      },
+      "story": {
+        "es": "Hace más de 150 años, unos ingleses pusieron aquí una máquina de vapor muy potente. Querían secar toda s’Albufera, pero el agua volvió.",
+        "ca": "Fa més de 150 anys, uns anglesos hi varen posar una màquina de vapor molt potent. Volien eixugar tota s’Albufera, però l’aigua va tornar.",
+        "en": "More than 150 years ago, an English company put a mighty steam engine here. They wanted to dry out all of s’Albufera, but the water came back."
+      },
+      "prompt": {
+        "es": "Después fue una fábrica de papel. Lo hacían con una planta de aquí. Adivinad cuál: ¡está por todas partes!",
+        "ca": "Després va ser una fàbrica de paper. El feien amb una planta d’aquí. Endevinau quina: n’hi ha pertot!",
+        "en": "Later it was a paper factory. They used a plant that grows here. Guess which one: it’s everywhere!"
+      }
+    },
+    "ras": {
+      "photo": "ras",
+      "extra": "becvermell",
+      "title": {
+        "es": "Las vacas jardineras",
+        "ca": "Les vaques jardineres",
+        "en": "The gardening cows"
+      },
+      "story": {
+        "es": "Antes, aquí había un cañizal tan alto que no se podía pasar. Trajeron vacas mallorquinas a pastar, y ahora hay sitio para que naden los patos.",
+        "ca": "Abans, aquí hi havia un canyissar tan alt que no s’hi podia passar. Hi varen dur vaques mallorquines a pasturar, i ara hi ha lloc perquè hi nedin les ànneres.",
+        "en": "This used to be a wall of reeds so tall that nobody could get through. Then Mallorcan cows came to graze, and now there is room for ducks to swim."
+      },
+      "prompt": {
+        "es": "Mirad los dibujos de dentro del observatorio. ¿Cuál de esos pájaros encontráis fuera?",
+        "ca": "Mirau els dibuixos de dins l’aguait. Quin d’aquells ocells trobau a fora?",
+        "en": "Look at the pictures inside the hide. Which of those birds can you find outside?"
+      }
+    },
+    "hill": {
+      "photo": "turo",
+      "extra": "llacuna",
+      "title": {
+        "es": "Una montañita hecha a propósito",
+        "ca": "Una muntanyeta feta a posta",
+        "en": "A hill made on purpose"
+      },
+      "story": {
+        "es": "Este montículo es la tierra que sacaron para hacer la laguna de aquí abajo. En la laguna pasan un tiempo animales heridos, antes de volver a ser libres.",
+        "ca": "Aquest turó és la terra que varen treure per fer la llacuna d’aquí davall. A la llacuna hi passen un temps animals ferits, abans de tornar a ser lliures.",
+        "en": "This hill is the earth they dug out to make the pond below. Injured animals spend some time in the pond before they go free again."
+      },
+      "prompt": {
+        "es": "Girad despacio, una vuelta entera. ¿De qué hay más: agua, cañas o cielo?",
+        "ca": "Feis una volta en rodó, a poc a poc. De què n’hi ha més: d’aigua, de canyes o de cel?",
+        "en": "Turn slowly, all the way round. Which is there most of: water, reeds or sky?"
+      }
+    },
+    "hide": {
+      "photo": "aguait",
+      "extra": "cria",
+      "title": {
+        "es": "Azul, morado y con el pico rojo",
+        "ca": "Blau, morat i amb el bec vermell",
+        "en": "Blue, purple and red-beaked"
+      },
+      "story": {
+        "es": "El calamón había desaparecido de s’Albufera, y el Parque lo trajo de nuevo. Hoy vuelve a criar aquí.",
+        "ca": "El gall faver havia desaparegut de s’Albufera, i el Parc l’hi va tornar a dur. Avui hi cria una altra vegada.",
+        "en": "The purple swamphen had vanished from s’Albufera, and the Park brought it back. Now it raises its chicks here again."
+      },
+      "prompt": {
+        "es": "Quedaos quietos durante diez respiraciones. ¿Qué se mueve primero: un pájaro, un pez o una tortuga?",
+        "ca": "Estau quiets durant deu respiracions. Què es mou primer: un ocell, un peix o una tortuga?",
+        "en": "Keep still for ten breaths. What moves first: a bird, a fish or a turtle?"
+      }
+    },
+    "back": {
+      "photo": "pont",
+      "title": {
+        "es": "Mil quinientos hombres y un canal",
+        "ca": "Mil cinc-cents homes i un canal",
+        "en": "Fifteen hundred men and a canal"
+      },
+      "story": {
+        "es": "Unos 1.500 hombres abrieron canales por aquí, y terminaron el Gran Canal en 1871. Mide 50 metros de ancho: ¡lo que mide de largo una piscina olímpica!",
+        "ca": "Uns 1.500 homes varen obrir canals per aquí, i varen acabar el Gran Canal el 1871. Fa 50 metres d’ample: com una piscina olímpica de llarg!",
+        "en": "About 1,500 men dug canals here, and the Gran Canal was finished in 1871. It is 50 metres wide: as wide as an Olympic pool is long!"
+      },
+      "prompt": {
+        "es": "Los arcos de un puente también se llaman ojos. ¿Cuántos ojos tiene este?",
+        "ca": "Els arcs d’un pont també es diuen ulls. Quants d’ulls té aquest?",
+        "en": "In Mallorca, the arches of a bridge are called its “eyes”. How many eyes has this one got?"
+      }
+    }
+  }
+}

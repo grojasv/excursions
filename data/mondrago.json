@@ -1,0 +1,418 @@
+{
+  "id": "mondrago",
+  "name": "Cala Mondragó",
+  "town": "Santanyí",
+  "km": 3.3,
+  "minutes": "90–120",
+  "level": "easy",
+  "tagline": {
+    "es": "Dos calas, un bosque y pistas que encontrar.",
+    "ca": "Dues cales, un bosc i pistes per trobar.",
+    "en": "Two coves, a wood and clues to find."
+  },
+  "pin": [
+    39.3567,
+    3.1904
+  ],
+  "arrival": "Ses Fonts de n’Alis",
+  "entrance": "Centre d’informació del Parc",
+  "loop": {
+    "es": "Bajamos por el bosque a la primera cala, vamos junto al mar a la segunda, rodeamos la punta y volvemos por el mismo camino. En familia, entre una hora y media y dos horas.",
+    "ca": "Baixam pel bosc a la primera cala, anam vora mar a la segona, voltam la punta i tornam pel mateix camí. En família, entre una hora i mitja i dues hores.",
+    "en": "Down through the woods to the first cove, along the sea to the second, round the headland, and back the same way. Allow an hour and a half to two hours as a family."
+  },
+  "access": {
+    "es": "Aparcad en ses Fonts de n’Alis, junto al centro de información (de 9 a 16 h, salvo algunos festivos). En la temporada de verano el aparcamiento se paga. Hay baños cerca de la playa.",
+    "ca": "Aparcau a ses Fonts de n’Alis, devora el centre d’informació (de 9 a 16 h, manco alguns festius). A la temporada d’estiu l’aparcament es paga. Hi ha banys prop de la platja.",
+    "en": "Park at Ses Fonts de n’Alis, next to the information centre (9 am to 4 pm, except some holidays). You pay to park in the summer season. There are toilets near the beach."
+  },
+  "warning": {
+    "es": "En la punta hay acantilados: id de la mano. No toquéis las orugas de los pinos, porque sus pelos hacen daño. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "A la punta hi ha penya-segats: anau-hi de la mà. No toqueu les erugues dels pins, perquè els seus pèls fan mal. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "There are cliffs at the headland: hold hands. Don’t touch the caterpillars from the pine trees; their hairs can hurt you. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "En verano viene mucha gente, y el estanque queda medio vacío. En invierno se llena de agua. Los perros deben ir atados, y no por las playas.",
+    "ca": "A l’estiu hi ve molta gent, i l’estany queda mig buit. A l’hivern s’omple d’aigua. Els cans han d’anar fermats, i no per les platges.",
+    "en": "It is busy in summer, and the pond is half empty. In winter it fills with water. Dogs must be on a lead, and not on the beaches."
+  },
+  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/3_itinerari_de_sa_punta_de_ses_gatoves/",
+  "sourceName": "Govern de les Illes Balears · Parc natural de Mondragó",
+  "sources": [
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_del_mirador_de_ses_fonts_de_naalis/",
+      "for": "the first part, from the car park to the first beach: distance, time"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487499",
+      "for": "its leaflet: the gaps in the wall, the old fields, the viewpoint, witches’ nests, the pond, the names of the beach, travelling birds, the path to s’Amarador"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/3_itinerari_de_sa_punta_de_ses_gatoves/",
+      "for": "the headland loop: distance, time"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487521",
+      "for": "its leaflet: the lime kiln, the caterpillars, the wind-bent pines, the fossils, the smugglers’ hiding place"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/4_itinerari_de_samarador/",
+      "for": "s’Amarador, the biggest beach in the Park"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487513",
+      "for": "its leaflet: what the name s’Amarador means"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487558",
+      "for": "the map, the cliffs, the rules for dogs, the toad"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_mondrago/",
+      "for": "car park and information centre, opening hours, rules"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=16/39.3520/3.1880",
+      "for": "the path between the beaches and the length of the whole walk, measured on its paths"
+    }
+  ],
+  "checked": null,
+  "cover": "punta",
+  "stamp": "point",
+  "claim": {
+    "es": "¡Ya vemos las dos calas!",
+    "ca": "Ja veim les dues cales!",
+    "en": "We can see both coves!"
+  },
+  "prompt": {
+    "es": "¿Qué pista os ha gustado más?",
+    "ca": "Quina pista vos ha agradat més?",
+    "en": "Which clue did you like best?"
+  },
+  "steps": [
+    [
+      "gap",
+      {
+        "es": "El portillo estrecho",
+        "ca": "El portell estret",
+        "en": "The narrow gap"
+      },
+      {
+        "es": "Al fondo del aparcamiento hay un portillo estrecho. Pasad de uno en uno y seguid el camino que baja por el bosque.",
+        "ca": "Al fons de l’aparcament hi ha un portell estret. Passau-hi d’un en un i seguiu el camí que baixa pel bosc.",
+        "en": "At the far end of the car park there is a narrow gap. Squeeze through one by one and follow the path down through the woods."
+      }
+    ],
+    [
+      "viewpoint",
+      {
+        "es": "El mirador",
+        "ca": "El mirador",
+        "en": "The viewpoint"
+      },
+      {
+        "es": "Al pasar el segundo portillo, id a la derecha hasta el mirador. Abajo veréis el torrente, que va hacia el mar.",
+        "ca": "Quan passeu el segon portell, anau a la dreta fins al mirador. A baix veureu el torrent, que va cap a la mar.",
+        "en": "After the second gap, go right to the viewpoint. Below you is the stream bed, on its way to the sea."
+      }
+    ],
+    [
+      "pond",
+      {
+        "es": "El estanque y la primera cala",
+        "ca": "L’estany i la primera cala",
+        "en": "The pond and the first cove"
+      },
+      {
+        "es": "Bajad hasta el estanque. Detrás está la playa: cruzadla y seguid el camino junto al mar, con el agua a la izquierda.",
+        "ca": "Baixau fins a l’estany. Darrere hi ha la platja: travessau-la i seguiu el camí de vora mar, amb l’aigua a l’esquerra.",
+        "en": "Go down to the pond. The beach is just behind it: cross it and take the path along the sea, with the water on your left."
+      }
+    ],
+    [
+      "amarador",
+      {
+        "es": "La playa de s’Amarador",
+        "ca": "La platja de s’Amarador",
+        "en": "S’Amarador beach"
+      },
+      {
+        "es": "El camino llega a s’Amarador, la playa más grande del Parque. Id hasta la otra punta por la arena, sin pisar las dunas.",
+        "ca": "El camí arriba a s’Amarador, la platja més gran del Parc. Anau fins a l’altre cap per l’arena, sense trepitjar les dunes.",
+        "en": "The path reaches s’Amarador, the biggest beach in the Park. Walk along the sand to the far end, and keep off the dunes."
+      }
+    ],
+    [
+      "point",
+      {
+        "es": "La punta de ses Gatoves",
+        "ca": "La punta de ses Gatoves",
+        "en": "Punta de ses Gatoves"
+      },
+      {
+        "es": "Al salir de la playa, tomad a la izquierda el camino de la punta de ses Gatoves. Cuando veáis las dos calas, ¡el sello es vuestro!",
+        "ca": "En sortir de la platja, agafau a l’esquerra el camí de la punta de ses Gatoves. Quan vegeu les dues cales, el segell és vostre!",
+        "en": "As you leave the beach, take the Punta de ses Gatoves path on the left. When you can see both coves, the stamp is yours!"
+      }
+    ],
+    [
+      "cove",
+      {
+        "es": "El caló d’en Perdiu",
+        "ca": "El caló d’en Perdiu",
+        "en": "Caló d’en Perdiu"
+      },
+      {
+        "es": "Seguid el camino de la costa, de la mano, hasta el caló. Allí gira hacia dentro y sale a la carretera: bajadla hasta la playa, con cuidado con los coches.",
+        "ca": "Seguiu el camí de la costa, de la mà, fins al caló. Allà gira cap a dins i surt a la carretera: baixau-la fins a la platja, alerta als cotxes.",
+        "en": "Follow the coast path, holding hands, as far as the little inlet. There it turns inland and meets the road: walk down it to the beach, and watch out for cars."
+      }
+    ],
+    [
+      "back",
+      {
+        "es": "Vuelta junto al mar",
+        "ca": "Tornada vora la mar",
+        "en": "Back along the sea"
+      },
+      {
+        "es": "Cruzad s’Amarador y deshaced el camino: junto al mar hasta ses Fonts, y arriba por el bosque hasta el aparcamiento.",
+        "ca": "Travessau s’Amarador i desfeis el camí: vora mar fins a ses Fonts, i amunt pel bosc fins a l’aparcament.",
+        "en": "Cross s’Amarador and go back the way you came: along the sea to ses Fonts, then up through the woods to the car park."
+      }
+    ]
+  ],
+  "images": {
+    "pleta": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487499",
+      "title": {
+        "es": "El portillo de sa Pleta",
+        "ca": "El portell de sa Pleta",
+        "en": "The gap in the wall at sa Pleta"
+      }
+    },
+    "torrent": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487499",
+      "title": {
+        "es": "El torrente de ses Fonts de n’Alis",
+        "ca": "El torrent de ses Fonts de n’Alis",
+        "en": "The stream bed at Ses Fonts de n’Alis"
+      }
+    },
+    "ses-fonts": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487499",
+      "title": {
+        "es": "El mar entre ses Fonts de n’Alis y s’Amarador",
+        "ca": "La mar entre ses Fonts de n’Alis i s’Amarador",
+        "en": "The sea between the two beaches"
+      }
+    },
+    "calapet": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487558",
+      "title": {
+        "es": "Un sapo verde balear",
+        "ca": "Un calàpet, el gripau de les Balears",
+        "en": "A Balearic green toad"
+      }
+    },
+    "amarador": {
+      "credit": "Josep Rullan",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487513",
+      "title": {
+        "es": "La playa de s’Amarador",
+        "ca": "La platja de s’Amarador",
+        "en": "S’Amarador beach"
+      }
+    },
+    "punta": {
+      "credit": "Josep Rullan",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487558",
+      "title": {
+        "es": "La costa de Mondragó",
+        "ca": "La costa de Mondragó",
+        "en": "The coast at Mondragó"
+      }
+    },
+    "cales": {
+      "credit": "dronepicr",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallorca_sch%C3%B6nste_Str%C3%A4nde_Cala_Mondrago_(30512903380).jpg",
+      "title": {
+        "es": "Las dos calas, vistas desde el cielo",
+        "ca": "Les dues cales, vistes des del cel",
+        "en": "The two coves from the sky"
+      }
+    },
+    "roques": {
+      "credit": "Josep Rullan",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487521",
+      "title": {
+        "es": "Plantas que viven en las grietas",
+        "ca": "Plantes que viuen dins les encletxes",
+        "en": "Plants that live in the cracks"
+      }
+    },
+    "pins": {
+      "credit": "Josep Rullan",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487521",
+      "title": {
+        "es": "Pinos tumbados por el viento",
+        "ca": "Pins ajaguts pel vent",
+        "en": "Pines pushed flat by the wind"
+      }
+    },
+    "costa": {
+      "credit": "Josep Rullan",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487558",
+      "title": {
+        "es": "La costa de sa Guàrdia d’en Garrot",
+        "ca": "La costa de sa Guàrdia d’en Garrot",
+        "en": "The coast at Sa Guàrdia d’en Garrot"
+      }
+    },
+    "map": {
+      "credit": "Govern de les Illes Balears",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487558",
+      "title": {
+        "es": "Mapa del Parque: en rojo y morado, los dos itinerarios",
+        "ca": "Mapa del Parc: vermell i morat, els dos itineraris",
+        "en": "Park map: our two trails are red and purple"
+      }
+    }
+  },
+  "guide": {
+    "gap": {
+      "photo": "pleta",
+      "title": {
+        "es": "El bosque vuelve",
+        "ca": "El bosc torna",
+        "en": "The forest is coming back"
+      },
+      "story": {
+        "es": "Aquí había campos. Ahora nadie los labra, y el bosque los va ocupando poco a poco. Las paredes de piedra aún dicen dónde estaban.",
+        "ca": "Aquí hi havia camps. Ara ningú no els llaura, i el bosc els ocupa a poc a poc. Les parets de pedra encara diuen on eren.",
+        "en": "There were fields here once. Nobody ploughs them now, and the forest is slowly taking over. The stone walls still show where they were."
+      },
+      "prompt": {
+        "es": "Primera pista: encontrad una pared vieja. ¿Qué crece encima?",
+        "ca": "Primera pista: trobau una paret vella. Què hi creix, a damunt?",
+        "en": "First clue: find an old wall. What is growing on top of it?"
+      }
+    },
+    "viewpoint": {
+      "photo": "torrent",
+      "title": {
+        "es": "Nidos de bruja",
+        "ca": "Nius de bruixa",
+        "en": "Witches’ nests"
+      },
+      "story": {
+        "es": "A veces un pino se enreda y hace una bola de ramas muy apretadas. La gente lo llama nido de bruja, y algunos búhos crían en él.",
+        "ca": "De vegades un pi s’embulla i fa una bolla de branques ben estretes. La gent en diu niu de bruixa, i alguns mussols hi crien.",
+        "en": "Sometimes a pine gets in a tangle and grows a tight ball of twigs. People call it a witch’s nest, and some owls raise their chicks in one."
+      },
+      "prompt": {
+        "es": "Mirad las copas de los pinos. ¿Quién descubre una bola oscura?",
+        "ca": "Mirau les copes dels pins. Qui descobreix una bolla fosca?",
+        "en": "Look up into the pines. Who can spot a dark ball?"
+      }
+    },
+    "pond": {
+      "photo": "ses-fonts",
+      "extra": "calapet",
+      "title": {
+        "es": "Una playa con dos nombres",
+        "ca": "Una platja amb dos noms",
+        "en": "One beach, two names"
+      },
+      "story": {
+        "es": "Los de s’Alqueria Blanca la llaman caló d’en Garrot. Los de Santanyí, ses Fonts de n’Alis, porque en el torrente el agua sale de debajo de la tierra.",
+        "ca": "Els de s’Alqueria Blanca en diuen caló d’en Garrot. Els de Santanyí en diuen ses Fonts de n’Alis, perquè al torrent l’aigua surt de davall terra.",
+        "en": "People from s’Alqueria Blanca call it Caló d’en Garrot. People from Santanyí say Ses Fonts de n’Alis, after the springs that come out of the ground in the stream bed."
+      },
+      "prompt": {
+        "es": "Y vosotros, ¿qué nombre le pondríais?",
+        "ca": "I vosaltres, quin nom li posaríeu?",
+        "en": "What would you call it?"
+      }
+    },
+    "amarador": {
+      "photo": "amarador",
+      "title": {
+        "es": "Una playa que olía mal",
+        "ca": "Una platja que feia pudor",
+        "en": "The beach that used to stink"
+      },
+      "story": {
+        "es": "«Amarar» quiere decir dejar una cosa en remojo. En el estanque de aquí detrás ponían lino y cáñamo para sacar hilo, y olía muy mal.",
+        "ca": "Amarar vol dir deixar una cosa dins l’aigua. A l’estany d’aquí darrere hi posaven lli i cànem per treure’n fil, i feia molta pudor.",
+        "en": "“Amarar” means to leave something soaking. People soaked flax and hemp in the pond behind the beach to make thread, and it smelled awful."
+      },
+      "prompt": {
+        "es": "Oled fuerte. ¿A qué huele hoy s’Amarador?",
+        "ca": "Ensumau fort. De què fa olor, avui, s’Amarador?",
+        "en": "Take a big sniff. What does s’Amarador smell of today?"
+      }
+    },
+    "point": {
+      "photo": "punta",
+      "extra": "cales",
+      "title": {
+        "es": "Piedras que se volvían blancas",
+        "ca": "Pedres que es tornaven blanques",
+        "en": "Stones that turned white"
+      },
+      "story": {
+        "es": "Un poco más adelante, junto al camino, hay un horno de cal, redondo. El fuego ardía días y días, y las piedras se volvían cal para blanquear las casas.",
+        "ca": "Un poc més endavant, vora el camí, hi ha un forn de calç, rodó. El foc hi cremava dies i dies, i les pedres es tornaven calç per emblanquinar les cases.",
+        "en": "A little further on, by the path, there is a round lime kiln. The fire burned for days and days, and turned the stones into lime for painting houses white."
+      },
+      "prompt": {
+        "es": "Señalad las dos calas con el dedo. ¿A cuál hemos llegado primero?",
+        "ca": "Assenyalau les dues cales amb el dit. A quina hem arribat primer?",
+        "en": "Point to both coves. Which one did we reach first?"
+      }
+    },
+    "cove": {
+      "photo": "roques",
+      "extra": "pins",
+      "title": {
+        "es": "El secreto de los contrabandistas",
+        "ca": "El secret dels contrabandistes",
+        "en": "The smugglers’ secret"
+      },
+      "story": {
+        "es": "Pasado el caló, mirad al suelo a la izquierda: hay un agujero cuadrado. Es un «secret»: allí escondían cosas que llegaban por mar. ¡No entréis!",
+        "ca": "Passat el caló, mirau a terra a l’esquerra: hi ha un forat quadrat. És un «secret»: hi amagaven coses que arribaven per mar. No hi entreu!",
+        "en": "Past the inlet, look at the ground on your left: there is a square hole. It is a “secret”, where smugglers hid what came in by sea. Don’t climb in!"
+      },
+      "prompt": {
+        "es": "Última pista: en las rocas del camino hay conchas y caracoles de piedra. ¿Quién encuentra uno?",
+        "ca": "Darrera pista: a les roques del camí hi ha copinyes i caragols de pedra. Qui en troba un?",
+        "en": "Last clue: there are shells and snails made of stone in the rocks along the path. Who can find one?"
+      }
+    },
+    "back": {
+      "photo": "costa",
+      "title": {
+        "es": "Un bar para pájaros viajeros",
+        "ca": "Un bar per a ocells viatgers",
+        "en": "A café for travelling birds"
+      },
+      "story": {
+        "es": "Hay pájaros que cada año van de Europa a África y vuelven. Los estanques como este son su parada para comer y descansar.",
+        "ca": "Hi ha ocells que cada any van d’Europa a Àfrica i tornen. Els estanys com aquest són la seva aturada per menjar i descansar.",
+        "en": "Some birds fly from Europe to Africa and back every year. Ponds like this one are where they stop to eat and rest."
+      },
+      "prompt": {
+        "es": "Si el estanque fuera un bar, ¿qué habría en la carta?",
+        "ca": "Si l’estany fos un bar, què hi hauria a la carta?",
+        "en": "If the pond were a café, what would be on the menu?"
+      }
+    }
+  }
+}

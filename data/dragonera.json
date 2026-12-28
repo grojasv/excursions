@@ -1,0 +1,414 @@
+{
+  "id": "dragonera",
+  "name": "Sa Dragonera",
+  "town": "Andratx",
+  "km": 1.1,
+  "minutes": "45–60",
+  "level": "easy",
+  "tagline": {
+    "es": "La isla donde mandan las lagartijas.",
+    "ca": "L’illa on comanden les sargantanes.",
+    "en": "The island where lizards are in charge."
+  },
+  "pin": [
+    39.578889,
+    2.349931
+  ],
+  "at": [
+    39.57,
+    2.328
+  ],
+  "arrival": "Moll de Sant Elm",
+  "entrance": "Cala Lledó",
+  "loop": {
+    "es": "La vuelta de na Miranda, la más corta de la isla. El Parque calcula 30 minutos; en familia, entre 45 minutos y una hora, sin contar la barca.",
+    "ca": "La volta de na Miranda, la més curta de l’illa. El Parc hi compta 30 minuts; en família, entre 45 minuts i una hora, sense la barca.",
+    "en": "The Na Miranda loop, the shortest on the island. The Park says 30 minutes; allow 45 minutes to an hour as a family, plus the boat."
+  },
+  "access": {
+    "es": "Solo se llega en barca. Las de Sant Elm suelen salir de marzo a octubre: confirmad el horario y reservad antes. El bus 100 llega a Sant Elm.",
+    "ca": "Només s’hi va en barca. Les de Sant Elm solen sortir de març a octubre: confirmau l’horari i reservau abans. El bus 100 arriba a Sant Elm.",
+    "en": "You can only get there by boat. Boats from Sant Elm usually run from March to October: check the times and book first. Bus 100 goes to Sant Elm."
+  },
+  "warning": {
+    "es": "No deis comida a las lagartijas ni las cojáis. Llevad agua y gorra: en la isla no hay agua para beber ni mucha sombra. Los perros no pueden ir. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "No doneu menjar a les sargantanes ni les agafeu. Duis aigua i capell: a l’illa no hi ha aigua per beure ni gaire ombra. Els cans no hi poden anar. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "Don’t feed the lizards or pick them up. Bring water and a hat: there is no drinking water and little shade. No dogs. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "ATENCIÓN: el Parque cerró el 15 de octubre de 2026 por obras en el muelle, y la compañía de la barca dice que no abrirá hasta 2027. Antes de ir, comprobad en la web del Parque que ya está abierto.",
+    "ca": "ALERTA: el Parc va tancar el 15 d’octubre de 2026 per obres al moll, i la companyia de la barca diu que no obrirà fins al 2027. Abans d’anar-hi, comprovau al web del Parc que ja és obert.",
+    "en": "PLEASE NOTE: the Park closed on 15 October 2026 for work on the pier, and the boat company says it will stay closed until 2027. Before you go, check on the Park’s website that it is open again."
+  },
+  "source": "https://dragonera.conselldemallorca.cat/",
+  "sourceName": "Consell de Mallorca · Parc natural de sa Dragonera",
+  "sources": [
+    {
+      "url": "https://dragonera.conselldemallorca.cat/",
+      "for": "closed for works since 15 October; the sleeping dragon and where the name comes from"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_de_na_miranda/",
+      "for": "the itinerary: distance, time, steps"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486083",
+      "for": "its leaflet: the map, the information centre, na Miranda, es Colomer, es Calafats"
+    },
+    {
+      "url": "https://dragonera.conselldemallorca.cat/visita-el-parc",
+      "for": "getting there, opening hours, rules"
+    },
+    {
+      "url": "https://dragonera.conselldemallorca.cat/patrimoni-natural",
+      "for": "what the lizards eat"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487587",
+      "for": "the lizard found nowhere else, King Jaume I, the falcons, not feeding the animals"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/parc_natural_de_sa_dragonera/",
+      "for": "the Sant Elm pier, months of the boats, bus, toilets, no drinking water"
+    },
+    {
+      "url": "https://crucerosmargarita.com/",
+      "for": "the boat: length of the crossing, closed until 2027"
+    }
+  ],
+  "checked": null,
+  "cover": "sargantana",
+  "stamp": "miranda",
+  "claim": {
+    "es": "¡Ya estamos en na Miranda!",
+    "ca": "Ja som a na Miranda!",
+    "en": "We’re at Na Miranda!"
+  },
+  "prompt": {
+    "es": "¿Qué hacía la lagartija que más os ha gustado?",
+    "ca": "Què feia la sargantana que més vos ha agradat?",
+    "en": "What was your favourite lizard doing?"
+  },
+  "steps": [
+    [
+      "boat",
+      {
+        "es": "La barca de Sant Elm",
+        "ca": "La barca de Sant Elm",
+        "en": "The boat from Sant Elm"
+      },
+      {
+        "es": "Subid a la barca en el muelle de Sant Elm. La travesía dura unos 15 minutos. ¡No perdáis de vista la isla!",
+        "ca": "Pujau a la barca al moll de Sant Elm. La travessia dura uns 15 minuts. No perdeu de vista l’illa!",
+        "en": "Get on the boat at the Sant Elm pier. The crossing takes about 15 minutes. Keep your eyes on the island!"
+      }
+    ],
+    [
+      "port",
+      {
+        "es": "Cala Lledó",
+        "ca": "Cala Lledó",
+        "en": "Cala Lledó"
+      },
+      {
+        "es": "Desembarcad en cala Lledó e id primero al centro de información, justo al lado. Allí están los baños.",
+        "ca": "Desembarcau a cala Lledó i anau primer al centre d’informació, tot just a la vora. Allà hi ha els únics banys.",
+        "en": "Get off at Cala Lledó and go to the information centre first, right beside it. The toilets are there."
+      }
+    ],
+    [
+      "lizards",
+      {
+        "es": "El camino de las lagartijas",
+        "ca": "El camí de les sargantanes",
+        "en": "The lizards’ path"
+      },
+      {
+        "es": "Seguid las señales de na Miranda, siempre por el camino y despacio: puede salir una lagartija de cada mata.",
+        "ca": "Seguiu els senyals de na Miranda, sempre pel camí i a poc a poc: pot sortir una sargantana davall cada mata.",
+        "en": "Follow the signs to Na Miranda. Stay on the path and go slowly: there could be a lizard under any bush."
+      }
+    ],
+    [
+      "miranda",
+      {
+        "es": "El mirador de na Miranda",
+        "ca": "El mirador de na Miranda",
+        "en": "Na Miranda viewpoint"
+      },
+      {
+        "es": "Subid hasta el mirador, sobre el mar. Al otro lado está Sant Elm, de donde ha salido la barca. ¡El sello es vuestro!",
+        "ca": "Pujau fins al mirador, damunt la mar. A l’altra banda hi ha Sant Elm, d’on ha sortit la barca. El segell és vostre!",
+        "en": "Climb to the viewpoint above the sea. Across the water is Sant Elm, where your boat set off. The stamp is yours!"
+      }
+    ],
+    [
+      "tower",
+      {
+        "es": "Es Colomer",
+        "ca": "Es Colomer",
+        "en": "Es Colomer"
+      },
+      {
+        "es": "Seguid el camino hasta la torre redonda. Mirad hacia el mar: aquellos escollos son es Calafats.",
+        "ca": "Seguiu el camí fins a la torre rodona. Mirau cap a la mar: aquells esculls són es Calafats.",
+        "en": "Follow the path to the round tower. Look out to sea: those rocks are called Es Calafats."
+      }
+    ],
+    [
+      "top",
+      {
+        "es": "La parte más alta",
+        "ca": "El tros més alt",
+        "en": "The highest part"
+      },
+      {
+        "es": "Subid los escalones hasta el camino ancho. Allí girad a la izquierda, y ya es todo bajada hacia cala Lledó.",
+        "ca": "Pujau els escalons fins al camí ample. Allà girau a l’esquerra, i ja és tot baixada cap a cala Lledó.",
+        "en": "Climb the steps to the wide track. Turn left there, and it is downhill all the way to Cala Lledó."
+      }
+    ],
+    [
+      "home",
+      {
+        "es": "Entre olivos, hacia la barca",
+        "ca": "Entre oliveres, cap a la barca",
+        "en": "Through the olive trees to the boat"
+      },
+      {
+        "es": "Bajad hasta cala Lledó. Si tenéis tiempo, hay un lugar para merendar. ¡Y no perdáis la barca!",
+        "ca": "Baixau fins a cala Lledó. Si teniu temps, hi ha un lloc per berenar. I no perdeu la barca!",
+        "en": "Walk down to Cala Lledó. If you have time, there is a picnic spot. And don’t miss the boat!"
+      }
+    ]
+  ],
+  "images": {
+    "drac": {
+      "credit": "Christoph Strässler",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sa_Dragonera1.jpg",
+      "title": {
+        "es": "Sa Dragonera, vista desde Mallorca",
+        "ca": "Sa Dragonera, vista des de Mallorca",
+        "en": "Sa Dragonera seen from Mallorca"
+      }
+    },
+    "port": {
+      "credit": "Sir James",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallorca_Sa_Dragonera_island_nature_harbour_2007-08-14.JPG",
+      "title": {
+        "es": "Una barca en cala Lledó",
+        "ca": "Una barca a cala Lledó",
+        "en": "A boat at Cala Lledó"
+      }
+    },
+    "sargantana": {
+      "credit": "Orchi",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Podarcis_lilfordi_giglioli_Orchi_2013-04-15_026.jpg",
+      "title": {
+        "es": "Una lagartija de sa Dragonera",
+        "ca": "Una sargantana de sa Dragonera",
+        "en": "A lizard of Sa Dragonera"
+      }
+    },
+    "blava": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487587",
+      "title": {
+        "es": "¡Mirad qué manchas azules!",
+        "ca": "Mirau quines taques blaves!",
+        "en": "Look at those blue spots!"
+      }
+    },
+    "canal": {
+      "credit": "Andrés Nieto Porras",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Es_Pantaleu_i_Sant_Elm.jpg",
+      "title": {
+        "es": "El islote des Pantaleu y Sant Elm, desde el cielo",
+        "ca": "L’illot des Pantaleu i Sant Elm, des del cel",
+        "en": "Es Pantaleu islet and Sant Elm from the sky"
+      }
+    },
+    "colomer": {
+      "credit": "Sir James",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallorca_isla_sa_dragonera_tower_2007-08-14.jpg",
+      "title": {
+        "es": "La torre des Colomer",
+        "ca": "La torre des Colomer",
+        "en": "The tower of Es Colomer"
+      }
+    },
+    "cami": {
+      "credit": "Cathy-ABL",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dragonera-11.jpg",
+      "title": {
+        "es": "Cala Lledó y la montaña de na Pòpia",
+        "ca": "Cala Lledó i la muntanya de na Pòpia",
+        "en": "Cala Lledó and the peak of Na Pòpia"
+      }
+    },
+    "falco": {
+      "credit": "Sebastià Torrens",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487587",
+      "title": {
+        "es": "Un halcón de Eleonora",
+        "ca": "Un falcó marí",
+        "en": "An Eleonora’s falcon"
+      }
+    },
+    "olivar": {
+      "credit": "Дмитрий Мозжухин",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%80%D0%B0%D0%B3%D0%BE%D0%BD%D0%B5%D1%80%D0%B0_-_panoramio_(4).jpg",
+      "title": {
+        "es": "Los olivos de cala Lledó",
+        "ca": "Les oliveres de cala Lledó",
+        "en": "The olive trees at Cala Lledó"
+      }
+    },
+    "map": {
+      "credit": "Parc Natural de sa Dragonera",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486083",
+      "title": {
+        "es": "Mapa de la vuelta de na Miranda",
+        "ca": "Mapa de la volta de na Miranda",
+        "en": "Map of the Na Miranda loop"
+      }
+    }
+  },
+  "guide": {
+    "boat": {
+      "photo": "drac",
+      "title": {
+        "es": "Érase una vez un dragón…",
+        "ca": "Hi havia una vegada un drac…",
+        "en": "Once upon a time, a dragon…"
+      },
+      "story": {
+        "es": "La isla parece un dragón dormido. Pero el nombre viene de traconaria, una palabra latina: hablaba de las cuevas donde los marineros buscaban agua dulce.",
+        "ca": "L’illa sembla un drac adormit. Però el nom ve de traconaria, una paraula llatina: parlava de les coves on els mariners cercaven aigua dolça.",
+        "en": "The island looks like a sleeping dragon. But its name comes from traconaria, a Latin word for the caves where sailors looked for fresh water."
+      },
+      "prompt": {
+        "es": "¿Dónde tiene la cabeza el dragón? ¿Y la cola?",
+        "ca": "On té el cap, el drac? I la coa?",
+        "en": "Where is the dragon’s head? And its tail?"
+      }
+    },
+    "port": {
+      "photo": "port",
+      "title": {
+        "es": "El rey también descansó aquí",
+        "ca": "El rei també hi va descansar",
+        "en": "A king rested here too"
+      },
+      "story": {
+        "es": "Cuando el rey Jaume I iba a conquistar Mallorca, sus barcos pararon primero aquí. Querían descansar y coger agua.",
+        "ca": "Quan el rei Jaume I anava a conquerir Mallorca, els seus vaixells es varen aturar primer aquí. Volien descansar i agafar aigua.",
+        "en": "When King Jaume I was on his way to conquer Mallorca, his ships stopped here first. They wanted to rest and fetch water."
+      },
+      "prompt": {
+        "es": "Imaginad la cala llena de barcos de madera. ¿Cuántos cabrían?",
+        "ca": "Imaginau la cala plena de vaixells de fusta. Quants n’hi cabrien?",
+        "en": "Imagine this cove full of wooden ships. How many would fit?"
+      }
+    },
+    "lizards": {
+      "photo": "sargantana",
+      "extra": "blava",
+      "title": {
+        "es": "La familia de Sargui",
+        "ca": "La família d’en Sargui",
+        "en": "Sargui’s family"
+      },
+      "story": {
+        "es": "Estas lagartijas no viven en ningún otro lugar del mundo. Hay cientos en un trozo como un campo de fútbol, y comen insectos, fruta y flores.",
+        "ca": "Aquestes sargantanes no viuen enlloc més del món. N’hi ha centenars dins un tros com un camp de futbol, i mengen insectes, fruita i flors.",
+        "en": "These lizards live nowhere else in the world. There are hundreds in a space the size of a football pitch, and they eat insects, fruit and flowers."
+      },
+      "prompt": {
+        "es": "Quedaos quietos como una piedra durante un minuto. ¿Cuántas salen?",
+        "ca": "Estau quiets com una pedra durant un minut. Quantes en surten?",
+        "en": "Sit as still as a stone for one minute. How many come out?"
+      }
+    },
+    "miranda": {
+      "photo": "canal",
+      "title": {
+        "es": "Un balcón con un secreto",
+        "ca": "Un balcó amb un secret",
+        "en": "A balcony with a secret"
+      },
+      "story": {
+        "es": "Este mirador es, en realidad, un aljibe: un lugar hecho para guardar agua. En una isla con tan poca agua, cada gota era un tesoro.",
+        "ca": "Aquest mirador és, en realitat, un aljub: un lloc fet per guardar aigua. En una illa amb tan poca aigua, cada gota era un tresor.",
+        "en": "This viewpoint is really a cistern: a place built to store water. On an island with so little of it, every drop was treasure."
+      },
+      "prompt": {
+        "es": "Buscad el islote que hay delante de Sant Elm. ¿A qué animal se parece?",
+        "ca": "Cercau l’illot que hi ha davant Sant Elm. A quin animal s’assembla?",
+        "en": "Find the islet in front of Sant Elm. Which animal does it look like?"
+      }
+    },
+    "tower": {
+      "photo": "colomer",
+      "title": {
+        "es": "¿Una torre para palomas?",
+        "ca": "Una torre per a coloms?",
+        "en": "A tower for pigeons?"
+      },
+      "story": {
+        "es": "Construyeron esta torre para que vivieran palomas. Pero las malas lenguas decían que escondían contrabando.",
+        "ca": "Varen fer aquesta torre perquè hi visquessin coloms. Però les males llengües deien que hi amagaven contraban.",
+        "en": "This tower was built as a home for pigeons. But people gossiped that it was really for hiding smuggled goods."
+      },
+      "prompt": {
+        "es": "Y vosotros, ¿qué esconderíais dentro? Decidlo al oído.",
+        "ca": "I vosaltres, què hi amagaríeu? Digau-ho a cau d’orella.",
+        "en": "What would you hide inside? Whisper it in someone’s ear."
+      }
+    },
+    "top": {
+      "photo": "cami",
+      "extra": "falco",
+      "title": {
+        "es": "La montaña de los halcones",
+        "ca": "La muntanya dels falcons",
+        "en": "Falcon mountain"
+      },
+      "story": {
+        "es": "El halcón de Eleonora cría aquí más que en ningún otro lugar de Baleares. En la Edad Media, la gente ya cogía halcones de esta isla para ir a cazar.",
+        "ca": "El falcó marí cria aquí més que enlloc de les Balears. A l’edat mitjana, la gent ja agafava falcons d’aquesta illa per anar a caçar.",
+        "en": "More Eleonora’s falcons nest here than anywhere else in the Balearics. In the Middle Ages, people took falcons from this island to go hunting with them."
+      },
+      "prompt": {
+        "es": "Mirad arriba. ¿Qué pájaro vuela sin batir las alas?",
+        "ca": "Mirau amunt. Quin ocell vola sense batre les ales?",
+        "en": "Look up. Which bird is flying without flapping its wings?"
+      }
+    },
+    "home": {
+      "photo": "olivar",
+      "title": {
+        "es": "La isla que la gente salvó",
+        "ca": "L’illa que la gent va salvar",
+        "en": "The island people saved"
+      },
+      "story": {
+        "es": "En 1977 querían hacer aquí una urbanización. Unas 50 personas vinieron y se quedaron días para decir que no. Hoy es un parque natural.",
+        "ca": "El 1977 volien fer-hi una urbanització. Unes 50 persones hi varen venir i s’hi varen quedar dies per dir que no. Avui és un parc natural.",
+        "en": "In 1977 there was a plan to build houses here. About 50 people came and stayed for days to say no. Today it is a nature park."
+      },
+      "prompt": {
+        "es": "¿Qué lugar querríais guardar vosotros para siempre?",
+        "ca": "Quin lloc voldríeu guardar per a sempre, vosaltres?",
+        "en": "Which place would you like to keep safe for ever?"
+      }
+    }
+  }
+}

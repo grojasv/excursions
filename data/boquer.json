@@ -1,0 +1,403 @@
+{
+  "id": "boquer",
+  "name": "Vall de Bóquer",
+  "town": "Pollença",
+  "km": 5.5,
+  "minutes": "120–150",
+  "level": "medium",
+  "tagline": {
+    "es": "Un valle de cabras y rocas que termina en el mar.",
+    "ca": "Una vall de cabres i roques que acaba dins la mar.",
+    "en": "A valley of goats and rocks that ends in the sea."
+  },
+  "pin": [
+    39.9128,
+    3.0839
+  ],
+  "arrival": "Avinguda de Bocchoris, Port de Pollença",
+  "entrance": "Camí de Bóquer",
+  "loop": {
+    "es": "Ida y vuelta por el mismo camino. Podéis dar media vuelta en el coll des Moro: ya habréis visto el mar, tendréis el sello y os ahorraréis la parte más empinada.",
+    "ca": "Anada i tornada pel mateix camí. Podeu fer mitja volta al coll des Moro: ja haureu vist la mar, tendreu el segell i vos estalviareu la part més dreta.",
+    "en": "There and back the same way. You can turn round at Coll des Moro: by then you will have seen the sea, earned the stamp and skipped the steepest part."
+  },
+  "access": {
+    "es": "Aparcad junto a la avenida de Bocchoris y buscad el letrero de madera «Camí de Bóquer». El paso por la finca puede cambiar: preguntad antes en la oficina de turismo, 971 86 54 67.",
+    "ca": "Aparcau vora l’avinguda de Bocchoris i cercau el cartell de fusta «Camí de Bóquer». El pas per la finca pot canviar: demanau abans a l’oficina de turisme, 971 86 54 67.",
+    "en": "Park near Avinguda de Bocchoris and look for the wooden sign “Camí de Bóquer”. The way through the estate may change, so ask the tourist office first: +34 971 86 54 67."
+  },
+  "warning": {
+    "es": "Es una finca privada: cerrad las barreras, no deis comida a las cabras y, si lleváis perro, leed antes el cartel de la entrada. Los carteles mandan más que esta guía.",
+    "ca": "És una finca privada: tancau les barreres, no doneu menjar a les cabres i, si duis ca, llegiu abans el cartell de l’entrada. Els cartells manen més que aquesta guia.",
+    "en": "This is private land: close the gates, don’t feed the goats and, if you have a dog, read the sign at the entrance first. The signs count more than this guide."
+  },
+  "season": {
+    "es": "Casi no hay sombra, ni agua para beber. En verano, salid temprano con mucha agua y gorra.",
+    "ca": "Quasi no hi ha ombra, ni aigua per beure. A l’estiu, sortiu de bon matí amb molta aigua i capell.",
+    "en": "There is hardly any shade and no drinking water. In summer, start early, with plenty of water and a hat."
+  },
+  "source": "https://www.liniaverdapollenca.com/documentacion/medionatural/Cala%20B%C3%B3quer.pdf",
+  "sourceName": "Ajuntament de Pollença · Rutes de la biodiversitat, R6 Cala Bóquer",
+  "sources": [
+    {
+      "url": "https://www.liniaverdapollenca.com/documentacion/medionatural/Cala%20B%C3%B3quer.pdf",
+      "for": "route (2.43 km and 40 min each way), rules (gates, silence, private land), Bocchoris and the slingers, lime kiln, mastic trees, goats, falcons, Ull de Bou, no lifeguard"
+    },
+    {
+      "url": "https://pollensa.com/en/what-to-do/hiking/cala-boquer-an-untouched-cove-next-to-the-port-of-pollenca",
+      "for": "start, 5.49 km and 1 h 30 in total, tourist office phone"
+    },
+    {
+      "url": "https://www.turismepetit.com/excursion/excursion-a-cala-boquer/",
+      "for": "parking, wooden sign, two gates, Coll des Moro and the rough way down, goats asking for food"
+    },
+    {
+      "url": "https://www.ultimahora.es/noticias/part-forana/2026/11/01/2740535/pollenca-recupera-camino-publico-reaviva-conflicto-del-acceso-boquer.html",
+      "for": "the way through the estate may change (November 2026)"
+    },
+    {
+      "url": "https://seo.org/ave/halcon-de-eleonora/",
+      "for": "Eleonora’s falcon: here from April to November, winters in Madagascar, nests on sea cliffs in the north of Mallorca"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Margall%C3%B3",
+      "for": "dwarf palm: its name in Mallorca, brooms and baskets"
+    },
+    {
+      "url": "https://intranet.caib.es/geoturfront/es/puntos_interes/8/descripcion.html",
+      "for": "stone ripples at the cove"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.9210/3.0880",
+      "for": "coordinates"
+    }
+  ],
+  "checked": null,
+  "cover": "pass",
+  "stamp": "pass",
+  "claim": {
+    "es": "¡Ya vemos el mar!",
+    "ca": "Ja veim la mar!",
+    "en": "We can see the sea!"
+  },
+  "prompt": {
+    "es": "¿Qué animal se asoma entre las rocas?",
+    "ca": "Quin animal guaita entre les roques?",
+    "en": "Which animal is peeping out from the rocks?"
+  },
+  "steps": [
+    [
+      "start",
+      {
+        "es": "El camino de Bóquer",
+        "ca": "El camí de Bóquer",
+        "en": "The Bóquer path"
+      },
+      {
+        "es": "Seguid el camino que sube hacia las casas. Cuando paséis una barrera, ¡el último la cierra!",
+        "ca": "Seguiu el camí que puja cap a les cases. Quan passeu una barrera, el darrer la tanca!",
+        "en": "Follow the track up towards the farmhouse. When you go through a gate, the last one through closes it!"
+      }
+    ],
+    [
+      "houses",
+      {
+        "es": "Las casas de Bóquer",
+        "ca": "Les cases de Bóquer",
+        "en": "The Bóquer farmhouse"
+      },
+      {
+        "es": "El camino pasa junto a las casas, que son privadas. Pasad en silencio, seguid los carteles y cerrad la otra barrera.",
+        "ca": "El camí passa vora les cases, que són privades. Passau en silenci, seguiu els cartells i tancau l’altra barrera.",
+        "en": "The path goes by the houses, which are private. Walk by quietly, follow the signs and close the second gate."
+      }
+    ],
+    [
+      "door",
+      {
+        "es": "Las dos rocas",
+        "ca": "Les dues roques",
+        "en": "The two rocks"
+      },
+      {
+        "es": "El camino pasa entre dos rocas enormes, como por un portal. Mirad dónde ponéis los pies: hay piedras sueltas.",
+        "ca": "El camí passa enmig de dues roques enormes, com per un portal. Mirau on posau els peus: hi ha pedres soltes.",
+        "en": "The path goes between two huge rocks, like a doorway. Watch your feet: there are loose stones."
+      }
+    ],
+    [
+      "town",
+      {
+        "es": "La pared que sube",
+        "ca": "La paret que puja",
+        "en": "The wall that climbs"
+      },
+      {
+        "es": "Pasadas las rocas, mirad a la izquierda. Una pared trepa hacia la sierra y, al lado, hay un pinar.",
+        "ca": "Passades les roques, mirau a l’esquerra. Una paret s’enfila cap a la serra i, al costat, hi ha un pinar.",
+        "en": "Once past the rocks, look left. A wall climbs up the mountain, and next to it there is a pine wood."
+      }
+    ],
+    [
+      "valley",
+      {
+        "es": "El valle de las cabras",
+        "ca": "La vall de les cabres",
+        "en": "Goat valley"
+      },
+      {
+        "es": "Seguid el camino por el centro del valle. Si una cabra os pide la merienda, ¡decidle que no!",
+        "ca": "Seguiu el camí pel mig de la vall. Si una cabra vos demana berenar, digau-li que no!",
+        "en": "Follow the path through the middle of the valley. If a goat asks for your snack, say no!"
+      }
+    ],
+    [
+      "pass",
+      {
+        "es": "Coll des Moro",
+        "ca": "Coll des Moro",
+        "en": "Coll des Moro"
+      },
+      {
+        "es": "Aquí el camino deja de subir y, de repente, aparece el mar. ¡El sello es vuestro! Es un buen sitio para merendar y dar media vuelta.",
+        "ca": "Aquí el camí deixa de pujar i, de cop, surt la mar. El segell és vostre! És un bon lloc per berenar i fer mitja volta.",
+        "en": "Here the path stops climbing and, all at once, there is the sea. You’ve earned the stamp! It is a good place for a snack and to turn back."
+      }
+    ],
+    [
+      "cove",
+      {
+        "es": "Cala Bóquer, si os quedan fuerzas",
+        "ca": "Cala Bóquer, si teniu forces",
+        "en": "Cala Bóquer, if your legs say yes"
+      },
+      {
+        "es": "La bajada es empinada y con piedras, y luego hay que volver a subir. En la cala no hay socorrista. Volved por el mismo camino.",
+        "ca": "La baixada és dreta i amb pedres, i després s’ha de tornar a pujar. A la cala no hi ha socorrista. Tornau pel mateix camí.",
+        "en": "The way down is steep and stony, and then you have to climb back up. There is no lifeguard at the cove. Go back the same way."
+      }
+    ]
+  ],
+  "images": {
+    "estate": {
+      "credit": "Ryan Hodnett",
+      "title": {
+        "es": "Las casas de Bóquer, al pie de la sierra",
+        "ca": "Les cases de Bóquer, al peu de la serra",
+        "en": "The Bóquer farmhouse below the mountains"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Finca_Boquer_-_Pollen%C3%A7a,_Spain_2022-04-15.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "houses": {
+      "credit": "Andy Mabbett",
+      "title": {
+        "es": "La torre de las casas",
+        "ca": "La torre de les cases",
+        "en": "The tower of the farmhouse"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Finca_Boquer_at_Port_de_Pollen%C3%A7a.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    "rocks": {
+      "credit": "Ryan Hodnett",
+      "title": {
+        "es": "El portal de roca, con un palmito a la derecha",
+        "ca": "El portal de roca, amb un garballó a la dreta",
+        "en": "The rock doorway, with a dwarf palm on the right"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Vall_de_Boquer_-_Pollen%C3%A7a,_Spain_2022-04-15_(03).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "wall": {
+      "credit": "Ryan Hodnett",
+      "title": {
+        "es": "La pared que trepa por la sierra",
+        "ca": "La paret que s’enfila per la serra",
+        "en": "The wall that climbs the mountain"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cavall_Bernat_-_Pollen%C3%A7a,_Spain_2022-04-15_(04).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "valley": {
+      "credit": "Ryan Hodnett",
+      "title": {
+        "es": "El valle, antes de llegar al coll",
+        "ca": "La vall, abans d’arribar al coll",
+        "en": "The valley, before the pass"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Vall_de_Boquer_-_Pollen%C3%A7a,_Spain_2022-04-15_(05).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "goat": {
+      "credit": "Papm1949",
+      "title": {
+        "es": "Una cabra en la carretera de Formentor, no muy lejos de aquí",
+        "ca": "Una cabra a la carretera de Formentor, no gaire enfora d’aquí",
+        "en": "A goat on the Formentor road, not far from here"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ES5310093_Mallorca,_Cabo_de_Formentor,_subiendo_al_faro.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "pass": {
+      "credit": "Olaf Tausch",
+      "title": {
+        "es": "Aparece el mar entre las montañas",
+        "ca": "Surt la mar entre les muntanyes",
+        "en": "The sea appears between the mountains"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cala_B%C3%B3quer_14.jpg",
+      "licence": "CC BY 3.0"
+    },
+    "cove": {
+      "credit": "Andy Mabbett",
+      "title": {
+        "es": "Cala Bóquer, vista desde arriba",
+        "ca": "Cala Bóquer, vista des de dalt",
+        "en": "Cala Bóquer, seen from above"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cala_Boquer.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    "stones": {
+      "credit": "Olaf Tausch",
+      "title": {
+        "es": "La orilla de la cala, toda de piedras",
+        "ca": "La vora de la cala, tota de pedres",
+        "en": "The shore of the cove, all stones"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cala_B%C3%B3quer_01.jpg",
+      "licence": "CC BY 3.0"
+    }
+  },
+  "guide": {
+    "start": {
+      "photo": "estate",
+      "title": {
+        "es": "Un nombre de hace tres mil años",
+        "ca": "Un nom de fa tres mil anys",
+        "en": "A name three thousand years old"
+      },
+      "story": {
+        "es": "Bóquer viene de Bocchoris. Así se llamaba un pueblo que nació en este valle hace unos tres mil años. Más adelante buscaremos sus piedras.",
+        "ca": "Bóquer ve de Bocchoris. Així es deia un poble que va néixer en aquesta vall fa uns tres mil anys. Més endavant en cercarem les pedres.",
+        "en": "The name Bóquer comes from Bocchoris, a town that began in this valley about three thousand years ago. We will look for its stones later on."
+      },
+      "prompt": {
+        "es": "Si hoy hicierais un pueblo aquí, ¿qué nombre le pondríais?",
+        "ca": "Si avui féssiu un poble aquí, quin nom li posaríeu?",
+        "en": "If you built a town here today, what would you call it?"
+      }
+    },
+    "houses": {
+      "photo": "houses",
+      "title": {
+        "es": "El horno que no hacía pan",
+        "ca": "El forn que no feia pa",
+        "en": "The oven that never baked bread"
+      },
+      "story": {
+        "es": "Pasadas las casas hay un horno antiguo. No hacían pan: ¡quemaban piedras! Así conseguían la cal para blanquear las paredes.",
+        "ca": "Passades les cases hi ha un forn antic. No hi coïen pa: hi cremaven pedres! Així feien la calç per emblanquinar les parets.",
+        "en": "Past the houses there is an old oven. It was not for bread: people burned stones in it! That is how they made lime to paint walls white."
+      },
+      "prompt": {
+        "es": "Pasad de puntillas. ¿Cuál es el ruido más flojito que oís?",
+        "ca": "Passau de puntetes. Quin és el renou més fluix que sentiu?",
+        "en": "Tiptoe past. What is the quietest sound you can hear?"
+      }
+    },
+    "door": {
+      "photo": "rocks",
+      "title": {
+        "es": "La palmera de las escobas",
+        "ca": "La palmera de les graneres",
+        "en": "The broom palm"
+      },
+      "story": {
+        "es": "Esta palmera bajita se llama palmito; aquí le dicen «garballó». Con sus hojas secas, la gente hacía escobas, esteras y capazos.",
+        "ca": "Aquesta palmera baixeta es diu garballó. Amb les fulles seques, la gent feia graneres, estores i senalles.",
+        "en": "This short palm tree is called “garballó” here. People used its dry leaves to make brooms, mats and baskets."
+      },
+      "prompt": {
+        "es": "Una hoja de palmito parece una mano abierta. ¿Cuántos dedos le contáis?",
+        "ca": "Una fulla de garballó pareix una mà oberta. Quants de dits hi comptau?",
+        "en": "A palm leaf looks like an open hand. How many fingers can you count?"
+      }
+    },
+    "town": {
+      "photo": "wall",
+      "title": {
+        "es": "Los campeones de la honda",
+        "ca": "Els campions de la fona",
+        "en": "The sling champions"
+      },
+      "story": {
+        "es": "Encima de los pinos están las piedras de Bocchoris. Sus honderos lanzaban piedras con tanta puntería que Cartago y Roma los querían en sus ejércitos.",
+        "ca": "Damunt els pins hi ha les pedres de Bocchoris. Els seus foners tiraven pedres amb tanta punteria que Cartago i Roma els volien als seus exèrcits.",
+        "en": "The stones of Bocchoris are up above the pines. Its people were such good shots with a sling that both Carthage and Rome wanted them in their armies."
+      },
+      "prompt": {
+        "es": "¿Quién encuentra primero una hilera de rocas muy grandes, encima de los pinos?",
+        "ca": "Qui troba primer una filera de roques molt grosses, damunt els pins?",
+        "en": "Who can be first to spot a row of very big rocks above the pines?"
+      }
+    },
+    "valley": {
+      "photo": "valley",
+      "extra": "goat",
+      "title": {
+        "es": "El arbusto que quería ser árbol",
+        "ca": "L’arbust que volia ser arbre",
+        "en": "The bush that wanted to be a tree"
+      },
+      "story": {
+        "es": "Las cabras salvajes del valle comen muchas plantas. Pero la mata, o lentisco, que suele ser un arbusto, aquí ha crecido hasta parecer un árbol.",
+        "ca": "Les cabres salvatges de la vall mengen moltes plantes. Però la mata, que sol ser un arbust, aquí ha crescut fins a fer-se com un arbre.",
+        "en": "The wild goats of the valley eat lots of plants. But the mastic, which is usually a bush, has grown here until it looks like a tree."
+      },
+      "prompt": {
+        "es": "Adivinad dónde está la cabra más escondida. ¡Mirad también en lo alto de las rocas!",
+        "ca": "Endevinau on és la cabra més amagada. Mirau també dalt de les roques!",
+        "en": "Guess where the best-hidden goat is. Check the tops of the rocks too!"
+      }
+    },
+    "pass": {
+      "photo": "pass",
+      "title": {
+        "es": "El halcón que viene de Madagascar",
+        "ca": "El falcó que ve de Madagascar",
+        "en": "The falcon from Madagascar"
+      },
+      "story": {
+        "es": "El halcón de Eleonora pasa el invierno en Madagascar, una isla junto a África. Cada primavera vuelve volando para criar en los acantilados del norte de Mallorca.",
+        "ca": "El falcó marí passa l’hivern a Madagascar, una illa devora Àfrica. Cada primavera torna volant per criar als penya-segats del nord de Mallorca.",
+        "en": "Eleonora’s falcon spends the winter in Madagascar, an island near Africa. Every spring it flies back to raise its chicks on the cliffs of northern Mallorca."
+      },
+      "prompt": {
+        "es": "Cerrad los ojos y respirad hondo. ¿Llega ya el olor del mar?",
+        "ca": "Tancau els ulls i respirau fort. Ja arriba l’olor de la mar?",
+        "en": "Close your eyes and take a deep breath. Can you smell the sea yet?"
+      }
+    },
+    "cove": {
+      "photo": "cove",
+      "extra": "stones",
+      "title": {
+        "es": "Olas que se volvieron piedra",
+        "ca": "Ones que es varen tornar pedra",
+        "en": "Waves that turned to stone"
+      },
+      "story": {
+        "es": "A la izquierda de la cala hay rocas con pequeñas ondas. Las hizo el agua en la arena, hace unos veinte millones de años, y la arena se volvió piedra.",
+        "ca": "A l’esquerra de la cala hi ha roques amb onetes. Les va fer l’aigua damunt l’arena, fa uns vint milions d’anys, i l’arena es va tornar pedra.",
+        "en": "On the left of the cove there are rocks with little ripples. Water made them in the sand about twenty million years ago, and the sand turned to stone."
+      },
+      "prompt": {
+        "es": "Mirad hacia la izquierda: ¿quién encuentra el Ull de Bou, un agujero que atraviesa la montaña?",
+        "ca": "Mirau cap a l’esquerra: qui troba l’Ull de Bou, un forat que travessa la muntanya?",
+        "en": "Look to the left. Who can find the Ull de Bou, a hole that goes right through the mountain?"
+      }
+    }
+  }
+}

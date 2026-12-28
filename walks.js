@@ -9,12 +9,12 @@
   const LIST = [
     { id: 'ufanes' },
     { id: 'sa-roca', soon: { name: 'Sa Roca', town: 's’Albufera', at: [39.795, 3.11] } },
-    { id: 'punta-amer', soon: { name: 'Sa Punta de n’Amer', town: 'Cala Millor', at: [39.582, 3.4] } },
+    { id: 'punta-amer' },
     { id: 'mondrago', soon: { name: 'Cala Mondragó', town: 'Santanyí', at: [39.352, 3.19] } },
     { id: 'dragonera', soon: { name: 'Sa Dragonera', town: 'Andratx', at: [39.588, 2.375] } },
-    { id: 'cuber', soon: { name: 'Embassament de Cúber', town: 'Escorca', at: [39.787, 2.79] } },
+    { id: 'cuber' },
     { id: 'es-trenc', soon: { name: 'Es Trenc', town: 'Campos', at: [39.345, 2.985] } },
-    { id: 'boquer', soon: { name: 'Vall de Bóquer', town: 'Pollença', at: [39.913, 3.085] } },
+    { id: 'boquer' },
   ];
   for (const w of LIST) if (!w.soon) App.need(w.id, null);
 

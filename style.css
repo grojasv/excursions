@@ -94,6 +94,13 @@ body.all-colour[data-route="home"] .brand { color: #fff; text-shadow: 0 1px 4px 
 .picture .full { opacity: 0; }
 .isle.all .full { opacity: 1; z-index: 1; }
 .isle.waking, .isle.waking .full { transition: opacity 1.6s, background-color 1.6s; }
+.scene, .place-card, .host { transition: translate 0.7s cubic-bezier(.2,.9,.3,1), scale 0.7s cubic-bezier(.2,.9,.3,1); }
+.bubble { transition: opacity 0.3s 0.4s; }
+.playing .scene, .playing .place-card, .playing .host, .playing .bubble { transition: none; }
+.playing .scene { translate: 0 12%; scale: 1.04; }
+.playing .place-card { translate: 0 calc(100% + 40px); }
+.playing .host { translate: 0 calc(var(--card-h) + 4px); }
+.playing .bubble { opacity: 0; }
 .isle.all:not(.waking) .pencil { visibility: hidden; }
 .threads { z-index: 2; inset: 0; overflow: visible; fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; opacity: 0.6; }
 .spot { position: absolute; width: var(--spot); height: var(--spot); margin: calc(var(--spot) / -2) 0 0 calc(var(--spot) / -2); padding: 0; border: 0; border-radius: 50%; background: none; }

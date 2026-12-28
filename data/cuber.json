@@ -1,0 +1,411 @@
+{
+  "id": "cuber",
+  "name": "La volta a Cúber",
+  "town": "Escorca",
+  "km": 4.7,
+  "minutes": "90–120",
+  "level": "easy",
+  "tagline": {
+    "es": "Un espejo de agua entre las montañas más altas.",
+    "ca": "Un mirall d’aigua entre les muntanyes més altes.",
+    "en": "A mirror of water among the highest mountains."
+  },
+  "pin": [
+    39.78722,
+    2.79705
+  ],
+  "arrival": "Aparcament de Cúber, Ma-10, km 33,8",
+  "entrance": "Barrera de l’embassament de Cúber",
+  "loop": {
+    "es": "Vuelta completa al embalse, casi llana. No es apta para carritos ni sillas de ruedas, pero hasta la presa el camino está asfaltado.",
+    "ca": "Volta sencera a l’embassament, quasi plana. No és apta per a cotxets ni cadires de rodes, però fins a la presa el camí és asfaltat.",
+    "en": "A full loop around the reservoir, almost flat. It is not suitable for pushchairs or wheelchairs, though the path is paved as far as the dam."
+  },
+  "access": {
+    "es": "El aparcamiento de la entrada es pequeño: id temprano. Hay otro muy cerca, en el área de sa Font des Noguer. También se llega en bus; mirad antes el horario del TIB.",
+    "ca": "L’aparcament de l’entrada és petit: anau-hi prest. N’hi ha un altre molt a prop, a l’àrea de la Font des Noguer. També s’hi arriba en bus; mirau abans l’horari del TIB.",
+    "en": "The car park at the entrance is small, so go early. There is another one close by, at the Font des Noguer picnic area. You can also come by bus: check the TIB timetable first."
+  },
+  "warning": {
+    "es": "Está prohibido nadar en el embalse. Si el torrente baja lleno, no lo crucéis: volved por donde habéis venido, y haced caso siempre a las señales.",
+    "ca": "Està prohibit nedar a l’embassament. Si el torrent va ple, no el travesseu: tornau per on heu vingut, i feis cas sempre dels senyals.",
+    "en": "Swimming in the reservoir is not allowed. If the stream is full, don’t cross it: go back the way you came, and always follow the signs."
+  },
+  "season": {
+    "es": "Estamos a 750 metros de altura. En invierno hace frío y puede nevar; en verano, llevad agua y gorra.",
+    "ca": "Som a 750 metres d’altura. A l’hivern hi fa fred i pot nevar; a l’estiu, duis aigua i capell.",
+    "en": "You are 750 metres up. In winter it is cold and it may snow; in summer, bring water and a hat."
+  },
+  "source": "https://www.emaya.es/media/10604/llibre-cuber-i-gorg-blau_v10_web.pdf",
+  "sourceName": "EMAYA · 50 anys dels embassaments de Cúber i el Gorg Blau",
+  "sources": [
+    {
+      "url": "https://www.emaya.es/media/10604/llibre-cuber-i-gorg-blau_v10_web.pdf",
+      "for": "route (La volta a Cúber: start, 4.68 km, 1 h 17 min, no pushchairs, no swimming), the houses under the water, the ram and the sheep, the water’s way to Palma, the dam, the cows"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/488048",
+      "for": "black vulture: Europe’s largest raptor, 2.5 m wingspan, often seen here"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/finca_pablica_de_caber",
+      "for": "public estate, accesses and refuge"
+    },
+    {
+      "url": "https://intranet.caib.es/sites/ibanat/ca/cuber/",
+      "for": "refuge, public transport"
+    },
+    {
+      "url": "https://www.turismepetit.com/excursion/excursion-circular-por-el-embalse-de-cuber/",
+      "for": "family time, small car park and Font des Noguer, paved part, stepping stones over the stream"
+    },
+    {
+      "url": "https://intranet.caib.es/geoturfront/en/itinerarios/118/paradas/8/parada.html",
+      "for": "rocks made on the seabed, with fossils"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fossiliferous_Liassic_limestone_near_C%C3%BAber_dam,_Escorca,_Mallorca.jpg",
+      "for": "shell pieces in the rocks by the dam"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Puig_Major",
+      "for": "highest mountain of the Balearics, radar ball, nine metres lower"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Caps_de_bou_de_Costitx",
+      "for": "age of the Costitx bronze bulls"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.7820/2.7880",
+      "for": "coordinates"
+    }
+  ],
+  "checked": null,
+  "cover": "mirror",
+  "stamp": "refuge",
+  "claim": {
+    "es": "¡Ya estamos en el refugio!",
+    "ca": "Ja som al refugi!",
+    "en": "We’ve reached the refuge!"
+  },
+  "prompt": {
+    "es": "¿Cómo ve Cúber un buitre desde arriba?",
+    "ca": "Com veu Cúber un voltor des de dalt?",
+    "en": "What does Cúber look like to a vulture up high?"
+  },
+  "steps": [
+    [
+      "gate",
+      {
+        "es": "La barrera",
+        "ca": "La barrera",
+        "en": "The gate"
+      },
+      {
+        "es": "Entrad por la barrera y seguid el camino asfaltado hacia la presa. Durante toda la vuelta, el agua os quedará a la derecha.",
+        "ca": "Entrau per la barrera i seguiu el camí asfaltat cap a la presa. Durant tota la volta, l’aigua vos quedarà a la dreta.",
+        "en": "Go through the gate and follow the paved track towards the dam. All the way round, the water will be on your right."
+      }
+    ],
+    [
+      "rocks",
+      {
+        "es": "Las rocas junto al camino",
+        "ca": "Les roques de vora el camí",
+        "en": "The rocks by the track"
+      },
+      {
+        "es": "Un poco antes de la presa, paraos delante de las rocas grises. Miradlas y tocadlas, pero dejadlas enteras para los que vendrán.",
+        "ca": "Un poc abans de la presa, aturau-vos davant les roques grises. Mirau-les i tocau-les, però deixau-les senceres per als qui vendran.",
+        "en": "Just before the dam, stop at the grey rocks. Look at them and touch them, but leave them whole for the next people."
+      }
+    ],
+    [
+      "dam",
+      {
+        "es": "La presa",
+        "ca": "La presa",
+        "en": "The dam"
+      },
+      {
+        "es": "Mirad a los dos lados: aquí el agua quieta, allá abajo el torrente de Almadrà. Después seguid la orilla hacia el refugio.",
+        "ca": "Mirau a les dues bandes: aquí l’aigua quieta, allà baix el torrent d’Almadrà. Després seguiu la vora cap al refugi.",
+        "en": "Look on both sides: still water here, and Torrent d’Almadrà far below. Then follow the shore towards the refuge."
+      }
+    ],
+    [
+      "refuge",
+      {
+        "es": "El refugio de Cúber",
+        "ca": "El refugi de Cúber",
+        "en": "The Cúber refuge"
+      },
+      {
+        "es": "Es una casita de piedra junto al agua. Sentaos, merendad y mirad el cielo. ¡El sello ya es vuestro!",
+        "ca": "És una caseta de pedra vora l’aigua. Aturau-vos, berenau i mirau el cel. El segell ja és vostre!",
+        "en": "It is a small stone house near the water. Sit down, have a snack and watch the sky. You’ve earned the stamp!"
+      }
+    ],
+    [
+      "stream",
+      {
+        "es": "El torrente",
+        "ca": "El torrent",
+        "en": "The stream"
+      },
+      {
+        "es": "Detrás del refugio, el camino cruza un torrente pequeño. Pasad de una piedra a otra, despacio. Si lleva demasiada agua, dad media vuelta.",
+        "ca": "Darrere el refugi, el camí travessa un torrent petit. Passau d’una pedra a l’altra, a poc a poc. Si du massa aigua, feis mitja volta.",
+        "en": "Behind the refuge, the path crosses a small stream. Step slowly from stone to stone. If there is too much water, turn back."
+      }
+    ],
+    [
+      "pasture",
+      {
+        "es": "Los pastos",
+        "ca": "Les pastures",
+        "en": "The pastures"
+      },
+      {
+        "es": "Seguid el camino por el llano. Si hay vacas, pasad tranquilos y bien lejos de ellas.",
+        "ca": "Seguiu el camí pel pla. Si hi ha vaques, passau tranquils i ben enfora d’elles.",
+        "en": "Follow the path across the flat ground. If there are cows, walk by calmly and keep well away from them."
+      }
+    ],
+    [
+      "return",
+      {
+        "es": "Al pie del puig Major",
+        "ca": "Al peu del puig Major",
+        "en": "Below Puig Major"
+      },
+      {
+        "es": "Continuad junto al agua hasta la barrera. La montaña más grande, al otro lado de la carretera, es el puig Major.",
+        "ca": "Continuau vora l’aigua fins a la barrera. La muntanya més grossa, a l’altra banda de la carretera, és el puig Major.",
+        "en": "Keep along the water back to the gate. The biggest mountain, across the road, is Puig Major."
+      }
+    ]
+  ],
+  "images": {
+    "lake": {
+      "credit": "Tsungam",
+      "title": {
+        "es": "El agua verde de Cúber",
+        "ca": "L’aigua verda de Cúber",
+        "en": "The green water of Cúber"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ES-Escorca_-_2025-05-26_-_C%C3%BAber_(DSC_6123).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "shells": {
+      "credit": "Graeme Churchard",
+      "title": {
+        "es": "Trozos de concha en la roca; la navajita es para comparar",
+        "ca": "Trossos de closca dins la roca; la navalleta és per comparar",
+        "en": "Bits of shell in the rock; the penknife shows the size"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Fossiliferous_Liassic_limestone_near_C%C3%BAber_dam,_Escorca,_Mallorca.jpg",
+      "licence": "CC BY 2.0"
+    },
+    "dam": {
+      "credit": "Tsungam",
+      "title": {
+        "es": "El embalse, visto desde la presa",
+        "ca": "L’embassament, vist des de la presa",
+        "en": "The reservoir, seen from the dam"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ES-Escorca_-_2025-05-26_-_C%C3%BAber_(DSC_6095).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "refuge": {
+      "credit": "Sönke Biehl",
+      "title": {
+        "es": "El refugio, cuando se pone el sol",
+        "ca": "El refugi, quan el sol es pon",
+        "en": "The refuge as the sun goes down"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Die_Wanderh%C3%BCtte_(203323641).jpeg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "vulture": {
+      "credit": "Juan Lacruz",
+      "title": {
+        "es": "Un buitre negro volando (foto hecha en la Península)",
+        "ca": "Un voltor negre volant (foto feta a la Península)",
+        "en": "A black vulture in flight (photo taken in mainland Spain)"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Vulture_1.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "stream": {
+      "credit": "Andrés Nieto Porras",
+      "title": {
+        "es": "Agua que corre hacia Cúber",
+        "ca": "Aigua que corre cap a Cúber",
+        "en": "Water running down to Cúber"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Amanecer_de_seda_(7385350566).jpg",
+      "licence": "CC BY-SA 2.0"
+    },
+    "sheep": {
+      "credit": "Pau Cabot",
+      "title": {
+        "es": "Un rebaño en Fornalutx, al otro lado de las montañas",
+        "ca": "Un ramat a Fornalutx, a l’altra banda de les muntanyes",
+        "en": "A flock in Fornalutx, on the other side of the mountains"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Ovelles_Mallorca.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "cow": {
+      "credit": "Pau Cabot",
+      "title": {
+        "es": "Una vaca cerca de Cúber",
+        "ca": "Una vaca prop de Cúber",
+        "en": "A cow near Cúber"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Vaca_Mallorca.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "mirror": {
+      "credit": "Andrés Nieto Porras",
+      "title": {
+        "es": "El puig Major, dos veces",
+        "ca": "El puig Major, dues vegades",
+        "en": "Puig Major, twice"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Calma_(7554416822).jpg",
+      "licence": "CC BY-SA 2.0"
+    }
+  },
+  "guide": {
+    "gate": {
+      "photo": "lake",
+      "title": {
+        "es": "Una casa bajo el agua",
+        "ca": "Una casa davall l’aigua",
+        "en": "A house under the water"
+      },
+      "story": {
+        "es": "Antes no había ningún lago. Había campos, ovejas y las casas de Cúber. Las casas todavía están aquí, en el fondo.",
+        "ca": "Abans no hi havia cap llac. Hi havia camps, ovelles i les cases de Cúber. Les cases encara són aquí, al fons de tot.",
+        "en": "There was no lake here before. There were fields, sheep and the Cúber farmhouse. The house is still here, right at the bottom."
+      },
+      "prompt": {
+        "es": "Cerrad los ojos y vaciad el lago. ¿Qué veis?",
+        "ca": "Tancau els ulls i buidau el llac. Què hi veis?",
+        "en": "Close your eyes and empty the lake. What can you see?"
+      }
+    },
+    "rocks": {
+      "photo": "shells",
+      "title": {
+        "es": "El mar, en lo alto de la montaña",
+        "ca": "La mar, dalt de la muntanya",
+        "en": "The sea, up in the mountains"
+      },
+      "story": {
+        "es": "Estas rocas se formaron en el fondo del mar, hace millones y millones de años. Por eso tienen trocitos de concha metidos dentro.",
+        "ca": "Aquestes roques es varen fer al fons de la mar, fa milions i milions d’anys. Per això hi ha trossets de closca aficats a dins.",
+        "en": "These rocks were made at the bottom of the sea, millions and millions of years ago. That is why there are little bits of shell inside them."
+      },
+      "prompt": {
+        "es": "Buscad una raya blanca y curva. ¿Podría ser una concha?",
+        "ca": "Cercau una ratlla blanca i corba. Podria ser una closca?",
+        "en": "Look for a curved white line. Could it be a shell?"
+      }
+    },
+    "dam": {
+      "photo": "dam",
+      "title": {
+        "es": "El tobogán del agua",
+        "ca": "El tobogan de l’aigua",
+        "en": "The water slide"
+      },
+      "story": {
+        "es": "Una parte del agua que beben en Palma viene de aquí. No necesita ningún motor para llegar: todo el camino es cuesta abajo.",
+        "ca": "Una part de l’aigua que beuen a Palma ve d’aquí. No li cal cap motor per arribar-hi: tot el camí fa baixada.",
+        "en": "Some of the water people drink in Palma comes from here. It needs no engine to get there: it is downhill all the way."
+      },
+      "prompt": {
+        "es": "La presa mide 200 metros de largo. Adivinad: ¿cuántos pasos vuestros son?",
+        "ca": "La presa fa 200 metres de llarg. Endevinau: quantes passes vostres són?",
+        "en": "The dam is 200 metres long. Guess how many of your steps that is."
+      }
+    },
+    "refuge": {
+      "photo": "refuge",
+      "extra": "vulture",
+      "title": {
+        "es": "Las alas más grandes",
+        "ca": "Les ales més grosses",
+        "en": "The biggest wings"
+      },
+      "story": {
+        "es": "El buitre negro es el ave rapaz más grande de Europa. Con las alas abiertas mide dos metros y medio, y a menudo vuela por encima de Cúber.",
+        "ca": "El voltor negre és l’ocell de presa més gros d’Europa. Amb les ales obertes fa dos metres i mig, i sovint vola per damunt Cúber.",
+        "en": "The black vulture is the biggest bird of prey in Europe. Its open wings measure two and a half metres, and it often flies over Cúber."
+      },
+      "prompt": {
+        "es": "Poneos en fila con los brazos abiertos. ¿Cuántos tenéis que ser para hacer un buitre?",
+        "ca": "Posau-vos en fila amb els braços oberts. Quants heu de ser per fer un voltor?",
+        "en": "Stand in a line with your arms open. How many of you make one vulture?"
+      }
+    },
+    "stream": {
+      "photo": "stream",
+      "extra": "sheep",
+      "title": {
+        "es": "El carnero que iba delante",
+        "ca": "El xot que anava davant",
+        "en": "The ram who led the way"
+      },
+      "story": {
+        "es": "En invierno, los pastores llevaban las ovejas de Cúber a sitios menos fríos. Delante iba un carnero muy fuerte y detrás, a veces, ¡más de mil ovejas!",
+        "ca": "A l’hivern, els pastors duien les ovelles de Cúber a llocs menys freds. Davant anava un xot ben fort, i darrere, de vegades, més de mil ovelles!",
+        "en": "In winter, the shepherds took the Cúber sheep to warmer places. A big strong ram went first, sometimes with more than a thousand sheep behind him!"
+      },
+      "prompt": {
+        "es": "Haced silencio. ¿Oís cencerros? ¿Vienen de cerca o de lejos?",
+        "ca": "Feis silenci. Sentiu esquelles? Venen de prop o d’enfora?",
+        "en": "Hush! Can you hear any bells? Are they near or far away?"
+      }
+    },
+    "pasture": {
+      "photo": "cow",
+      "title": {
+        "es": "Unos cuernos muy antiguos",
+        "ca": "Unes banyes molt antigues",
+        "en": "Very old horns"
+      },
+      "story": {
+        "es": "Las vacas mallorquinas tienen los cuernos como los toros de Costitx. Son tres cabezas de bronce que la gente de aquí hizo hace más de dos mil años.",
+        "ca": "Les vaques mallorquines tenen les banyes com els bous de Costitx. Són tres caps de bronze que la gent d’aquí va fer fa més de dos mil anys.",
+        "en": "Mallorcan cows have horns like the bulls of Costitx. Those are three bronze heads that people on this island made more than two thousand years ago."
+      },
+      "prompt": {
+        "es": "Dibujad con el dedo, en el aire, la forma de unos cuernos.",
+        "ca": "Dibuixau amb el dit, dins l’aire, la forma d’unes banyes.",
+        "en": "Draw the shape of the horns in the air with your finger."
+      }
+    },
+    "return": {
+      "photo": "mirror",
+      "title": {
+        "es": "La montaña que perdió la punta",
+        "ca": "La muntanya que va perdre la punta",
+        "en": "The mountain that lost its tip"
+      },
+      "story": {
+        "es": "El puig Major es la montaña más alta de Baleares, y antes lo era aún más. Para poner un radar, le quitaron nueve metros de arriba.",
+        "ca": "El puig Major és la muntanya més alta de les Balears, i abans encara ho era més. Per posar-hi un radar, li llevaren nou metres de dalt.",
+        "en": "Puig Major is the highest mountain in the Balearic Islands, and it used to be even higher. Nine metres were taken off the top to put a radar there."
+      },
+      "prompt": {
+        "es": "¿Veis la bola del radar, arriba del todo? Si el agua está quieta, buscadla también boca abajo.",
+        "ca": "Trobau la bolla del radar, dalt de tot? Si l’aigua està quieta, cercau-la també cap per avall.",
+        "en": "Can you find the radar ball at the very top? If the water is still, look for it upside down too."
+      }
+    }
+  }
+}

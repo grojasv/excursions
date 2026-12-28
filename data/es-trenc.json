@@ -1,0 +1,355 @@
+{
+  "id": "es-trenc",
+  "name": "Es Trenc",
+  "town": "Campos",
+  "km": 2.9,
+  "minutes": "75–105",
+  "level": "easy",
+  "tagline": {
+    "es": "¿Quién rompió es Trenc? La arena lo sabe.",
+    "ca": "Qui va trencar es Trenc? L’arena ho sap.",
+    "en": "Who broke es Trenc? The sand knows."
+  },
+  "pin": [
+    39.3392,
+    2.9922
+  ],
+  "arrival": "Aparcament de na Tirapel",
+  "entrance": "Estany d’en Pedreres",
+  "loop": {
+    "es": "Un paseo de ida y vuelta por un trozo del itinerario oficial «Ran de mar», primero hacia un lado y después hacia el otro. En familia, entre una hora y cuarto y una hora y tres cuartos.",
+    "ca": "Un passeig d’anada i tornada per un tros de l’itinerari oficial «Ran de mar», primer cap a un costat i després cap a l’altre. En família, entre una hora i quart i una hora i tres quarts.",
+    "en": "A there-and-back stroll along part of the official “Ran de mar” trail, first one way and then the other. Allow an hour and a quarter to an hour and three quarters as a family."
+  },
+  "access": {
+    "es": "Aparcad en na Tirapel. En verano el aparcamiento se paga, y hay baños e información. En invierno no hay ningún servicio. La entrada al Parque es gratuita.",
+    "ca": "Aparcau a na Tirapel. A l’estiu l’aparcament es paga, i hi ha banys i informació. A l’hivern no hi ha cap servei. L’entrada al Parc és gratuïta.",
+    "en": "Park at Na Tirapel. In summer you pay to park, and there are toilets and an information point. In winter there are no services. Entry to the Park is free."
+  },
+  "warning": {
+    "es": "Caminad por la arena, nunca por encima de las dunas. Llevad agua y gorra: casi no hay sombra. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "Caminau per l’arena, mai per damunt les dunes. Duis aigua i capell: gairebé no hi ha ombra. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "Walk on the sand, never on the dunes. Bring water and a hat: there is hardly any shade. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "De marzo a octubre, los perros no pueden entrar. En invierno hay menos gente y es más fácil ver vuelvepiedras.",
+    "ca": "De març a octubre, els cans no hi poden entrar. A l’hivern hi ha menys gent i és més fàcil veure girapedres.",
+    "en": "Dogs are not allowed from March to October. In winter there are fewer people, and turnstones are easier to see."
+  },
+  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_ran_de_mar/",
+  "sourceName": "Govern de les Illes Balears · Itinerari ran de mar",
+  "sources": [
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/1_itinerari_ran_de_mar/",
+      "for": "the official itinerary this walk is a part of"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "for": "its leaflet and map: the name, the sand, the bunkers, the dunes, the turnstone, the Motor house, the pond, walking on the beach and not on the dunes"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487591",
+      "for": "flamingos’ and other birds’ wetlands, the bunkers, the artists, the rules for dogs, dunes and bunkers"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_maritimoterrestre_es_trenc-salobrar_de_campos/",
+      "for": "the na Tirapel car park, access, services, rules"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.3385/2.9900",
+      "for": "the path from the car park, the car park in season and the length of the walk, measured on its paths"
+    }
+  ],
+  "checked": null,
+  "cover": "platja",
+  "stamp": "motor",
+  "claim": {
+    "es": "¡Ya estamos en la caseta des Motor!",
+    "ca": "Ja som a la caseta des Motor!",
+    "en": "We’re at the Motor house!"
+  },
+  "prompt": {
+    "es": "¿Qué habéis encontrado en la arena?",
+    "ca": "Què heu trobat dins l’arena?",
+    "en": "What did you find in the sand?"
+  },
+  "steps": [
+    [
+      "pond",
+      {
+        "es": "El estany d’en Pedreres",
+        "ca": "L’estany d’en Pedreres",
+        "en": "Estany d’en Pedreres"
+      },
+      {
+        "es": "Desde el aparcamiento, seguid el camino hacia el mar. Antes de la arena pasaréis junto a un estanque: miradlo sin salir del camino.",
+        "ca": "De l’aparcament, seguiu el camí cap a la mar. Abans de l’arena passareu devora un estany: mirau-lo sense sortir del camí.",
+        "en": "From the car park, take the path towards the sea. Before the sand you pass a pond: look at it without leaving the path."
+      }
+    ],
+    [
+      "sand",
+      {
+        "es": "Un puñado de arena",
+        "ca": "Un grapat d’arena",
+        "en": "A handful of sand"
+      },
+      {
+        "es": "Cuando lleguéis a la playa, girad a la izquierda. Coged un puñado de arena, miradlo muy de cerca y dejadlo otra vez.",
+        "ca": "Quan arribeu a la platja, girau a l’esquerra. Agafau un grapat d’arena, mirau-lo ben de prop i tornau-lo a deixar.",
+        "en": "When you reach the beach, turn left. Pick up a handful of sand, look at it very closely and put it back."
+      }
+    ],
+    [
+      "bunker",
+      {
+        "es": "Los búnkeres",
+        "ca": "Els búnquers",
+        "en": "The bunkers"
+      },
+      {
+        "es": "Seguid junto al agua. Esas cajas de cemento con una raja negra son búnkeres. Miradlos desde fuera, sin subiros.",
+        "ca": "Seguiu vora l’aigua. Aquestes capses de ciment amb una retxa negra són búnquers. Mirau-los des de fora, sense pujar-hi.",
+        "en": "Keep walking by the water. Those concrete boxes with a dark slit are bunkers. Look from the outside, and don’t climb on them."
+      }
+    ],
+    [
+      "rocks",
+      {
+        "es": "Las rocas frente a na Gavina",
+        "ca": "Les roques de davant na Gavina",
+        "en": "The rocks by Na Gavina"
+      },
+      {
+        "es": "Unos 600 metros después de la entrada encontráis rocas, delante del islote de na Gavina. Aquí damos media vuelta.",
+        "ca": "Uns 600 metres després de l’entrada trobau roques, davant l’illot de na Gavina. Aquí feim mitja volta.",
+        "en": "About 600 metres from where you joined the beach there are rocks, opposite the islet of Na Gavina. This is where we turn round."
+      }
+    ],
+    [
+      "motor",
+      {
+        "es": "La caseta des Motor",
+        "ca": "La caseta des Motor",
+        "en": "The Motor house"
+      },
+      {
+        "es": "Deshaced el camino y pasad de largo la entrada. Unos 500 metros más allá hay una caseta blanca con el tejado rojo. ¡El sello es vuestro!",
+        "ca": "Desfeis el camí i passau de llarg l’entrada. Uns 500 metres més enllà hi ha una caseta blanca amb la teulada vermella. El segell és vostre!",
+        "en": "Walk back and go past the way in. About 500 metres further on is a little white house with a red roof. The stamp is yours!"
+      }
+    ],
+    [
+      "dunes",
+      {
+        "es": "Las dunas, a la vuelta",
+        "ca": "Les dunes, de tornada",
+        "en": "The dunes, on the way back"
+      },
+      {
+        "es": "Volved hasta la entrada y mirad las dunas desde fuera de las cuerdas. Después, el mismo camino hasta el aparcamiento.",
+        "ca": "Tornau fins a l’entrada i mirau les dunes des de fora de les cordes. Després, el mateix camí fins a l’aparcament.",
+        "en": "Go back to the way in and look at the dunes from outside the ropes. Then take the same path to the car park."
+      }
+    ]
+  ],
+  "images": {
+    "flamencs": {
+      "credit": "pjt56",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus-pjt5.jpg",
+      "title": {
+        "es": "Flamencos jóvenes en las salinas des Trenc",
+        "ca": "Flamencs joves a les salines des Trenc",
+        "en": "Young flamingos at the es Trenc salt pans"
+      }
+    },
+    "platja": {
+      "credit": "Yaroslav Syubayev",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Es_Trenc_Winter.jpg",
+      "title": {
+        "es": "La costa des Trenc en invierno, desde el cielo",
+        "ca": "La costa des Trenc a l’hivern, des del cel",
+        "en": "The coast at es Trenc in winter, from the sky"
+      }
+    },
+    "posidonia": {
+      "credit": "Xisca Villoslada",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "title": {
+        "es": "De aquí viene la arena: el fondo del mar",
+        "ca": "D’aquí ve l’arena: el fons de la mar",
+        "en": "Where the sand comes from: the sea bed"
+      }
+    },
+    "bunquer": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "title": {
+        "es": "Un búnker con un verso de Costa i Llobera",
+        "ca": "Un búnquer amb un vers de Costa i Llobera",
+        "en": "A bunker with a line by the poet Costa i Llobera"
+      }
+    },
+    "girapedres": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "title": {
+        "es": "Vuelvepiedras buscando comida",
+        "ca": "Girapedres cercant menjar",
+        "en": "Turnstones looking for food"
+      }
+    },
+    "sal": {
+      "credit": "pjt56",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salines_d%27Es_Trenc-pjt3.jpg",
+      "title": {
+        "es": "Montañas de sal y flamencos en las salinas",
+        "ca": "Muntanyes de sal i flamencs a les salines",
+        "en": "Mountains of salt and flamingos at the salt pans"
+      }
+    },
+    "motor": {
+      "credit": "Gràcia Salas",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "title": {
+        "es": "La caseta des Motor",
+        "ca": "La caseta des Motor",
+        "en": "The Motor house"
+      }
+    },
+    "dunes": {
+      "credit": "Bogdan Giuşcă",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Es_Trenc,_Mallorca_-_dunes.jpg",
+      "title": {
+        "es": "Las dunas des Trenc",
+        "ca": "Les dunes des Trenc",
+        "en": "The dunes at es Trenc"
+      }
+    },
+    "map": {
+      "credit": "Govern de les Illes Balears",
+      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/486091",
+      "title": {
+        "es": "Mapa del itinerario entero; hacemos el tramo central",
+        "ca": "Mapa de l’itinerari sencer; feim el tros del mig",
+        "en": "Map of the whole trail; we walk the middle part"
+      }
+    }
+  },
+  "guide": {
+    "pond": {
+      "photo": "flamencs",
+      "title": {
+        "es": "¿Quién rompió es Trenc?",
+        "ca": "Qui va trencar es Trenc?",
+        "en": "Who broke es Trenc?"
+      },
+      "story": {
+        "es": "El agua de aquí detrás, cuando quiere salir al mar, rompe las dunas. ¡Por eso se llama es Trenc! Pero hay quien cuenta que fue una ola gigante.",
+        "ca": "L’aigua d’aquí darrere, quan vol sortir a la mar, trenca les dunes. Per això es diu es Trenc! Però hi ha qui conta que va ser una ona gegant.",
+        "en": "When the water behind the beach wants to reach the sea, it breaks through the dunes. “Trencar” means “to break”! But some people say a giant wave did it."
+      },
+      "prompt": {
+        "es": "¿Quién vive en el estanque? Contad todos los pájaros que veáis.",
+        "ca": "Qui viu a l’estany? Comptau tots els ocells que veieu.",
+        "en": "Who lives at the pond? Count every bird you can see."
+      }
+    },
+    "sand": {
+      "photo": "platja",
+      "extra": "posidonia",
+      "title": {
+        "es": "¿De qué está hecha la playa?",
+        "ca": "De què està feta la platja?",
+        "en": "What is this beach made of?"
+      },
+      "story": {
+        "es": "¡Casi toda esta arena viene de animales del mar! Son trocitos muy pequeños de conchas, cangrejos, erizos y estrellas.",
+        "ca": "Quasi tota aquesta arena ve d’animals de la mar! Són bocins ben petits de copinyes, crancs, eriçons i estrelles.",
+        "en": "Almost all of this sand comes from sea animals! It is tiny broken bits of shells, crabs, sea urchins and starfish."
+      },
+      "prompt": {
+        "es": "¿Cuántos colores hay en vuestro puñado?",
+        "ca": "Quants de colors hi ha dins el vostre grapat?",
+        "en": "How many colours are there in your handful?"
+      }
+    },
+    "bunker": {
+      "photo": "bunquer",
+      "title": {
+        "es": "¿Quién se ha movido?",
+        "ca": "Qui s’ha mogut?",
+        "en": "Who moved?"
+      },
+      "story": {
+        "es": "Los hicieron hacia 1940, bien escondidos detrás de las dunas. Ahora algunos están junto al agua. No han andado ellos: es la playa, que se encoge.",
+        "ca": "Els varen fer cap al 1940, ben amagats darrere les dunes. Ara n’hi ha que són vora l’aigua. No han caminat ells: és la platja, que es fa petita.",
+        "en": "They were built around 1940, well hidden behind the dunes. Now some are right by the water. They didn’t walk there: the beach is shrinking."
+      },
+      "prompt": {
+        "es": "En 2014, unos artistas pintaron versos en ellos. ¿Queda alguna letra?",
+        "ca": "El 2014, uns artistes hi varen pintar versos. Hi queda cap lletra?",
+        "en": "In 2014, artists painted lines of poetry on them. Are any letters left?"
+      }
+    },
+    "rocks": {
+      "photo": "girapedres",
+      "title": {
+        "es": "¿Quién da la vuelta a las piedras?",
+        "ca": "Qui gira les pedres?",
+        "en": "Who turns the stones over?"
+      },
+      "story": {
+        "es": "¡El vuelvepiedras! Tiene las patas naranjas y con el pico gira piedrecitas para comer lo que hay debajo. Viene del norte frío a pasar aquí el invierno.",
+        "ca": "El girapedres! Té les potes taronja i amb el bec gira pedretes per menjar el que hi ha davall. Ve del nord fred a passar l’hivern aquí.",
+        "en": "The turnstone! It has orange legs and flips little stones with its beak to eat what is underneath. It comes from the cold north to spend the winter here."
+      },
+      "prompt": {
+        "es": "Buscad caracolillos pegados a la roca, sin arrancarlos. ¿Hay más arriba o junto al agua?",
+        "ca": "Cercau caragolins aferrats a la roca, sense arrencar-los. N’hi ha més a dalt o vora l’aigua?",
+        "en": "Look for tiny snails stuck to the rock, and leave them there. Are there more up high or near the water?"
+      }
+    },
+    "motor": {
+      "photo": "motor",
+      "extra": "sal",
+      "title": {
+        "es": "¿De dónde sale la sal?",
+        "ca": "D’on surt la sal?",
+        "en": "Where does salt come from?"
+      },
+      "story": {
+        "es": "¡De aquí! Un motor coge agua del mar y la manda por un canal hasta unos estanques. Allí el sol seca el agua y queda la sal.",
+        "ca": "D’aquí! Un motor agafa aigua de la mar i l’envia per un canal fins a uns estanys. Allà el sol eixuga l’aigua i queda la sal.",
+        "en": "From here! An engine pumps water from the sea and sends it along a canal to some ponds. There the sun dries up the water and leaves the salt."
+      },
+      "prompt": {
+        "es": "Mojaos un dedo en el mar y probadlo. ¿A qué comida os recuerda?",
+        "ca": "Mullau-vos un dit a la mar i tastau-lo. A quin menjar vos recorda?",
+        "en": "Dip a finger in the sea and taste it. Which food does it remind you of?"
+      }
+    },
+    "dunes": {
+      "photo": "dunes",
+      "title": {
+        "es": "¿Quién sujeta las dunas?",
+        "ca": "Qui aguanta les dunes?",
+        "en": "Who holds up the dunes?"
+      },
+      "story": {
+        "es": "¡Las plantas! El viento trae la arena, y ellas la paran grano a grano. Cuando la duna sube, la planta también crece para no quedar enterrada.",
+        "ca": "Les plantes! El vent du l’arena, i elles l’aturen gra a gra. Quan la duna puja, la planta també creix per no quedar enterrada.",
+        "en": "Plants! The wind brings the sand, and they stop it grain by grain. As the dune gets higher, the plant grows too, so it is never buried."
+      },
+      "prompt": {
+        "es": "Encontrad la planta que tiene más arena amontonada a sus pies.",
+        "ca": "Trobau la planta que té més arena amuntegada als peus.",
+        "en": "Find the plant with the biggest pile of sand at its feet."
+      }
+    }
+  }
+}

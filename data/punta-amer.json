@@ -1,0 +1,407 @@
+{
+  "id": "punta-amer",
+  "name": "Sa Punta de n’Amer",
+  "town": "Sant Llorenç des Cardassar",
+  "km": 4,
+  "minutes": "75–100",
+  "level": "easy",
+  "tagline": {
+    "es": "Un castillo pequeño que vigilaba si venían piratas.",
+    "ca": "Un castell petit que vigilava si venien pirates.",
+    "en": "A little castle that kept watch for pirates."
+  },
+  "pin": [
+    39.58625,
+    3.3862
+  ],
+  "arrival": "Final del carrer del Castell, Cala Millor",
+  "entrance": "Sa Punta de n’Amer, per Cala Nau",
+  "loop": {
+    "es": "Ida y vuelta por el mismo camino, casi todo llano. Si solo vais hasta el castillo, son 2,6 km en total.",
+    "ca": "Anada i tornada pel mateix camí, quasi tot pla. Si només anau fins al castell, són 2,6 km en total.",
+    "en": "There and back the same way, almost all flat. If you only go as far as the castle, it is 2.6 km in total."
+  },
+  "access": {
+    "es": "Aparcad donde esté permitido, cerca del final de la calle del Castell. Cuando el castillo está abierto, la entrada es gratuita. El horario cambia mucho, pero el sello se gana desde fuera.",
+    "ca": "Aparcau on estigui permès, a prop del final del carrer del Castell. Quan el castell és obert, l’entrada és gratuïta. L’horari canvia molt, però el segell es guanya des de defora.",
+    "en": "Park where it is allowed, near the end of Carrer del Castell. When the castle is open, it is free to go in. Opening times change a lot, but you earn the stamp from outside."
+  },
+  "warning": {
+    "es": "En las canteras y junto al mar no hay barandillas: id con los niños de la mano. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "A les pedreres i vora la mar no hi ha baranes: anau-hi amb els nins de la mà. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "There are no railings at the quarries or by the sea, so hold children’s hands there. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "Hay poca sombra y ninguna fuente por el camino. En verano, id temprano o al caer la tarde, con agua y gorra.",
+    "ca": "Hi ha poca ombra i cap font pel camí. A l’estiu, anau-hi de bon matí o l’horabaixa, amb aigua i capell.",
+    "en": "There is little shade and no drinking water on the way. In summer, go early or late in the day, with water and a hat."
+  },
+  "source": "https://web.archive.org/web/20260904194926/https://www.visitsantllorenc.com/documents/publicacio/1/archivos/itinerariPuntaAmer.pdf",
+  "sourceName": "Ajuntament de Sant Llorenç des Cardassar · Itinerari Punta de n’Amer",
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260904194926/https://www.visitsantllorenc.com/documents/publicacio/1/archivos/itinerariPuntaAmer.pdf",
+      "for": "route, distances and times of each part, private protected land, how the coast was saved, tower (1696, stone from its own moat), talaiot, quarries (saved copy: the town’s own site was down when checked)"
+    },
+    {
+      "url": "https://eastmallorca.com/en/rutas-senderismo/route-sa-punta-de-n-amer/",
+      "for": "route, 1.3 km to the castle, junipers and pines"
+    },
+    {
+      "url": "https://www.turismepetit.com/excursion/excursion-sa-punta-amer/",
+      "for": "family time, free entry and changing opening times, quarry edges, little shade"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Castell_de_la_Punta_de_n%27Amer",
+      "for": "tower finished in 1696, moat and drawbridge"
+    },
+    {
+      "url": "https://llucmajor.org/en/node/2196",
+      "for": "smoke by day and fire by night between the towers"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Sistema_de_vigil%C3%A0ncia_i_defensa_de_la_costa_de_Mallorca",
+      "for": "one fire for each ship seen"
+    },
+    {
+      "url": "https://es.wikipedia.org/wiki/Juniperus_phoenicea",
+      "for": "juniper cones: green first, red when ripe"
+    },
+    {
+      "url": "https://seo.org/ave/abubilla-comun/",
+      "for": "hoopoe: its song, its name, its crest, all year in the Balearics"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.5830/3.3930",
+      "for": "coordinates"
+    }
+  ],
+  "checked": null,
+  "cover": "castle",
+  "stamp": "castle",
+  "claim": {
+    "es": "¡Ya estamos en el castillo!",
+    "ca": "Ja som al castell!",
+    "en": "We’re at the castle!"
+  },
+  "prompt": {
+    "es": "¿Quién se acerca al castillo por el mar?",
+    "ca": "Qui s’acosta al castell per la mar?",
+    "en": "Who is coming to the castle across the sea?"
+  },
+  "steps": [
+    [
+      "start",
+      {
+        "es": "Final de la calle del Castell",
+        "ca": "Final del carrer del Castell",
+        "en": "The end of Carrer del Castell"
+      },
+      {
+        "es": "Dejad las casas atrás y entrad en la Punta. Tomad el camino junto al mar, con el agua a la izquierda.",
+        "ca": "Deixau les cases enrere i entrau a la Punta. Agafau el camí de vora la mar, amb l’aigua a l’esquerra.",
+        "en": "Leave the houses behind and walk onto the headland. Take the path by the sea, with the water on your left."
+      }
+    ],
+    [
+      "path",
+      {
+        "es": "El camino de las sabinas",
+        "ca": "El camí de les sivines",
+        "en": "The juniper path"
+      },
+      {
+        "es": "Seguid hacia el castillo, en la parte alta de la Punta. Por aquí también pasan caballos y bicicletas: dejadles sitio.",
+        "ca": "Seguiu cap al castell, que és a la part alta de la Punta. Per aquí també passen cavalls i bicicletes: deixau-los lloc.",
+        "en": "Keep going towards the castle, on the high part of the headland. Horses and bikes use this path too, so leave them room."
+      }
+    ],
+    [
+      "castle",
+      {
+        "es": "Es Castell",
+        "ca": "Es Castell",
+        "en": "Es Castell"
+      },
+      {
+        "es": "Dad la vuelta al foso por fuera y buscad el puente levadizo. ¡Aunque la puerta esté cerrada, el sello es vuestro!",
+        "ca": "Feis la volta al fossat per defora i cercau el pont llevadís. Encara que la porta estigui tancada, el segell és vostre!",
+        "en": "Walk around the outside of the moat and look for the drawbridge. Even if the door is shut, you’ve earned the stamp!"
+      }
+    ],
+    [
+      "lookout",
+      {
+        "es": "El puesto de los torreros",
+        "ca": "El lloc dels torrers",
+        "en": "The lookout’s place"
+      },
+      {
+        "es": "Quedaos un rato junto al castillo y mirad el mar, como hacían los torreros.",
+        "ca": "Quedau-vos una estona devora el castell i mirau la mar, com feien els torrers.",
+        "en": "Stay by the castle for a while and watch the sea, just as the lookouts did."
+      }
+    ],
+    [
+      "talaiot",
+      {
+        "es": "El talayot",
+        "ca": "El talaiot",
+        "en": "The talayot"
+      },
+      {
+        "es": "Tomad el camino hacia sa Coma. A unos 400 metros, mirad a la derecha: aquellas piedras grandes son un talayot.",
+        "ca": "Agafau el camí cap a sa Coma. Després d’uns 400 metres, mirau a la dreta: aquelles pedres grosses són un talaiot.",
+        "en": "Take the path towards sa Coma. After about 400 metres, look right: those big stones are a talayot, an ancient tower."
+      }
+    ],
+    [
+      "quarry",
+      {
+        "es": "Las canteras",
+        "ca": "Les pedreres",
+        "en": "The quarries"
+      },
+      {
+        "es": "A la izquierda, una pared pequeña marca el sendero que baja al mar. Son 300 metros. Mirad los cortes sin acercaros al borde.",
+        "ca": "A l’esquerra, una paret petita marca el caminoi que baixa a la mar. Són 300 metres. Mirau els talls sense acostar-vos a la vora.",
+        "en": "On the left, a low wall marks the little path down to the sea. It is 300 metres. Look at the cuts, but stay away from the edge."
+      }
+    ],
+    [
+      "return",
+      {
+        "es": "Vuelta a Cala Millor",
+        "ca": "Tornada a Cala Millor",
+        "en": "Back to Cala Millor"
+      },
+      {
+        "es": "Volved por el mismo camino, pasando por el castillo. Ahora el mar os queda a la derecha.",
+        "ca": "Tornau pel mateix camí, passant pel castell. Ara la mar vos queda a la dreta.",
+        "en": "Go back the same way, past the castle. Now the sea is on your right."
+      }
+    ]
+  ],
+  "images": {
+    "headland": {
+      "credit": "Yaroslav Syubayev",
+      "title": {
+        "es": "La Punta, con el mar por tres lados",
+        "ca": "La Punta, amb la mar per tres bandes",
+        "en": "The headland, with sea on three sides"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_Sea.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "juniper": {
+      "credit": "Sten",
+      "title": {
+        "es": "Las bolas de la sabina",
+        "ca": "Les bolles de la sivina",
+        "en": "The little balls of the juniper"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Juniperus-phoenicea-berry-cones_1.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    "castle": {
+      "credit": "Yaroslav Syubayev",
+      "title": {
+        "es": "El castillo y su foso",
+        "ca": "El castell i el seu fossat",
+        "en": "The castle and its moat"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_Castle_Close.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "bridge": {
+      "credit": "Olaf Tausch",
+      "title": {
+        "es": "Las cadenas del puente levadizo",
+        "ca": "Les cadenes del pont llevadís",
+        "en": "The chains of the drawbridge"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Castell_de_n%27Amer_12.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "tower": {
+      "credit": "Steffen Mokosch",
+      "title": {
+        "es": "El castillo, visto desde el camino",
+        "ca": "El castell, vist des del camí",
+        "en": "The castle, seen from the path"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Castell_de_sa_Punta_de_n%27Amer_December_2025.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "track": {
+      "credit": "Harald Süpfle",
+      "title": {
+        "es": "El camino hacia sa Coma, visto desde la torre",
+        "ca": "El camí cap a sa Coma, vist des de la torre",
+        "en": "The way to sa Coma, seen from the tower"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_14_(HS).jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "quarry": {
+      "credit": "Yaroslav Syubayev",
+      "title": {
+        "es": "Cortes de cantera junto al mar",
+        "ca": "Talls de pedrera vora la mar",
+        "en": "Quarry cuts beside the sea"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_Cantera.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "pool": {
+      "credit": "Doc decker",
+      "title": {
+        "es": "Agua clara entre las rocas de la Punta",
+        "ca": "Aigua clara entre les roques de la Punta",
+        "en": "Clear water among the rocks of the headland"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta22.jpg",
+      "licence": "Public domain"
+    },
+    "hoopoe": {
+      "credit": "Harald Süpfle",
+      "title": {
+        "es": "Una abubilla en el muro del castillo",
+        "ca": "Una puput a la paret del castell",
+        "en": "A hoopoe on the castle wall"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_-_Es_Castell_-_Upupa_epops_02_(HS).jpg",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "guide": {
+    "start": {
+      "photo": "headland",
+      "title": {
+        "es": "El trozo de costa que se salvó",
+        "ca": "El tros de costa que es va salvar",
+        "en": "The piece of coast that was saved"
+      },
+      "story": {
+        "es": "A un lado están los hoteles de Cala Millor y al otro, los de sa Coma. En medio no hay ninguno, porque hace unos cuarenta años mucha gente defendió este lugar.",
+        "ca": "A una banda hi ha els hotels de Cala Millor i a l’altra, els de sa Coma. Enmig no n’hi ha cap, perquè fa uns quaranta anys molta gent va defensar aquest lloc.",
+        "en": "There are hotels in Cala Millor on one side and in sa Coma on the other. There are none in between, because about forty years ago lots of people stood up for this place."
+      },
+      "prompt": {
+        "es": "Mirad hacia atrás y luego hacia delante. ¿Qué hay allí que aquí no está?",
+        "ca": "Mirau enrere i després endavant. Què hi ha allà que aquí no hi és?",
+        "en": "Look back, then look ahead. What is there that isn’t here?"
+      }
+    },
+    "path": {
+      "photo": "juniper",
+      "title": {
+        "es": "¡No son cerezas!",
+        "ca": "No són cireres!",
+        "en": "They’re not cherries!"
+      },
+      "story": {
+        "es": "La sabina da unas bolas que parecen fruta. En realidad son piñas muy pequeñas: primero son verdes y, al madurar, se vuelven rojas.",
+        "ca": "La sivina fa unes bolles que semblen fruita. En realitat són pinyes ben petites: primer són verdes i, quan maduren, tornen vermelles.",
+        "en": "The juniper has little balls that look like fruit. They are really tiny cones: green at first, then red when they are ripe."
+      },
+      "prompt": {
+        "es": "Buscad una verde y una roja. Solo con los ojos: ¡no se prueban!",
+        "ca": "Cercau-ne una de verda i una de vermella. Només amb els ulls: no es tasten!",
+        "en": "Find a green one and a red one. Eyes only: they’re not for eating!"
+      }
+    },
+    "castle": {
+      "photo": "castle",
+      "extra": "bridge",
+      "title": {
+        "es": "Un castillo salido de un hoyo",
+        "ca": "Un castell sortit d’un clot",
+        "en": "A castle out of a hole"
+      },
+      "story": {
+        "es": "Terminaron el castillo en 1696. Parte de la piedra la sacaron de aquí mismo, ¡y el hoyo que quedó es el foso!",
+        "ca": "Varen acabar el castell l’any 1696. Part de la pedra la tragueren d’aquí mateix, i el clot que va quedar és el fossat!",
+        "en": "The castle was finished in 1696. Some of its stone was dug up right here, and the hole that was left is the moat!"
+      },
+      "prompt": {
+        "es": "¡Vienen piratas! ¿Qué tres cosas meteríais dentro antes de subir el puente?",
+        "ca": "Venen pirates! Quines tres coses entraríeu abans de pujar el pont?",
+        "en": "Pirates are coming! Which three things would you take inside before you pull up the bridge?"
+      }
+    },
+    "lookout": {
+      "photo": "tower",
+      "title": {
+        "es": "Un mensaje de humo",
+        "ca": "Un missatge de fum",
+        "en": "A message made of smoke"
+      },
+      "story": {
+        "es": "Si venían barcos enemigos, los torreros avisaban a las otras torres con humo de día y con fuego de noche. Tenían que encender un fuego por cada barco.",
+        "ca": "Si venien vaixells enemics, els torrers avisaven les altres torres amb fum de dia i amb foc de nit. Havien d’encendre un foc per cada vaixell.",
+        "en": "If enemy ships came, the lookouts warned the other towers with smoke by day and fire by night. They had to light one fire for each ship."
+      },
+      "prompt": {
+        "es": "Contad los barcos que veis ahora. ¿Cuántos fuegos encenderíais?",
+        "ca": "Comptau els vaixells que veis ara. Quants de focs encendríeu?",
+        "en": "Count the boats you can see now. How many fires would you light?"
+      }
+    },
+    "talaiot": {
+      "photo": "track",
+      "title": {
+        "es": "Mucho antes de los piratas",
+        "ca": "Molt abans dels pirates",
+        "en": "Long before the pirates"
+      },
+      "story": {
+        "es": "Estas piedras son lo que queda de un talayot. Lo hicieron miles de años antes que el castillo, y también en un buen lugar para vigilar.",
+        "ca": "Aquestes pedres són el que queda d’un talaiot. El varen fer milers d’anys abans que el castell, i també en un lloc bo per vigilar.",
+        "en": "These stones are what is left of a talayot. It was built thousands of years before the castle, and it was a good place to keep watch too."
+      },
+      "prompt": {
+        "es": "Elegid la piedra más grande. ¿Cuántos como vosotros harían falta para moverla?",
+        "ca": "Triau la pedra més grossa. Quants com vosaltres farien falta per moure-la?",
+        "en": "Pick the biggest stone. How many people like you would it take to move it?"
+      }
+    },
+    "quarry": {
+      "photo": "quarry",
+      "extra": "pool",
+      "title": {
+        "es": "La forma de la piedra que falta",
+        "ca": "La forma de la pedra que falta",
+        "en": "The shape of the missing stone"
+      },
+      "story": {
+        "es": "De la roca sacaban marés, la piedra dorada de muchas casas de Mallorca. Los bloques ya no están, pero en la roca quedan los cortes rectos y los escalones.",
+        "ca": "De la roca treien marès, la pedra daurada de moltes cases de Mallorca. Els blocs ja no hi són, però a la roca queden els talls drets i els escalons.",
+        "en": "People cut blocks of marès here, the golden stone of many Mallorcan houses. The blocks are gone, but the straight cuts and steps are still in the rock."
+      },
+      "prompt": {
+        "es": "¿Qué líneas hizo el mar y cuáles hizo la gente?",
+        "ca": "Quines línies va fer la mar i quines va fer la gent?",
+        "en": "Which lines were made by the sea, and which by people?"
+      }
+    },
+    "return": {
+      "photo": "hoopoe",
+      "title": {
+        "es": "El pájaro que dice su nombre",
+        "ca": "L’ocell que diu el seu nom",
+        "en": "The bird that says its name"
+      },
+      "story": {
+        "es": "La abubilla lleva una cresta naranja que abre como un abanico. Su canto suena «up-pu-pu», y de ahí viene su nombre en latín, «Upupa».",
+        "ca": "La puput du una cresta taronja que obri com un ventall. Quan canta fa «pu-pu-pu», i d’aquí li ve el nom.",
+        "en": "The hoopoe has an orange crest that opens like a fan. It sings “oop-oop-oop”, and that is how it got its name."
+      },
+      "prompt": {
+        "es": "Caminad un minuto sin hablar. ¿Cuántos pájaros oís?",
+        "ca": "Caminau un minut sense xerrar. Quants d’ocells sentiu?",
+        "en": "Walk for one minute without talking. How many birds can you hear?"
+      }
+    }
+  }
+}
