@@ -241,29 +241,12 @@ await test(
   },
 );
 await test(
-  'town, location denial, languages, claim, draft, media, PNG and backup round trip',
+  'languages, claim, draft, media, PNG and backup round trip',
   { motion: 'reduce' },
   async (page, ctx) => {
-    await ctx.grantPermissions([]);
     await hub(page);
-    await page.click('[data-place=ufanes]'); // or the island opens on whatever is nearest
+    await page.click('[data-place=ufanes]');
     const click = (k) => page.click('[data-act="' + k + '"]');
-    await click('origin');
-    await click('gps');
-    await page.waitForSelector('#error:not(:empty)');
-    await page.click('[data-town=Inca]');
-    await page.locator('.from', { hasText: 'Inca' }).waitFor();
-    assert.match(await page.innerText('.far'), /a unos 9 km de Inca/);
-    await ctx.grantPermissions(['geolocation']);
-    await ctx.setGeolocation({ latitude: 39.57, longitude: 2.65 });
-    await click('origin');
-    await click('gps');
-    await page.waitForFunction(() => /37 km de aquí/.test(document.querySelector('.far')?.textContent));
-    assert.ok(!JSON.stringify(await page.evaluate(() => ({ ...localStorage }))).includes('39.57'), 'an exact position is never saved');
-    await click('origin');
-    await page.click('[data-town=Inca]');
-    await page.locator('.from', { hasText: 'Inca' }).waitFor();
-    assert.equal(await stored(page, 'town'), 'Inca', 'the town is');
     for (const lang of ['en', 'ca', 'es']) {
       await page.click('[data-lang=' + lang + ']');
       assert.equal(await page.getAttribute('html', 'lang'), lang);

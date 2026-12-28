@@ -1,13 +1,13 @@
 # Excursions · the rules
 
-A family opens the app, sees Mallorca in pencil, taps a place and in five seconds knows whether to go there today. After the walk, that corner of the island gets its colours. No account, no location needed. Sargui takes his name from sargantana and his design from [Podarcis lilfordi](https://es.wikipedia.org/wiki/Podarcis_lilfordi).
+A family opens the app, sees Mallorca in pencil, taps a place and in five seconds knows whether to go there today. After the walk, that corner of the island gets its colours. No account, and it never asks where you are. Sargui takes his name from sargantana and his design from [Podarcis lilfordi](https://es.wikipedia.org/wiki/Podarcis_lilfordi).
 
 ## Rules
 
 - **The island is the home screen.** A place is *to do* (pencil, its small drawing), *done* (in colour, its dated stamp) or *not ready yet* (three dots, "Aviat"). A visit is what makes a place done: nothing else can, and nothing takes the colour away but deleting the visits.
 - **The stamp is won at a stop of the walk**, not at the car park, and never depends on luck: dry springs count too. The six or so stops are optional.
 - **One visit, one dated page.** Claiming on the same day opens the page of that day. On another day the app asks first: a new page, or the old one.
-- **Places, times and distances are approximate**, and the app says so. The distance to a place is a straight line from the town the family chose, or from its position, asked for once and never stored. Signs on the path win over the guide.
+- **Places, times and distances are approximate**, and the app says so. Signs on the path win over the guide.
 - **Offline**: the app, the island and every guide's text are stored at install. A walk's photos are stored when its page is opened, and only then does it say so. Google Maps and the sources need internet.
 - **Phones are upright only**; the smallest is 360×640. The way on is always in sight.
 - Photos and drawings stay on the phone. A backup is the only way to move them.

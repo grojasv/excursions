@@ -2,6 +2,10 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.5.1] - 2026-12-28
+### Removed
+- "Where do you start?" on the island, its sheet of towns, the location button and the straight-line distance on the cards: nobody needed them, and "Get there" opens the real route. The app no longer asks for the location at all. The first time, the island opens on the first easy walk still to do.
+
 ## [0.5.0] - 2026-12-28
 ### Added
 - **Es Salt des Freu** (Orient), the ninth walk (`data/freu.json`): six stops down to the waterfall, with the old mill, the springs and the rock that grows over leaves. Nine credited photos, a map drawn from OpenStreetMap data and its own stamp. The stamp is won at the first view of the falls, dry or not, and a family that finds the stream too strong is told not to cross and to take it all the same.

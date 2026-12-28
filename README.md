@@ -19,7 +19,7 @@ Do them all and the whole island is in colour.
 
 ## What it does
 
-- **The island is the first screen:** tap a place to see how far it is, how long it takes and what makes it special.
+- **The island is the first screen:** tap a place to see how long the walk is, how much time it takes and what makes it special.
 - **A guide for every walk:** six or seven short stops, each with a photo, one thing to do, a true story and something to look for.
 - **A stamp for being there:** win it at the best spot of the walk, then watch the colour spread over the island.
 - **A family scrapbook:** add photos and drawings to each visit, and share a postcard with the stamp. They stay on your phone, with a backup when you want one.

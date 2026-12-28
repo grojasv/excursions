@@ -3,7 +3,7 @@
 //   ?done=ufanes,cuber   shows those places as done, instead of the saved visits    ?colour=cuber   plays the colour moment of one
 (() => {
   const { T, t, view, acts, routes, $, esc, store, calm } = App;
-  const { LIST, guide, about, km, time, stamp, smallMotif, imagePath, tr, icon, link, button } = App.walks;
+  const { LIST, guide, about, km, time, stamp, smallMotif, imagePath, tr, link } = App.walks;
   Object.assign(T, {
     go: tr('¡Vamos!', 'Hi anam!', 'Let’s go!'),
     seePage: tr('Ver la página del cuaderno', 'Veure la pàgina del quadern', 'See the scrapbook page'),
@@ -17,41 +17,7 @@
     sayTodo: tr('¿Vamos hoy?', 'Hi anam avui?', 'Shall we go today?'),
     sayDone: tr('¡Aquí ya hemos estado!', 'Ja hi hem estat!', 'We’ve been here!'),
     saySoon: tr('¡Pronto iremos!', 'Aviat hi anirem!', 'We’ll go soon!'),
-    origin: tr('¿Desde dónde salís?', 'Des d’on sortiu?', 'Where do you start?'),
-    originWhy: tr(
-      'Así veréis a cuántos kilómetros está cada sitio, en línea recta.',
-      'Així veureu a quants de quilòmetres és cada lloc, en línia recta.',
-      'Then you can see how far each place is, in a straight line.',
-    ),
-    gps: tr('Usar mi ubicación', 'Usa la meva ubicació', 'Use my location'),
-    here: tr('Mi ubicación', 'La meva ubicació', 'My location'),
-    forget: tr('No decirlo', 'No dir-ho', 'Rather not say'),
-    far: tr('a unos {n} km de {from}', 'a uns {n} km {from}', 'about {n} km from {from}'),
-    farHere: tr('a unos {n} km de aquí', 'a uns {n} km d’aquí', 'about {n} km from here'),
-    denied: tr('Ubicación no disponible. Elegid un pueblo.', 'Ubicació no disponible. Triau un poble.', 'Location unavailable. Choose a town.'),
   });
-  const TOWNS = {
-    Alcúdia: [39.853, 3.123],
-    Andratx: [39.575, 2.42],
-    Artà: [39.694, 3.35],
-    Binissalem: [39.688, 2.843],
-    Calvià: [39.566, 2.504],
-    Campanet: [39.775, 2.965],
-    Campos: [39.43, 3.019],
-    Capdepera: [39.703, 3.434],
-    Felanitx: [39.47, 3.148],
-    Inca: [39.721, 2.91],
-    Llucmajor: [39.49, 2.89],
-    Manacor: [39.57, 3.21],
-    Marratxí: [39.64, 2.75],
-    Muro: [39.736, 3.055],
-    Palma: [39.57, 2.65],
-    Pollença: [39.877, 3.016],
-    'Sa Pobla': [39.77, 3.025],
-    Santanyí: [39.354, 3.129],
-    Sóller: [39.768, 2.715],
-    Valldemossa: [39.71, 2.622],
-  };
 
   // ---------- the pictures (data/island/): 1000 × 1778, measured here in units of a picture 360 wide ----------
   const W = 360,
@@ -67,8 +33,8 @@
   }
   const spot = (w) => project(w.at || w.pin);
   // Moves points apart until every two are `gap` away, inside a box and out of its bottom left corner (cx, cy: Sargui and his
-  // bubble) and its top left one (fx, fy: the town they start from): stamps never share a tap.
-  function spread(points, gap, [x0, y0, x1, y1], [fx, fy], [cx, cy] = [-Infinity, 0]) {
+  // bubble): stamps never share a tap.
+  function spread(points, gap, [x0, y0, x1, y1], [cx, cy] = [-Infinity, 0]) {
     const p = points.map((q) => [...q]);
     for (let round = 0; round < 200; round++) {
       let moved = false;
@@ -90,11 +56,6 @@
           moved = true;
           if (cx - q[0] < q[1] - cy) q[0] = cx;
           else q[1] = cy;
-        }
-        if (q[0] < fx && q[1] < fy) {
-          moved = true;
-          if (fx - q[0] < fy - q[1]) q[0] = fx;
-          else q[1] = fy;
         }
       }
       if (!moved) break;
@@ -161,53 +122,6 @@
     return c;
   }
 
-  // ---------- where the family starts: the town is remembered; an exact position never is ----------
-  let position = null;
-  const origin = () => {
-    const name = store.get('town');
-    return position ? { point: position } : TOWNS[name] ? { name, point: TOWNS[name] } : null;
-  };
-  function distance([lat, lon], [a, b]) {
-    const rad = Math.PI / 180;
-    const h = Math.sin(((lat - a) * rad) / 2) ** 2 + Math.cos(lat * rad) * Math.cos(a * rad) * Math.sin(((lon - b) * rad) / 2) ** 2;
-    return 12742 * Math.asin(Math.sqrt(h));
-  }
-  function far(w) {
-    const o = origin();
-    if (!o) return '';
-    const n = Math.max(1, Math.round(distance(o.point, w.pin)));
-    if (!o.name) return t('farHere', { n });
-    const small = o.name.replace(/^Sa /, 'sa ');
-    return t('far', { n, from: App.lang === 'ca' ? (/^[aeiouàèéíòóú]/i.test(small) ? `d’${small}` : `de ${small}`) : o.name });
-  }
-  acts.origin = () => {
-    const now = origin();
-    const { body, close } = Kit.sheet.open({
-      title: t('origin'),
-      className: 'origin-sheet',
-      body: `<p>${t('originWhy')}</p>${button('gps')}<p id="error" role="status"></p>
-        <div class="towns">${Object.keys(TOWNS).map((n) => `<button type="button" data-town="${n}" aria-pressed="${n === now?.name}">${n}</button>`).join('')}</div>
-        ${now ? `<button type="button" class="btn ghost" data-town="">${t('forget')}</button>` : ''}`,
-    });
-    const choose = (name, point) => {
-      position = point;
-      store.set('town', name);
-      close();
-      if (document.body.dataset.route === 'home') App.route();
-    };
-    body.querySelectorAll('[data-town]').forEach((b) => (b.onclick = () => choose(b.dataset.town || null, null)));
-    acts.gps = (b) => {
-      const failed = () => {
-        if (!b.isConnected) return;
-        $('error').textContent = t('denied');
-        b.disabled = false;
-      };
-      b.disabled = true;
-      if (!navigator.geolocation) return failed();
-      navigator.geolocation.getCurrentPosition(({ coords }) => b.isConnected && choose(null, [coords.latitude, coords.longitude]), failed, { timeout: 9000 });
-    };
-  };
-
   // ---------- what is done ----------
   const asked = new URLSearchParams(location.search);
   const listed = (key) => (asked.get(key) || '').split(',').filter((id) => LIST.some((w) => w.id === id));
@@ -246,9 +160,8 @@
       ready = guide(id),
       page = visit?.id ? `visit/${visit.id}` : 'book';
     const facts = !ready ? w.town : visit ? `${w.town} · ${t('been', { date: longDate(visit.date) })}` : [w.town, km(w), time(w), t(w.level)].join(' · ');
-    const distanceTag = ready && !visit && far(w) ? `<span class="far">${icon('pin')}${far(w)}</span>` : '';
     return `<div class="card-body">
-      <div class="cover">${ready ? `<img src="${imagePath(w, w.cover)}" alt="" onerror="this.remove()">` : '<i></i><i></i><i></i>'}${distanceTag}${visit ? stamp(id, visit) : ''}</div>
+      <div class="cover">${ready ? `<img src="${imagePath(w, w.cover)}" alt="" onerror="this.remove()">` : '<i></i><i></i><i></i>'}${visit ? stamp(id, visit) : ''}</div>
       <div class="card-text"><h1>${w.name}</h1><p class="facts">${facts}</p>
       <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/walk/${id}">${t('seeGuide')} ›</a>` : w.closed ? `<span class="closed">${t(w.closed)}</span>` : t(w.tagline)}</p></div></div>
       ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t(w.closed ? 'seeGuide' : 'go'), w.closed ? 'ghost' : '')}`;
@@ -260,14 +173,13 @@
     const theme = document.documentElement.dataset.theme;
     return theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   };
-  // The place to open on: the last one chosen; the first time, the nearest easy walk still to do.
+  // The place to open on: the last one chosen; the first time, the first easy walk still to do.
   function firstPlace(done) {
     const last = store.get('place');
     if (LIST.some((w) => w.id === last)) return last;
     const ready = LIST.map((w) => guide(w.id)).filter(Boolean),
-      todo = ready.filter((w) => !done[w.id]),
-      from = origin();
-    const worth = (w) => (w.closed ? 5000 : 0) + (w.level === 'easy' ? 0 : 1000) + (from ? distance(from.point, w.pin) : 0);
+      todo = ready.filter((w) => !done[w.id]);
+    const worth = (w) => (w.closed ? 2 : 0) + (w.level === 'easy' ? 0 : 1);
     return (todo.length ? todo : ready).sort((a, b) => worth(a) - worth(b))[0].id;
   }
   function choose(id, { quiet = false } = {}) {
@@ -301,7 +213,6 @@
             state = v ? 'done' : guide(w.id) ? 'todo' : 'soon';
           return `<button type="button" class="spot ${state}" data-act="place" data-place="${w.id}" aria-label="${esc(about(w.id).name)}, ${t(v ? 'isDone' : guide(w.id) ? 'isTodo' : 'soon')}">${seal(w.id, w.id === play ? null : v)}</button>`;
         }).join('')}</div></div>
-        <button type="button" class="from" data-act="origin">${icon('pin')}${origin() ? esc(origin().name || t('here')) : t('origin')}</button>
         <div class="dock"><div class="host"><button type="button" class="mascot" id="heroMascot" data-act="mascot" aria-label="${esc(t('mascotLabel'))}">${App.mascot(done[chosen] ? 'cheer' : 'idle')}</button>
           <p class="bubble kit-bubble" data-tail="left" id="bubble"></p></div>
           <section class="place-card" id="card"></section></div></div>`;
@@ -336,10 +247,9 @@
     const size = Math.min(72, Math.max(44, 44 * scale)),
       points = LIST.map((w) => spot(about(w.id)).map((v, i) => v * scale + (i ? up : left)));
     const host = view.querySelector('.host').getBoundingClientRect(),
-      from = view.querySelector('.from').getBoundingClientRect(),
       bubble = $('bubble').getBoundingClientRect(),
       corner = wide ? undefined : [bubble.left - box.left + parseFloat(getComputedStyle($('bubble')).maxWidth) + size / 2 + 2, Math.min(host.top + 12, bubble.top) - box.top - size / 2];
-    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], [from.right - box.left + size / 2, from.bottom - box.top + size / 2], corner);
+    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], corner);
     isle.style.setProperty('--spot', `${size}px`);
     isle.style.setProperty('--card-h', `${wide ? 0 : at.height}px`);
     view.querySelectorAll('.spot').forEach((b, i) => {
