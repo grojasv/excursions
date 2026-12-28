@@ -2,6 +2,24 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.4.0] - 2026-12-28
+### Added
+- **The island is the home screen** (`island.js`). Mallorca in pencil; every walk with a visit colours its corner and leaves its dated stamp, and all of it is in colour when every walk is done. A card shows the chosen place. The colour spreads once, the first time the family goes back to the island after winning a stamp.
+- **Several walks**: a list in `walks.js`, one JSON each, `#/walk/<id>` and `#/step/<id>/<n>` (the old addresses still open Ses Fonts Ufanes). Visits, stamps, drawing prompts and postcards follow their walk. A walk can be listed before its guide is written (`soon`).
+- `stamps.js`: a big and a small drawing for the stamp of each walk.
+- `kit/turn.js`: a phone on its side sees "turn your phone". No sideways layouts any more.
+- `npm test` checks every walk's JSON and photos against the format in `SPEC.md`.
+### Changed
+- A walk's photos are stored when its page is opened, in a cache of their own that new versions keep, and the page says it is available offline only when they are all there. The app, every guide's text and the island are stored at install. On a very slow connection the stored copy is used after 4 seconds.
+- The town where the family starts is remembered on the phone, in a sheet behind a small pin. An exact position still never is.
+- A second visit to a walk is offered when its stamp is claimed again another day, instead of from the scrapbook.
+- The way on is always on screen in a walk's page, its stops and the drawing. One stylesheet instead of two layers.
+- Texts about the springs moved to `data/ufanes.json`.
+- Two photos of Ses Fonts Ufanes: `stream.jpg` is 1200 px high, and `springs.jpg` loses the white edge of its scan.
+- Service worker cache `excursions-0.4.0`.
+### Removed
+- `data/mallorca.jpg`.
+
 ## [0.3.1] - 2026-12-23
 ### Changed
 - **Kit 1.7.1** (from 1.6.1), installed by the kit-update workflow after this app's tests passed with it. What changed: [the skeleton's docs/KIT.md](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md).

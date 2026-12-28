@@ -1,7 +1,7 @@
 // Phone screenshots of the app for the README: node scripts/shots.mjs [outDir]
-// Takes the walks, springs and postcard at 390 × 844 (deviceScaleFactor 3), Catalan UI, light theme, from this copy,
+// Takes the island, a step and a postcard at 390 × 844 (deviceScaleFactor 3), Catalan UI, light theme, from this copy,
 // then frames them into docs/phones.png. The single shots stay in outDir (default: a temporary folder) to look at.
-// Change the screens below for each app: pick the two or three most attractive ones, with the mascot in at least one.
+// Change the screens below when they change: pick the two or three most attractive ones, with the mascot in at least one.
 import { chromium } from 'playwright-core';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,22 +22,31 @@ await page.addInitScript((id) => {
   for (const [k, v] of Object.entries({ lang: 'ca', mute: true })) localStorage.setItem(`${id}.${k}`, JSON.stringify(v));
 }, STORE);
 // A real phone has a status bar on top (env(safe-area-inset-top)); the frame's camera pill stands for it, so leave it room.
-const shot = async (name) => { await page.addStyleTag({ content: '.top { padding-top: 40px !important; }' }); await page.screenshot({ path: join(out, `${name}.png`) }); };
+const shot = async (name) => { await page.addStyleTag({ content: '.top { padding-top: 40px !important; }' }); await page.evaluate(() => dispatchEvent(new Event('resize'))); await page.waitForTimeout(500); await page.screenshot({ path: join(out, `${name}.png`) }); };
 
-await page.goto(server.url+'?season=none');
-await page.locator('#intro').waitFor({state:'detached'});
-await page.locator('.mainTile').waitFor();
+// The island with every other walk done, a step with its task, and a postcard.
+const open = async (query) => {
+  await page.goto(`${server.url}?season=none${query}`);
+  await page.locator('#intro').waitFor({ state: 'detached' });
+  await page.locator('.isle .place-card h1').waitFor();
+};
+await open('');
+const done = await page.evaluate(() => App.walks.LIST.map((w) => w.id).filter((id) => App.walks.guide(id)).filter((_, i) => i % 2 === 0).join());
+await open(`&done=${done}`);
+await page.locator('.wash').waitFor();
+await page.waitForTimeout(400);
 await shot('1-home');
-await page.click('.mainTile');
-await page.click('[href="#/step/4"]');
+await open('');
+await page.evaluate(() => (location.hash = '#/step/ufanes/4'));
 await page.waitForSelector('.instruction');
-await shot('2-springs');
+await page.waitForTimeout(400);
+await shot('2-step');
 await page.click('[data-act=claim]');
 await page.click('[data-act=postcard]');
-await page.waitForFunction(()=>document.querySelector('#preview')?.getContext('2d').getImageData(0,0,1,1).data[3]);
+await page.waitForFunction(() => document.querySelector('#preview')?.getContext('2d').getImageData(0, 0, 1, 1).data[3]);
 await page.waitForTimeout(1000);
 await shot('3-postcard');
 
 await browser.close(); await server.close();
-await frame(join(ROOT, 'docs', 'phones.png'), ['1-home', '2-springs', '3-postcard'].map((n) => ({ file: join(out, `${n}.png`) })));
+await frame(join(ROOT, 'docs', 'phones.png'), ['1-home', '2-step', '3-postcard'].map((n) => ({ file: join(out, `${n}.png`) })));
 console.log(`docs/phones.png (single shots in ${out})`);

@@ -4,19 +4,62 @@
   "town": "Campanet",
   "km": 2.9,
   "minutes": "40–60",
-  "arrival": "Ermita de Sant Miquel",
+  "level": "easy",
+  "tagline": {
+    "es": "A veces, el agua brota en medio del bosque.",
+    "ca": "De vegades, l’aigua brolla enmig del bosc.",
+    "en": "Sometimes, water bursts out of the forest floor."
+  },
   "pin": [
     39.793156,
     2.963417
   ],
+  "arrival": "Ermita de Sant Miquel",
   "entrance": "Gabellí Petit",
-  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes",
-  "checked": null,
-  "stamp": "springs",
+  "loop": {
+    "es": "Recorrido casi circular. La guía calcula entre 30 y 45 minutos; en familia, entre 40 y 60.",
+    "ca": "Recorregut gairebé circular. La guia calcula entre 30 i 45 minuts; en família, entre 40 i 60.",
+    "en": "An almost circular walk. The guide says 30 to 45 minutes; allow 40 to 60 as a family."
+  },
   "access": {
     "es": "La finca no tiene aparcamiento propio. Aparcad solo donde esté permitido y buscad la entrada de la finca cerca de la ermita.",
     "ca": "La finca no té aparcament propi. Aparcau només on estigui permès i cercau l’entrada de la finca a prop de l’ermita.",
     "en": "The estate has no dedicated car park. Park only where permitted and look for the estate gate near the chapel."
+  },
+  "warning": {
+    "es": "Puede haber barro. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "Hi pot haver fang. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "Paths can be muddy. If a sign says something different from this guide, follow the sign."
+  },
+  "season": {
+    "es": "Las fuentes solo brotan cuando ha llovido mucho. El resto del año el bosque está seco, y también es bonito.",
+    "ca": "Les fonts només brollen quan ha plogut molt. La resta de l’any el bosc és eixut, i també és polit.",
+    "en": "The springs only flow after a lot of rain. The rest of the year the forest is dry, and still lovely."
+  },
+  "source": "https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes",
+  "sourceName": "Govern de les Illes Balears · El Monument Natural de Ses Fonts Ufanes",
+  "sources": [
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes",
+      "for": "route, distance and time, access, the estates, the birds, the aquifer (with its Catalan leaflet, El Monument Natural de Ses Fonts Ufanes)"
+    },
+    {
+      "url": "https://www.turismepetit.com/excursion/ses-fonts-ufanes/",
+      "for": "family time"
+    }
+  ],
+  "checked": null,
+  "cover": "springs",
+  "stamp": "springs",
+  "claim": {
+    "es": "¡Ya estamos en las fuentes!",
+    "ca": "Ja som a les fonts!",
+    "en": "We’re at the springs!"
+  },
+  "prompt": {
+    "es": "¿Dónde se esconde el agua bajo las piedras?",
+    "ca": "On s’amaga l’aigua davall les pedres?",
+    "en": "Where does the water hide under the rocks?"
   },
   "steps": [
     [

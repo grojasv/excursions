@@ -268,7 +268,7 @@ await browserTest('mute silences recordings and the phone alike', async (ctx) =>
 await browserTest('the picker lists the voices best first and remembers the choice', async (ctx) => {
   const page = await page_(ctx);
   await page.locator('.brand').click();
-  await page.evaluate(() => { const el = Object.assign(document.createElement('div'), { id: 'pick' }); document.body.append(el); Kit.speech.section(el); });
+  await page.evaluate(() => { const el = Object.assign(document.createElement('div'), { id: 'pick', style: 'position: fixed; inset: 0; z-index: 99; background: #fff' }); document.body.append(el); Kit.speech.section(el); });
   assert.deepEqual(await page.locator('#pick option').allTextContents().then((o) => o.slice(0, 3).map((s) => s.trim())), ['Automática: Mónica', 'Mónica', 'Paulina (es-MX)']);
   await page.locator('#pick select').selectOption({ label: 'Paulina (es-MX)' });
   assert.equal(await page.evaluate((id) => JSON.parse(localStorage.getItem(`${id}.voice.es`)), ID), 'com.apple.voice.compact.es-MX.Paulina');

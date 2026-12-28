@@ -1,5 +1,6 @@
 // Checks the data, the strings, the version and the shell: node scripts/validate.mjs
 // - data/*.json: every user-facing text has ES, CA and EN; mixes and news are well formed
+// - every walk of the list in walks.js: its JSON has the format of SPEC.md ("How to add a walk"), and its photos are there
 // - data/lines.json: spoken lines are short (12 words at most), with no emoji or symbols, same pools in every language
 // - every { es, ca, en } string in the app's scripts has all three languages
 // - one version in app.js, CHANGELOG.md and the service worker's cache name; one id for storage, intro and cache
@@ -23,6 +24,7 @@ const json = (f) => JSON.parse(read(f));
 const LANGS = ['es', 'ca', 'en'];
 const errors = [];
 const err = (m) => errors.push(m);
+const LISTED = [...read('walks.js').matchAll(/^    \{ id: '([\w-]+)'(, soon:)?/gm)].map(([, id, soon]) => ({ id, soon: !!soon })); // LIST in walks.js
 const words = (s) => s.trim().split(/\s+/).length;
 const tri = (o, where) => { for (const l of LANGS) if (!o || typeof o[l] !== 'string' || !o[l].trim()) err(`${where}: missing ${l}`); };
 
@@ -36,6 +38,64 @@ function walk(v, where) {
   }
 }
 for (const f of dataFiles) walk(json(`data/${f}`), f);
+
+// ---------- the walks ----------
+function jpegSize(b) { // the frame header holds the height and the width
+  for (let i = 2; i < b.length;) {
+    if (b[i] !== 0xff) return null;
+    if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1])) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+}
+function checkWalk(id) {
+  const w = json(`data/${id}.json`), bad = (m) => err(`walk ${id}: ${m}`);
+  const text = (o, what, max = 400) => { tri(o, `walk ${id} ${what}`); for (const l of LANGS) if (o?.[l]?.length > max) bad(`${what}.${l} is ${o[l].length} characters long, ${max} at most`); };
+  const inMallorca = (p) => Array.isArray(p) && p.length === 2 && p[0] > 39.1 && p[0] < 40 && p[1] > 2.3 && p[1] < 3.5;
+  if (w.id !== id) bad(`its id is ${w.id}`);
+  for (const k of ['name', 'town', 'arrival', 'entrance', 'sourceName']) if (typeof w[k] !== 'string' || !w[k].trim()) bad(`no ${k}`);
+  if (w.name?.length > 24) bad(`the name goes round the stamp: 24 letters at most, it has ${w.name.length}`);
+  if (!(w.km > 0)) bad('km must be a number');
+  if (!/^\d+(–\d+)?$/.test(w.minutes || '')) bad(`minutes must look like "40–60", is ${w.minutes}`);
+  if (!['easy', 'medium'].includes(w.level)) bad(`level must be easy or medium, is ${w.level}`);
+  if (!inMallorca(w.pin)) bad('pin must be [lat, lon] in Mallorca');
+  if (w.at && !inMallorca(w.at)) bad('at must be [lat, lon] in Mallorca');
+  if (!/^https:/.test(w.source || '')) bad('source must be an https address');
+  if (!w.sources?.length || w.sources.some((s) => !/^https?:/.test(s.url) || !s.for)) bad('sources must be a list of { url, for }');
+  if (w.checked !== null && !/^\d{4}-\d\d-\d\d$/.test(w.checked)) bad('checked must be null or a date');
+  text(w.tagline, 'tagline', 60); text(w.claim, 'claim', 36);
+  for (const k of ['loop', 'access', 'warning', 'prompt']) text(w[k], k);
+  if (w.season) text(w.season, 'season');
+  const ids = (w.steps || []).map(([x]) => x), images = w.images || {};
+  if (ids.length < 5 || ids.length > 7 || new Set(ids).size !== ids.length) bad(`5 to 7 different steps, it has ${ids.join()}`);
+  if (ids.indexOf(w.stamp) < 1) bad(`the stamp must be won at a step after the first, is ${w.stamp}`);
+  (w.steps || []).forEach(([x, title, how]) => { text(title, `step ${x} title`, 60); text(how, `step ${x}`); });
+  if (Object.keys(w.guide || {}).sort().join() !== [...ids].sort().join()) bad('guide needs one entry for each step');
+  for (const [x, g] of Object.entries(w.guide || {})) {
+    text(g.title, `guide ${x} title`, 60); text(g.story, `guide ${x} story`, 260); text(g.prompt, `guide ${x} prompt`, 140);
+    for (const i of [g.photo, g.extra ?? g.photo]) if (!images[i]) bad(`guide ${x}: no image ${i}`);
+  }
+  if (!images[w.cover]) bad(`no image ${w.cover} for the cover`);
+  if (w.water) for (const k of ['dry', 'rain']) { text(w.water[k], `water ${k}`); if (!images[k]) bad(`no image ${k}`); }
+  for (const [i, o] of Object.entries(images)) {
+    const file = `data/${id}/${i}.jpg`;
+    text(o.title, `image ${i}`, 90);
+    if (!o.credit) bad(`image ${i}: no credit`);
+    if (o.licence && !/^https?:/.test(o.source || '')) bad(`image ${i}: a licence needs the source's address`);
+    if (!existsSync(join(root, file))) { bad(`${file} is missing`); continue; }
+    const b = readFileSync(join(root, file)), size = jpegSize(b);
+    if (!size) bad(`${file} is not a JPEG`);
+    else if (Math.max(...size) > (i === 'map' ? 1800 : 1200)) bad(`${file} is ${size.join('×')}: 1200 px at most (a map, to zoom into, 1800)`);
+    if (b.length > 270 * 1024) bad(`${file} is ${Math.round(b.length / 1024)} KB: too heavy (60 to 220 KB)`);
+  }
+  for (const f of existsSync(join(root, 'data', id)) ? readdirSync(join(root, 'data', id)) : []) if (!f.startsWith('.') && !images[f.replace(/\.jpg$/, '')]) bad(`data/${id}/${f} is not in images`);
+}
+if (LISTED.length < 8) err(`walks.js: only ${LISTED.length} walks read from LIST`);
+for (const { id, soon } of LISTED) {
+  if (!soon && dataFiles.includes(`${id}.json`)) checkWalk(id);
+  else if (!soon) err(`walks.js: ${id} has no data/${id}.json (mark it with soon)`);
+  else if (dataFiles.includes(`${id}.json`)) err(`walks.js: ${id} is marked soon, but its guide is there: remove soon, and add data/${id}.json to SHELL in sw.js`);
+}
 
 // ---------- spoken lines ----------
 const lines = json('data/lines.json');
@@ -97,7 +157,7 @@ const shell = JSON.parse(`[${sw.match(/const SHELL = \[([\s\S]*?)\];/)?.[1].repl
 for (const f of shell) if (f !== './' && !existsSync(join(root, f))) err(`sw.js SHELL: ${f} does not exist`);
 const loaded = [...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => !/^https?:/.test(u));
 for (const f of loaded) if (!shell.includes(f) && !f.endsWith('og.png') && !f.endsWith('-512.png')) err(`index.html loads ${f}, which is not in sw.js SHELL`);
-for (const f of dataFiles) if (!shell.includes(`data/${f}`)) err(`data/${f} is not in sw.js SHELL`);
+for (const f of dataFiles) if (!LISTED.some((w) => w.soon && `${w.id}.json` === f) && !shell.includes(`data/${f}`)) err(`data/${f} is not in sw.js SHELL`);
 
 // ---------- index.html: browser-facing conventions ----------
 const tag = (re, what) => { const m = html.match(re); if (!m) err(`index.html: no ${what}`); return m?.[1]; };
@@ -151,15 +211,16 @@ for (const m of langProblems({ html, js: ownOf('.js'), css: ownOf('.css') })) er
 
 // ---------- the speech bubble (kit 1.5, docs/CONVENTIONS.md § 4): the kit's .kit-bubble, the app sets only tokens ----------
 for (const m of bubbleProblems({ html, js: ownOf('.js'), css: ownOf('.css') })) err(`speech bubble: ${m}`);
-if (!/class="[^"]*\bkit-bubble\b[^"]*" data-tail="(?:left|right|top|bottom|none)"/.test(app)) err('app.js: the hub\'s bubble must be the kit\'s: <p class="… kit-bubble" data-tail="left|right|top|bottom|none">');
+if (!/class="[^"]*\bkit-bubble\b[^"]*" data-tail="(?:left|right|top|bottom|none)"/.test(read('island.js'))) err('island.js: the hub\'s bubble must be the kit\'s: <p class="… kit-bubble" data-tail="left|right|top|bottom|none">');
 
 // ---------- manifest ----------
 const manifest = json('manifest.webmanifest');
 for (const k of ['name', 'short_name', 'description', 'start_url', 'scope', 'display', 'background_color', 'theme_color']) if (!manifest[k]) err(`manifest: no ${k}`);
 if (manifest.start_url !== './' || manifest.scope !== './') err('manifest: start_url and scope must be "./"');
+if (manifest.orientation !== 'any') err('manifest: orientation must be any: on its side a phone sees kit/turn.js');
 for (const i of manifest.icons || []) if (!existsSync(join(root, i.src))) err(`manifest: ${i.src} does not exist`);
 if (!(manifest.icons || []).some((i) => i.purpose === 'maskable')) err('manifest: no maskable icon');
 for (const m of checkIcons(root)) err(m);
 
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s)`); process.exit(1); }
-console.log(`validate: ok (version ${VERSION}, ${Object.keys(lines).length} line pools, ${news.length} news, ${shell.length} shell files)`);
+console.log(`validate: ok (version ${VERSION}, ${Object.keys(lines).length} line pools, ${news.length} news, ${LISTED.filter((w) => !w.soon).length} of ${LISTED.length} walks, ${shell.length} shell files)`);

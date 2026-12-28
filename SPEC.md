@@ -1,17 +1,52 @@
-# Excursions · family pilot
+# Excursions · the rules
 
-The first trip should work from choosing a walk through keeping a postcard, without an account or mandatory location permission. Sargui takes his name from sargantana and his design from [Podarcis lilfordi](https://es.wikipedia.org/wiki/Podarcis_lilfordi).
+A family opens the app, sees Mallorca in pencil, taps a place and in five seconds knows whether to go there today. After the walk, that corner of the island gets its colours. No account, no location needed. Sargui takes his name from sargantana and his design from [Podarcis lilfordi](https://es.wikipedia.org/wiki/Podarcis_lilfordi).
 
-## Pilot boundaries
+## Rules
 
-- Ses Fonts Ufanes is the only playable walk. The [official itinerary](https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes) lists 2.9 km and 45 minutes. The 40–60 minute family estimate follows the draft and [Turisme Petit](https://www.turismepetit.com/excursion/ses-fonts-ufanes/).
-- The family can choose from 20 approximate town centres or request a one-time location. Distance is a great-circle estimate to the chapel. Verify the gate separately before switching to trailhead distance.
-- Check parking, the fork, detour and return against the signs on site. Test the arrival link on a phone. The official leaflet photos illustrate the stops. The woodland image does not show the actual fork. Collect direction-specific pictures on the field visit.
-- The six steps are optional. Claiming the stamp at the fourth step or from the overview opens the latest page. A new visit requires a separate confirmation in the scrapbook.
-- A successful service worker installation caches the route, artwork and shell. The trail map is bundled. Google Maps and external sources need internet. On a field test, open in airplane mode, try the six stops, add a photo, leave and resume a drawing, then export a postcard.
-- Before adding Sa Roca and Sa Punta de n’Amer, walk each route, record permissions and field dates, and extend the visit and stamp model to handle multiple routes and finish stamps.
+- **The island is the home screen.** A place is *to do* (pencil, its small drawing), *done* (in colour, its dated stamp) or *not ready yet* (three dots, "Aviat"). A visit is what makes a place done: nothing else can, and nothing takes the colour away but deleting the visits.
+- **The stamp is won at a stop of the walk**, not at the car park, and never depends on luck: dry springs count too. The six or so stops are optional.
+- **One visit, one dated page.** Claiming on the same day opens the page of that day. On another day the app asks first: a new page, or the old one.
+- **Places, times and distances are approximate**, and the app says so. The distance to a place is a straight line from the town the family chose, or from its position, asked for once and never stored. Signs on the path win over the guide.
+- **Offline**: the app, the island and every guide's text are stored at install. A walk's photos are stored when its page is opened, and only then does it say so. Google Maps and the sources need internet.
+- **Phones are upright only**; the smallest is 360×640. The way on is always in sight.
+- Photos and drawings stay on the phone. A backup is the only way to move them.
 
-## Media credits
+## How to add a walk
+
+1. Write `data/<id>.json` (below) and put its photos in `data/<id>/`. The id is for ever: saved visits use it.
+2. `stamps.js`: a big drawing for the stamp and a small one for the island. Without them a plain one is used.
+3. `walks.js`: add `{ id: '<id>' }` to `LIST`. For a place that is not written yet: `{ id, soon: { name, town, at: [lat, lon] } }`, with no JSON. When it is, delete `soon`.
+4. `sw.js`: add `data/<id>.json` to `SHELL` (not the photos).
+5. `node scripts/validate.mjs` says what is missing. Look at `?done=<id>` at 360×640: if the stamp sits badly on the picture, give the JSON an `at`.
+
+Every text is `{ es, ca, en }`. No invented facts: each one comes from a page listed in `sources`.
+
+| Field | |
+|---|---|
+| `id`, `name`, `town` | plain strings. The name goes round the stamp: 24 letters at most |
+| `km`, `minutes`, `level` | a number; family time such as `"40–60"`; `"easy"` or `"medium"` |
+| `pin`, `at` | `[lat, lon]` where the car or the boat is left (Google Maps opens there); optional point for the stamp on the island |
+| `arrival`, `entrance` | what to look for on arriving; where the walk starts |
+| `tagline` | what makes it special, 60 characters at most |
+| `loop`, `access`, `warning`, `season` | shape and time; parking, bus, opening; what to be careful with; optional: when it is best |
+| `source`, `sourceName`, `sources` | the official page and its name (shown); every page a fact came from, `{ url, for }` (not shown) |
+| `checked` | `null` until the family has walked it, then the date |
+| `steps` | 5 to 7 `[id, title, instruction]` |
+| `stamp`, `claim`, `prompt` | the step where the stamp is won; the button there; the question to draw |
+| `cover`, `images` | id of the main photo; `{ id: { title, credit, licence?, source? } }` for `data/<id>/<id of the photo>.jpg`. `map` is the optional trail map |
+| `guide` | for each step `{ photo, extra?, title, story, prompt }`: one surprising true thing in about 220 characters, and something to look for, listen to or count |
+| `water` | optional, `{ dry, rain }`: two cross-sections to compare at the stamp's stop |
+
+Photos: 6 to 11, JPEG, 1200 px on the long side at most (a map 1800), 60 to 220 KB. Free licences only, or with permission, always with author, licence and source. Nobody recognisable in them.
+
+## Still to check on foot
+
+No walk has been checked by the family yet (`checked: null`). For Ses Fonts Ufanes: parking, the fork, the detour and the way back against the signs, and the arrival link on a phone. The woodland photo does not show the real fork. The [official itinerary](https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes) gives 2.9 km and 45 minutes; the 40–60 minutes for a family follow [Turisme Petit](https://www.turismepetit.com/excursion/ses-fonts-ufanes/).
+
+## Media credits: Ses Fonts Ufanes
+
+The credits of every other walk are in its JSON (`images`), and the app shows them under each photo.
 
 The family guide adapts the Catalan leaflet *El Monument Natural de Ses Fonts Ufanes*, Govern de les Illes Balears. Publication permission was confirmed by the project owner. The brochure itself is not distributed with the app.
 

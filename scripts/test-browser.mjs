@@ -33,7 +33,7 @@ let passed = 0,
 // ONLY=<regular expression> runs only the tests whose name matches (while working on one feature).
 async function test(
   name,
-  { width = 390, height = 844, dark = false, motion = 'no-preference', sw = false, setup, text = 100 } = {},
+  { width = 390, height = 844, dark = false, motion = 'no-preference', sw = false, setup, text = 100, mobile = false } = {},
   fn,
 ) {
   if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
@@ -43,6 +43,7 @@ async function test(
     reducedMotion: motion,
     locale: 'es-ES',
     hasTouch: true,
+    isMobile: mobile,
     serviceWorkers: sw ? 'allow' : 'block',
   });
   const page = await ctx.newPage();
@@ -108,7 +109,7 @@ const stored = (page, k) =>
 async function hub(page, url = URL_) {
   // open the app and wait until the intro (if any) is over
   await page.goto(url);
-  await page.locator('.hero').waitFor({ state: 'attached' });
+  await page.locator('.isle .place-card h1').waitFor({ state: 'attached' });
   await page.waitForFunction(
     () => !document.documentElement.classList.contains('kit-intro') && !document.getElementById('intro'),
     null,
@@ -135,7 +136,7 @@ await test(
     assert.ok(!(await playing(page)), 'a tap skips the intro');
     await page.locator('#intro').waitFor({ state: 'detached', timeout: 600 });
     await page.reload();
-    await page.locator('.hero').waitFor();
+    await page.locator('.isle .place-card h1').waitFor();
     assert.ok(
       !(await playing(page)) && !(await page.locator('#intro').count()),
       'a reload in the same session does not replay it',
@@ -144,7 +145,7 @@ await test(
     await page.locator('#intro').waitFor();
     assert.ok(await playing(page), '?intro forces the intro');
     await page.waitForFunction(() => !document.getElementById('intro'), null, { timeout: 3000 }); // it ends by itself, in about 2 s
-    await page.locator('.mainTile').click(); // the hub works after the intro: nothing left on top of it
+    await page.locator('.place-card .btn').click(); // the hub works after the intro: nothing left on top of it
     await page.locator('ol').waitFor();
   },
 );
@@ -160,9 +161,13 @@ await test(
     });
     await page.waitForTimeout(400);
     assert.equal(await page.evaluate(() => window.__same), 1, 'the first install does not reload the page');
-    const cache = await page.evaluate(() =>
-      caches.keys().then((k) => k.filter((n) => !n.endsWith('-speech'))),
-    ); // recorded voice clips live in their own cache, kept across releases
+    // Recorded voice clips and the walks' photos live in caches of their own, kept across releases.
+    const cache = await page.evaluate(() => caches.keys().then((k) => k.filter((n) => !/-(speech|photos)$/.test(n))));
+    await page.goto(`${URL_}#/walk/ufanes`);
+    await page.waitForFunction(() => document.getElementById('offline')?.textContent.startsWith('✓'), null, { timeout: 9000 });
+    const photos = () => page.evaluate(async (id) => (await (await caches.open(`${id}-photos`)).keys()).length, ID);
+    assert.equal(await photos(), 11, 'opening a walk stores its photos');
+    await page.goto(`${URL_}#/`);
     assert.deepEqual(cache, [`${ID}-${VERSION}`], 'the cache is named after the version');
     bumped = true; // a new release is out
     await page.evaluate(() => {
@@ -179,18 +184,20 @@ await test(
     const reloaded = page.waitForEvent('load', { timeout: 5000 });
     await page.evaluate(() => App.busy(false));
     await reloaded;
-    await page.locator('.hero').waitFor();
+    await page.locator('.isle .place-card h1').waitFor();
     assert.equal(await page.evaluate(() => window.__same), undefined, 'reloaded once the app was free');
     assert.deepEqual(
-      await page.evaluate(() => caches.keys().then((k) => k.filter((n) => !n.endsWith('-speech')))),
+      await page.evaluate(() => caches.keys().then((k) => k.filter((n) => !/-(speech|photos)$/.test(n)))),
       [`${ID}-${VERSION}-next`],
       'the old cache is gone',
     );
+    assert.equal(await photos(), 11, 'a new version keeps the photos');
     bumped = false;
     await ctx.setOffline(true);
     await page.reload();
-    await page.locator('.hero').waitFor();
-    await page.goto(`${URL_}#/walk`);
+    await page.locator('.isle .place-card h1').waitFor();
+    for (const img of ['.pencil', '.cover img']) await page.locator(img).evaluate((i) => i.decode());
+    await page.goto(`${URL_}#/walk`); // the address from when there was one walk
     await page.locator('ol li').first().waitFor();
     assert.equal(await page.locator('ol li').count(), 6, 'offline, the app and its data load from the cache');
     await page.click('[data-image="map"]');
@@ -213,7 +220,7 @@ await test(
     await page.click('.dismiss');
     for (let i = 1; i <= 6; i++) {
       await page.goto(URL_ + '#/step/' + i);
-      await page.waitForSelector('.dots .chosen:nth-child(' + i + ')');
+      await page.waitForFunction((n) => document.querySelectorAll('.dots .on').length === n, i);
       await page.waitForSelector('.discovery strong');
       await page
         .locator('.field-photo img')
@@ -240,23 +247,28 @@ await test(
     await ctx.grantPermissions([]);
     await hub(page);
     const click = (k) => page.click('[data-act="' + k + '"]');
-    assert.equal(await page.locator('.catalog a').count(), 1);
+    await click('origin');
     await click('gps');
     await page.waitForSelector('#error:not(:empty)');
-    await page.selectOption('#town', 'Inca');
-    assert.match(await page.innerText('.origin'), /Inca/);
-    await click('change');
+    await page.click('[data-town=Inca]');
+    await page.locator('.from', { hasText: 'Inca' }).waitFor();
+    assert.match(await page.innerText('.far'), /a unos 9 km de Inca/);
     await ctx.grantPermissions(['geolocation']);
-    await ctx.setGeolocation({ latitude: 39.793156, longitude: 2.963417 });
+    await ctx.setGeolocation({ latitude: 39.57, longitude: 2.65 });
+    await click('origin');
     await click('gps');
-    await page.waitForSelector('[data-act=change]');
-    assert.match(await page.innerText('.origin'), /0,0 km/);
+    await page.waitForFunction(() => /37 km de aquí/.test(document.querySelector('.far')?.textContent));
+    assert.ok(!JSON.stringify(await page.evaluate(() => ({ ...localStorage }))).includes('39.57'), 'an exact position is never saved');
+    await click('origin');
+    await page.click('[data-town=Inca]');
+    await page.locator('.from', { hasText: 'Inca' }).waitFor();
+    assert.equal(await stored(page, 'town'), 'Inca', 'the town is');
     for (const lang of ['en', 'ca', 'es']) {
       await page.click('[data-lang=' + lang + ']');
       assert.equal(await page.getAttribute('html', 'lang'), lang);
     }
-    await page.click('.mainTile');
-    await page.click('[href="#/step/4"]');
+    await page.locator('.place-card .btn').click();
+    await page.click('[href="#/step/ufanes/4"]');
     await click('claim');
     await page.waitForSelector('.earned');
     await click('draw');
@@ -333,12 +345,7 @@ await test(
     await page.goto(URL_ + '#/walk');
     await click('claim');
     await page.waitForSelector('figure:nth-child(2)');
-    assert.equal(await page.evaluate(async () => (await Journal.all()).length), 1);
-    await page.click('.nav a:last-child');
-    page.once('dialog', (d) => d.accept());
-    await click('new');
-    await page.waitForSelector('.earned');
-    assert.equal(await page.evaluate(async () => (await Journal.all()).length), 2);
+    assert.equal(await page.evaluate(async () => (await Journal.all()).length), 1, 'the same day opens the same page');
   },
 );
 await test('dated impression, drawing-only visits and larger albums', { motion: 'reduce' }, async (page) => {
@@ -378,43 +385,156 @@ await test('dated impression, drawing-only visits and larger albums', { motion: 
   await page.waitForSelector('[data-act=share]:enabled');
   assert.ok(await page.isChecked('#include'));
 });
-for (const [width, height, text = 100] of [
+// A second walk, ready whatever is on the list today: Ses Fonts Ufanes under another name.
+const secondWalk = (page) =>
+  page.evaluate(() => {
+    delete App.walks.LIST.find((w) => w.id === 'cuber').soon;
+    App.data.cuber = { ...App.data.ufanes, id: 'cuber', name: 'Segona', town: 'Escorca', prompt: { es: '¿Qué ves?', ca: 'Què veus?', en: 'What can you see?' } };
+    App.route();
+  });
+const OLD = { id: '1700000000000', date: '2023-11-14', walk: 'ufanes', media: [], draft: [] }; // a visit as 0.3 saved it
+
+await test('an old visit, an old backup and a visit of an unknown walk all stay', { motion: 'reduce' }, async (page) => {
+  await hub(page);
+  const restore = async (extra) => {
+    await page.goto(`${URL_}#/book`);
+    await page.click('[data-act=backup]');
+    await page.locator('.kit-bk-import input').setInputFiles({
+      name: 'copy.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ rvlabs: 'backup', app: ID, version: '0.3.1', prefix: STORE, data: { lang: 'ca' }, extra })),
+    });
+    await Promise.all([page.waitForEvent('load'), page.click('.kit-bk-yes')]);
+  };
+  await restore([OLD]);
+  await page.locator('.entry').click();
+  assert.match(await page.getAttribute('.earned .stamp', 'aria-label'), /Ses Fonts Ufanes 14\.11\.2023/);
+  await page.click('[data-act=see]');
+  await page.locator('.spot.done[data-place=ufanes]').waitFor();
+  await page.locator('.wash').waitFor(); // its corner is in colour
+  await restore([OLD, { ...OLD, id: '1800000000000', walk: 'a-walk-from-later' }]);
+  await page.locator('.entry').first().click(); // the newest: the one this version does not know
+  await page.waitForSelector('.earned');
+  assert.equal(await page.evaluate(async () => (await Journal.all()).length), 2);
+});
+
+await test('two walks do not mix; another day asks before a new page', { motion: 'reduce' }, async (page) => {
+  await page.route('**/data/cuber/*', (route) => route.fulfill({ path: join(ROOT, 'data/ufanes/dry.jpg') }));
+  await hub(page);
+  await secondWalk(page);
+  await page.evaluate((v) => Journal.put(v), OLD);
+  await page.goto(`${URL_}#/step/cuber/4`);
+  await page.click('.bar [data-act=claim]');
+  await page.waitForSelector('.earned');
+  assert.equal(await page.innerText('.page h1'), 'Segona');
+  await page.click('[data-act=draw]');
+  assert.equal(await page.innerText('h1.ask'), '¿Qué ves?');
+  await page.goto(`${URL_}#/walk/ufanes`);
+  await page.click('[data-act=claim]');
+  await page.click('.kit-sheet .btn.ghost'); // the old page
+  assert.match(await page.getAttribute('.earned .stamp', 'aria-label'), /14\.11\.2023/);
+  await page.goto(`${URL_}#/walk/ufanes`);
+  await page.click('[data-act=claim]');
+  await page.click('.kit-sheet .btn:not(.ghost)');
+  await page.waitForFunction(() => document.querySelector('.earned .stamp') && !document.querySelector('.kit-sheet'));
+  await page.click('.nav a:last-child');
+  await page.waitForSelector('.entry');
+  assert.deepEqual(await page.locator('.entry h2').allInnerTexts(), ['Ses Fonts Ufanes', 'Segona', 'Ses Fonts Ufanes'], 'newest first');
+  await page.click('.nav a:first-child');
+  await page.locator('.isle').waitFor();
+  assert.equal(await page.locator('.spot.done').count(), 2);
+});
+
+await test('the colour moment: seen once, saved before it starts, and it ends in colour with Sargui cheering', {}, async (page) => {
+  await hub(page);
+  await page.goto(`${URL_}#/step/ufanes/4`);
+  await page.click('[data-act=claim]');
+  await page.click('[data-act=see]');
+  await page.waitForSelector('.isle.playing');
+  assert.equal(await page.locator('.spot.done .rim').count(), 0, 'first the island as it was');
+  assert.equal(await stored(page, 'colour'), null, 'a reload from here on shows it finished');
+  await page.waitForSelector('.isle:not(.playing)', { timeout: 9000 });
+  assert.equal(await page.locator('.spot.done .rim').count(), 1);
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll('.wash')].every((c) => getComputedStyle(c).opacity === '1')));
+  assert.ok(await page.locator('#heroMascot .pose-cheer').count());
+  await page.reload();
+  await page.waitForSelector('.wash');
+  assert.equal(await page.locator('.isle.playing').count(), 0, 'only once');
+  // The debug address shows places as done and saves nothing.
+  await page.goto(`${URL_}?done=${await page.evaluate(() => App.walks.LIST.map((w) => w.id).join())}`);
+  await page.waitForSelector('.isle.all');
+  assert.equal(await page.evaluate(async () => (await Journal.all()).length), 1);
+});
+
+await test('a phone on its side sees one screen, and is where it was when it stands again', { width: 360, height: 640, mobile: true }, async (page) => {
+  await hub(page);
+  await page.goto(`${URL_}#/step/ufanes/2`);
+  await page.waitForSelector('.instruction');
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.locator('.kit-turn[open] .mascot-svg').waitFor();
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.locator('.kit-turn').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.dots .on').count(), 2);
+});
+
+// Every screen fits: nothing wider than the phone, the way on in sight, and on the island a tap of 44 px for every place.
+for (const [width, height, text = 100, dark = false] of [
   [360, 640],
-  [390, 844],
-  [412, 915],
-  [640, 360],
-  [844, 390],
+  [390, 844, 100, true],
+  [1280, 720],
   [360, 640, 130],
   [390, 844, 160],
-]) {
-  for (const dark of [false, true])
-    await test('layout', { width, height, dark, text, motion: 'reduce' }, async (page) => {
-      await hub(page);
-      const check = async (selector) => {
-        await page.waitForSelector(selector);
-        const clipped = await page.evaluate(() =>
-          [...document.querySelectorAll('main, .top, .nav, main a, main button, main h1, .tile')]
-            .filter((e) => e.scrollWidth > e.clientWidth + 3)
-            .map((e) => e.outerHTML.slice(0, 60)),
-        );
-        assert.deepEqual(clipped, [], selector + ' ' + clipped.join());
-      };
-      await check('.catalog');
-      await page.click('.mainTile');
-      await check('ol');
-      await page.click('[href="#/step/4"]');
-      await check('.dots');
-      await page.click('[data-act=claim]');
-      await check('.earned');
-      await page.click('[data-act=draw]');
-      await check('#pad');
-      await page.click('.back');
-      await page.click('[data-act=postcard]');
-      await check('#preview');
-      await page.click('.nav a:last-child');
-      await check('.entry');
-    });
-}
+])
+  await test('layout', { width, height, dark, text, motion: 'reduce' }, async (page) => {
+    await hub(page);
+    const check = async (selector, main) => {
+      await page.waitForSelector(selector);
+      const wrong = await page.evaluate((main) => {
+        const out = [...document.querySelectorAll('html, .top, .nav, main a, main button:not(.spot), main h1, .place-card')]
+          .filter((e) => e.scrollWidth > e.clientWidth + 3 && getComputedStyle(e).display !== 'inline')
+          .map((e) => `too wide: ${e.outerHTML.slice(0, 60)}`);
+        for (const e of document.querySelectorAll('main *:not(svg *)'))
+          if (e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.picture')) out.push(`off the side: ${e.outerHTML.slice(0, 60)}`);
+        const b = document.querySelector(main)?.getBoundingClientRect(),
+          nav = document.querySelector('.nav').getBoundingClientRect().top;
+        if (main && !(b && b.top >= 0 && b.bottom <= nav + 1)) out.push(`out of sight: ${main}`);
+        return out;
+      }, main);
+      assert.deepEqual(wrong, [], selector);
+    };
+    const island = async () => {
+      await check('.isle', '.place-card > .btn');
+      const wrong = await page.evaluate(() => {
+        const out = document.documentElement.scrollHeight > innerHeight + 1 ? ['the page scrolls'] : [];
+        for (const b of document.querySelectorAll('.spot')) {
+          const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          if (r.width < 44) out.push(`${b.dataset.place} is ${r.width} px`);
+          for (const [dx, dy] of [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]])
+            if (document.elementFromPoint(x + dx, y + dy)?.closest('.spot') !== b) out.push(`${b.dataset.place} is covered at ${dx},${dy}`);
+        }
+        return out;
+      });
+      assert.deepEqual(wrong, [], 'the island');
+    };
+    await island();
+    await page.click('[data-place=ufanes]');
+    await page.click('.place-card .btn');
+    await check('ol', '.bar .btn:last-child');
+    await page.goto(`${URL_}#/step/ufanes/4`);
+    await check('.dots', '.bar [data-act=claim]');
+    await page.click('[data-act=claim]');
+    await check('.earned', '[data-act=see]');
+    await page.click('[data-act=draw]');
+    await check('#pad', '[data-act=save]');
+    await page.click('.back');
+    await page.click('[data-act=postcard]');
+    await check('#preview');
+    await page.click('.nav a:last-child');
+    await check('.entry');
+    await page.click('.nav a:first-child');
+    await page.waitForSelector('.spot.done');
+    await island();
+  });
 await browser.close();
 await server.close();
 console.log({ passed, failed });

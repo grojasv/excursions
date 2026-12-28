@@ -12,24 +12,26 @@
 </p>
 <!-- /app.json -->
 
-<p align="center"><img src="docs/phones.png" width="760" alt="The catalogue, the springs stop and a stamp postcard"></p>
+<p align="center"><img src="docs/phones.png" width="760" alt="The island with a corner in colour, a stop of a walk and a stamp postcard"></p>
 
 ## A family walk in Mallorca
 
-Pick a town or use your location to estimate the straight-line distance to the chapel near the start. Follow the six stops at Ses Fonts Ufanes and collect Sargui’s stamp at the springs, even on a dry day. Sa Roca and Sa Punta de n’Amer are coming soon.
+The island starts in pencil. Tap a place to see how far it is, how long it takes and what is there. After the walk, its corner of Mallorca turns to colour and keeps the dated stamp. Places still being prepared say so.
 
-**Pilot guide.** The arrival pin, parking and junctions still need an on-foot check. Follow signs and local instructions. The catalogue uses illustrations. Each stop has a credited photograph and a family activity. Open Photos to browse the eight pictures or Trail map to zoom in. At the springs, switch between dry weather and heavy rain to explore the aquifer. The guide, gallery and map are available offline after installation. See the [official visitor information](https://caib.es/sites/espaisnaturalsprotegits/es/monumento_natural_de_ses_fonts_ufanes/) before setting out.
+Each walk has a few short stops with a credited photograph, one thing to do and something to discover. Any family can win the stamp, also on a day when the springs are dry. Open a walk before you leave: its photos are stored and it works without a connection, and its page says when it is ready.
+
+Pick your town, or use your location once, to see straight-line distances. **Locations, times and distances are approximate.** Follow the signs and local instructions, and check the source linked on each page before setting out.
 
 ## Keep a memory
 
-Draw, add a photo or save just the stamp. Each return visit can have its own dated page. The postcard shows the dated Ses Fonts Ufanes stamp and includes every saved photo and drawing from that visit by default. Switch off all images for a stamp-only card or deselect individual ones under Choose images. Preview it before sharing or saving the PNG.
+Draw, add a photo or save just the stamp. Each return visit can have its own dated page. The postcard shows the walk's dated stamp and includes every saved photo and drawing from that visit by default. Switch off all images for a stamp-only card or deselect individual ones under Choose images. Preview it before sharing or saving the PNG.
 
-The scrapbook lives in this browser. Export a backup from the scrapbook before moving phones or clearing site data. A backup includes private photos and drawings. Location is optional and held in memory only. Google Maps opens separately.
+The scrapbook lives in this browser. Export a backup from the scrapbook before moving phones or clearing site data. A backup includes private photos and drawings. Your town is remembered on the phone. An exact location is optional and held in memory only. Google Maps opens separately.
 
 ## Run locally
 
 Use Node.js 22 and Google Chrome. Run `npm ci`, then `npm start` and open [localhost](http://localhost:8786). Run `npm test` for the checks.
 
-[Development](docs/DEVELOPMENT.md) · [Pilot notes](SPEC.md) · [Changelog](CHANGELOG.md)
+[Development](docs/DEVELOPMENT.md) · [Rules and format of a walk](SPEC.md) · [Changelog](CHANGELOG.md)
 
 <p align="center"><sub>Part of <a href="https://rvlabs.app/">RV Labs</a> · small apps with big mascots.</sub></p>

@@ -1,17 +1,19 @@
 // Excursions service worker: makes the app installable and usable offline.
-// Network-first for everything, so a new release is never hidden behind the cache; the cache is only the offline
-// fallback. GitHub Pages sends max-age=600, so fetches use cache: 'no-cache' (revalidate with the ETag; a 304 is cheap).
+// Network-first for everything but the walks' photos, so a new release is never hidden behind the cache; the cache is only the
+// offline (or very slow) fallback. GitHub Pages sends max-age=600, so fetches use cache: 'no-cache' (revalidate with the ETag; a 304 is cheap).
 // CACHE is named after the version (scripts/validate.mjs checks it). Each release changes this file, so the browser
 // installs the new worker, which takes over at once and deletes every older cache; app.js then reloads the page once.
 // SHELL lists every file the app needs offline (scripts/validate.mjs checks that each one exists).
 // The recorded voice clips are not in it: kit/speech.js keeps them in its own cache, `<repo>-speech`, across releases
 // (their file names never change meaning), so this worker leaves that cache and those requests alone.
-const CACHE = 'excursions-0.3.1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'walks.js', 'journal.js', 'mascot.js', 'kit/speech.js', 'sound.js', 'manifest.webmanifest', 'CHANGELOG.md', 'app.json',
-  'kit/core.js', 'kit/i18n.js', 'kit/intro.js', 'kit/update.js', 'kit/install.js', 'kit/news.js', 'kit/footer.js', 'kit/backup.js', 'kit/season.js', 'kit/secrets.js', 'kit/sound.js', 'kit/share.js', 'kit/kit.css',
+const CACHE = 'excursions-0.4.0';
+const PHOTOS = 'excursions-photos'; // the walks' photos: stored when a walk's page is opened (walks.js), kept across versions
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'stamps.js', 'walks.js', 'journal.js', 'island.js', 'mascot.js', 'sound.js', 'manifest.webmanifest', 'CHANGELOG.md', 'app.json',
+  'kit/core.js', 'kit/turn.js', 'kit/i18n.js', 'kit/intro.js', 'kit/update.js', 'kit/install.js', 'kit/news.js', 'kit/footer.js', 'kit/backup.js', 'kit/season.js', 'kit/secrets.js', 'kit/speech.js', 'kit/sound.js', 'kit/share.js', 'kit/kit.css',
   'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'data/lines.json', 'data/news.json', 'data/ufanes.json', 'data/mallorca.jpg', 'speech/manifest.json',
-  'data/ufanes/gate.jpg', 'data/ufanes/woods.jpg', 'data/ufanes/wren.jpg', 'data/ufanes/centre.jpg', 'data/ufanes/springs.jpg', 'data/ufanes/stream.jpg', 'data/ufanes/carobs.jpg', 'data/ufanes/bridge.jpg', 'data/ufanes/map.jpg', 'data/ufanes/dry.jpg', 'data/ufanes/rain.jpg'];
+  'data/island/pencil-day.webp', 'data/island/pencil-night.webp', 'data/island/island-day.webp', 'data/island/island-night.webp',
+  'data/lines.json', 'data/news.json', 'speech/manifest.json',
+  'data/ufanes.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -19,7 +21,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('excursions-') && k !== CACHE && !k.endsWith('-speech')).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('excursions-') && k !== CACHE && k !== PHOTOS && !k.endsWith('-speech')).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -30,11 +32,22 @@ self.addEventListener('fetch', (e) => {
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (request.method !== 'GET' || (url.origin !== location.origin && !fonts)) return;
   if (/\/speech\/\w+\/[^/]+$/.test(url.pathname)) return; // a voice clip: kit/speech.js caches it itself
-  e.respondWith(fetch(request, fonts ? {} : { cache: 'no-cache' })
-    .then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
-      return res;
-    })
-    .catch(() => caches.match(request, { ignoreSearch: true })
-      .then((hit) => hit || (request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  if (/\/data\/[\w-]+\/[\w-]+\.jpg$/.test(url.pathname)) return e.respondWith(photo(request));
+  const network = fetch(request, fonts ? {} : { cache: 'no-cache' }).then((res) => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
+    return res;
+  });
+  const stored = () => caches.match(request, { ignoreSearch: true }).then((hit) => hit || (request.mode === 'navigate' ? caches.match('index.html') : undefined));
+  // On a path with one bar of signal the network neither answers nor fails: after 4 s the stored copy is used, if there is one.
+  const slow = new Promise((r) => setTimeout(r, 4000)).then(stored).then((hit) => hit || network);
+  e.respondWith(Promise.race([network, slow]).catch(() => stored().then((hit) => hit || Response.error())));
 });
+
+// A photo: the stored one at once, and a look for a newer one behind (a 304 is cheap).
+async function photo(request) {
+  const cache = await caches.open(PHOTOS), hit = await cache.match(request);
+  const fresh = fetch(request, { cache: 'no-cache' }).then((res) => { if (res.ok) cache.put(request, res.clone()); return res; });
+  if (!hit) return fresh.catch(() => Response.error());
+  fresh.catch(() => { /* offline */ });
+  return hit;
+}

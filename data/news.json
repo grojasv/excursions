@@ -1,5 +1,16 @@
 [
   {
+    "id": 4,
+    "version": "0.4.0",
+    "date": "2026-12-28",
+    "emoji": "🏝️",
+    "text": {
+      "es": "La isla empieza a lápiz. ¡Cada excursión que hacéis pinta su rincón y deja su sello!",
+      "ca": "L’illa comença en llapis. Cada excursió que feis pinta el seu racó i hi deixa el segell!",
+      "en": "The island starts in pencil. Every walk you do paints its corner and leaves its stamp!"
+    }
+  },
+  {
     "id": 3,
     "version": "0.3.0",
     "date": "2026-12-12",

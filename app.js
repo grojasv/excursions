@@ -1,14 +1,13 @@
-// Excursions: the core (storage, languages, data, router, mascot lines) and the hub, on the RV Labs kit (kit/, docs/KIT.md):
+// Excursions: the core (storage, languages, data, router, mascot lines), on the RV Labs kit (kit/, docs/KIT.md):
 // the kit does the shared parts (languages, footer, install, What's new, updates, backup, costumes, secrets), this file the app's own.
 // No build step. Feature screens live in their own files and register themselves on window.App:
 //   App.routes[name] = { render(arg), tab }   a screen at #/name or #/name/arg
 //   App.acts[name] = (el, event) => …         a tap on any element with data-act="name"
 //   App.tabs.push({ id, hash, icon, label })  a button in the bottom nav (shown from 2 tabs)
-//   App.homeCards.push(() => html)            a card on the hub, under the mascot
 //   App.need('file', fallback)                a data/file.json to load before the first render
 //   Object.assign(App.T, { key: { es, ca, en } })  strings
 window.App = (() => {
-  const VERSION = '0.3.1'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
+  const VERSION = '0.4.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
   // The names below come from app.json (node kit/tools/app-json.mjs checks that they agree, and --write sets them).
   const ID = 'excursions'; // the repo name: intro key, cache name, URL
   const STORE = 'excursions'; // the storage prefix: the repo name too, unless an older app keeps its own
@@ -32,7 +31,7 @@ window.App = (() => {
   const esc = Kit.esc;
   const $ = (id) => document.getElementById(id);
   const view = $('view'), foot = $('foot'), nav = $('nav'), toastEl = $('toast');
-  const dateFmt = (iso) => new Intl.DateTimeFormat(Kit.locale(L.lang), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${iso}T12:00`));
+  const dateFmt = (iso) => new Intl.DateTimeFormat(Kit.locale(L.lang), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00`));
   const calm = Kit.calm;
 
   // ---------- data: data/<name>.json, loaded once before the first render ----------
@@ -77,20 +76,9 @@ window.App = (() => {
   Kit.config({ say: (text) => show(text, { pose: 'cheer' }), toast: (text) => toast(text) }); // the kit speaks through Sargui
 
   // ---------- routes, actions, tabs ----------
-  const routes = {}, acts = {}, homeCards = [];
+  const routes = {}, acts = {}; // routes.home is the island (island.js)
   const tabs = [{ id: 'home', hash: '#/', icon: '🏠', label: 'tabHome' }];
   const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
-
-  function renderHome() {
-
-    view.innerHTML = `
-      <section class="hero"><h1>${t("explore")}</h1>
-        <button type="button" class="mascot" id="heroMascot" data-act="mascot" aria-label="${esc(t('mascotLabel'))}">${mascot('idle')}</button>
-        <p class="bubble kit-bubble" data-tail="left" id="bubble">${esc(line('hello'))}</p>
-      </section>
-      ${homeCards.map((f) => f()).join('')}`;
-  }
-  routes.home = { render: renderHome, tab: 'home' };
 
   acts.mascot = (el) => {
     el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle');
@@ -119,8 +107,8 @@ window.App = (() => {
     if (Kit.update.apply()) return; // a new version arrived while the app was busy: it reloads now
     const renderId = ++revision;
     const active = () => revision === renderId;
-    Promise.resolve(r.render(arg ? decodeURIComponent(arg) : undefined,active)).catch(() => {
-      if(active) view.textContent=t('storageError');
+    Promise.resolve(r.render(arg ? decodeURIComponent(arg) : undefined, active)).catch(() => {
+      if (active()) view.textContent = t('storageError');
     });
     renderNav(r.tab);
     window.scrollTo(0, 0);
@@ -138,7 +126,7 @@ window.App = (() => {
   const footer = Kit.footer.mount(foot, { name: NAME, version: VERSION, news: { href: '#/news', unseen: () => news.unseen() } });
   function renderMute() {
     const b = $('muteBtn'), m = window.Sound?.muted;
-    b.textContent = m ? '🔇' : '🔊';
+    b.innerHTML = `<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z${m ? 'M17 9l5 6m0-6-5 6' : 'M17 8q3 4 0 8M20 5q5 7 0 14'}"/></svg>`;
     b.setAttribute('aria-label', t('mute'));
     b.setAttribute('aria-pressed', m ? 'false' : 'true'); // the button says "Sound": pressed while the sound is on
   }
@@ -166,7 +154,7 @@ window.App = (() => {
 
   return {
     VERSION, ID, STORE, NAME, LANGS, T, t, esc, $, view, store, data, need, mascot, line, say, show, toast, calm,
-    routes, acts, tabs, homeCards, go, route, dateFmt, busy: (on, who) => Kit.update.busy(on, who),
+    routes, acts, tabs, go, route, dateFmt, busy: (on, who) => Kit.update.busy(on, who),
     get lang() { return L.lang; },
   };
 })();
