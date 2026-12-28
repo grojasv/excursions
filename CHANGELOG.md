@@ -2,6 +2,11 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.6.0] - 2026-12-28
+### Added
+- Share the app: a button in the top bar of the island, and in the footer of every other page (kit 1.9.0).
+- Service worker cache `excursions-0.6.0`.
+
 ## [0.5.1] - 2026-12-28
 ### Removed
 - "Where do you start?" on the island, its sheet of towns, the location button and the straight-line distance on the cards: nobody needed them, and "Get there" opens the real route. The app no longer asks for the location at all. The first time, the island opens on the first easy walk still to do.

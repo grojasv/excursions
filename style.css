@@ -82,7 +82,9 @@ small { color: var(--muted); }
 /* ---------- the island ---------- */
 body[data-route="home"] { padding: 0; }
 body[data-route="home"] .foot { display: none; } /* one screen, nothing below it: the footer is on every other page */
-body[data-route="home"] .top { max-width: none; padding-inline: 14px; }
+body[data-route="home"] .top { max-width: none; padding-inline: 14px; column-gap: 4px; }
+body[data-route="home"] .brand { font-size: min(1.4rem, 4.7vw, 22px); } /* one row, with big text and wide letters too */
+body:not([data-route="home"]) #shareBtn { display: none; } /* the footer has one there */
 body.all-colour[data-route="home"] .brand { color: #fff; text-shadow: 0 1px 4px #0007; }
 .isle { position: fixed; inset: 0 0 var(--nav-h, 58px); overflow: hidden; background: var(--sea); }
 .isle.all { background: var(--full-sea); }

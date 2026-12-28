@@ -475,6 +475,15 @@ await test('the colour moment: seen once, saved before it starts, and it ends in
   assert.equal(await page.evaluate(async () => (await Journal.all()).length), 1);
 });
 
+await test('the app can be shared from the island (top bar) and from the footer of the other pages', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await page.addInitScript(() => { window.sent = []; navigator.share = async (o) => { window.sent.push(o.url); }; });
+  await hub(page);
+  await page.click('#shareBtn');
+  await page.click('.nav a:last-child');
+  await page.click('.foot .kit-share-app');
+  assert.equal(await page.locator('#shareBtn').isVisible(), false, 'one at a time');
+  assert.deepEqual(await page.evaluate(() => window.sent), [URL_, URL_], 'the front page, never the screen');
+});
 await test('a phone on its side sees one screen, and is where it was when it stands again', { width: 360, height: 640, mobile: true }, async (page) => {
   await hub(page);
   await page.goto(`${URL_}#/step/ufanes/2`);

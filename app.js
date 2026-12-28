@@ -7,7 +7,7 @@
 //   App.need('file', fallback)                a data/file.json to load before the first render
 //   Object.assign(App.T, { key: { es, ca, en } })  strings
 window.App = (() => {
-  const VERSION = '0.5.1'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
+  const VERSION = '0.6.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
   // The names below come from app.json (node kit/tools/app-json.mjs checks that they agree, and --write sets them).
   const ID = 'excursions'; // the repo name: intro key, cache name, URL
   const STORE = 'excursions'; // the storage prefix: the repo name too, unless an older app keeps its own
@@ -85,6 +85,7 @@ window.App = (() => {
     window.Sound?.play('jingle'); // Sargui's own jingle (app.json "sound"); his line waits for it to end
     say('poke');
   };
+  acts.shareApp = () => Kit.shareApp();
   acts.mute = () => {
     window.Sound?.setMuted(!window.Sound.muted);
     renderMute();
@@ -124,6 +125,9 @@ window.App = (() => {
 
   // ---------- shell: footer (version, What's new, More, RV Labs, install), mute, language ----------
   const footer = Kit.footer.mount(foot, { name: NAME, version: VERSION, news: { href: '#/news', unseen: () => news.unseen() } });
+  // The island has no footer: its share button is up here (style.css hides it on every other page).
+  $('shareBtn').innerHTML = '<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.6 10.7l6.8-3.9M8.6 13.3l6.8 3.9"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/></svg>';
+  const renderShare = () => $('shareBtn').setAttribute('aria-label', Kit.t('saShare'));
   function renderMute() {
     const b = $('muteBtn'), m = window.Sound?.muted;
     b.innerHTML = `<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z${m ? 'M17 9l5 6m0-6-5 6' : 'M17 8q3 4 0 8M20 5q5 7 0 14'}"/></svg>`;
@@ -131,7 +135,7 @@ window.App = (() => {
     b.setAttribute('aria-pressed', m ? 'false' : 'true'); // the button says "Sound": pressed while the sound is on
   }
   L.switcher(document.querySelector('.langs')); // the kit builds the switch: CA · ES · EN, its size and tap areas
-  L.onChange(() => { renderMute(); route(); }); // the footer redraws itself on a language change
+  L.onChange(() => { renderShare(); renderMute(); route(); }); // the footer redraws itself on a language change
   window.addEventListener('hashchange', () => { document.querySelector('dialog.kit-sheet')?.close(); route(); }); // Back leaves no sheet open
 
   // ---------- updates: the kit checks on return and reloads once, never while busy (App.busy) ----------
