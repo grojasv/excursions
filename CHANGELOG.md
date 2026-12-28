@@ -2,6 +2,13 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.4.1] - 2026-12-28
+### Fixed
+- With big text or a wide font a stamp could sit under the "where do you start" button of the island: stamps keep clear of it.
+- With very big text the two buttons at the bottom of a guide go one under the other instead of cutting their words.
+### Changed
+- `npm test` checks the big-text screens with a wide font, as other phones have.
+
 ## [0.4.0] - 2026-12-28
 ### Added
 - **The island is the home screen** (`island.js`). Mallorca in pencil; every walk with a visit colours its corner and leaves its dated stamp, and all of it is in colour when every walk is done. A card shows the chosen place. The colour spreads once, the first time the family goes back to the island after winning a stamp.

@@ -512,6 +512,11 @@ for (const [width, height, text = 100, dark = false] of [
   [390, 844, 160],
 ])
   await test('layout', { width, height, dark, text, motion: 'reduce' }, async (page) => {
+    // Big text is checked with wide letters too: a phone's font can be a fifth wider than the Mac's (GitHub's is).
+    if (text !== 100)
+      await page.addInitScript(() =>
+        addEventListener('DOMContentLoaded', () => document.documentElement.style.setProperty('--font', 'Verdana, "DejaVu Sans", sans-serif')),
+      );
     await hub(page);
     const check = async (selector, main) => {
       await page.waitForSelector(selector);
@@ -536,7 +541,7 @@ for (const [width, height, text = 100, dark = false] of [
           const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
           if (r.width < 44) out.push(`${b.dataset.place} is ${r.width} px`);
           for (const [dx, dy] of [[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20]])
-            if (document.elementFromPoint(x + dx, y + dy)?.closest('.spot') !== b) out.push(`${b.dataset.place} is covered at ${dx},${dy}`);
+            if (document.elementFromPoint(x + dx, y + dy)?.closest('.spot') !== b) out.push(`${b.dataset.place} is covered at ${dx},${dy} by ${document.elementFromPoint(x + dx, y + dy)?.outerHTML.slice(0, 50)}`);
         }
         return out;
       });

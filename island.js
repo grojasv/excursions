@@ -67,8 +67,8 @@
   }
   const spot = (w) => project(w.at || w.pin);
   // Moves points apart until every two are `gap` away, inside a box and out of its bottom left corner (cx, cy: Sargui and his
-  // bubble): stamps never share a tap.
-  function spread(points, gap, [x0, y0, x1, y1], [cx, cy] = [-Infinity, 0]) {
+  // bubble) and its top left one (fx, fy: the town they start from): stamps never share a tap.
+  function spread(points, gap, [x0, y0, x1, y1], [fx, fy], [cx, cy] = [-Infinity, 0]) {
     const p = points.map((q) => [...q]);
     for (let round = 0; round < 200; round++) {
       let moved = false;
@@ -90,6 +90,11 @@
           moved = true;
           if (cx - q[0] < q[1] - cy) q[0] = cx;
           else q[1] = cy;
+        }
+        if (q[0] < fx && q[1] < fy) {
+          moved = true;
+          if (fx - q[0] < fy - q[1]) q[0] = fx;
+          else q[1] = fy;
         }
       }
       if (!moved) break;
@@ -331,9 +336,10 @@
     const size = Math.min(72, Math.max(44, 44 * scale)),
       points = LIST.map((w) => spot(about(w.id)).map((v, i) => v * scale + (i ? up : left)));
     const host = view.querySelector('.host').getBoundingClientRect(),
+      from = view.querySelector('.from').getBoundingClientRect(),
       bubble = $('bubble').getBoundingClientRect(),
       corner = wide ? undefined : [bubble.left - box.left + parseFloat(getComputedStyle($('bubble')).maxWidth) + size / 2 + 2, Math.min(host.top + 12, bubble.top) - box.top - size / 2];
-    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], corner);
+    const spots = spread(points, size + 3, [size / 2 + 2, top + size / 2 - 6, width - size / 2 - 2, bottom - size / 2], [from.right - box.left + size / 2, from.bottom - box.top + size / 2 - 6], corner);
     isle.style.setProperty('--spot', `${size}px`);
     isle.style.setProperty('--card-h', `${wide ? 0 : at.height}px`);
     view.querySelectorAll('.spot').forEach((b, i) => {
