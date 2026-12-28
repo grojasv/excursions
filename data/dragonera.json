@@ -40,6 +40,11 @@
     "ca": "ALERTA: el Parc va tancar el 15 d’octubre de 2026 per obres al moll, i la companyia de la barca diu que no obrirà fins al 2027. Abans d’anar-hi, comprovau al web del Parc que ja és obert.",
     "en": "PLEASE NOTE: the Park closed on 15 October 2026 for work on the pier, and the boat company says it will stay closed until 2027. Before you go, check on the Park’s website that it is open again."
   },
+  "closed": {
+    "es": "Cerrada por obras en el muelle hasta 2027",
+    "ca": "Tancada per obres al moll fins al 2027",
+    "en": "Closed for work on the pier until 2027"
+  },
   "source": "https://dragonera.conselldemallorca.cat/",
   "sourceName": "Consell de Mallorca · Parc natural de sa Dragonera",
   "sources": [
@@ -77,7 +82,7 @@
     }
   ],
   "checked": null,
-  "cover": "sargantana",
+  "cover": "drac",
   "stamp": "miranda",
   "claim": {
     "es": "¡Ya estamos en na Miranda!",
@@ -253,13 +258,14 @@
       }
     },
     "falco": {
-      "credit": "Sebastià Torrens",
-      "source": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487587",
+      "credit": "Conselleria de Medi Ambient i Mobilitat",
+      "source": "https://commons.wikimedia.org/wiki/File:Falco_eleonorae_Balearic_Islands.jpg",
       "title": {
         "es": "Un halcón de Eleonora",
         "ca": "Un falcó marí",
         "en": "An Eleonora’s falcon"
-      }
+      },
+      "licence": "CC BY-SA 3.0"
     },
     "olivar": {
       "credit": "Дмитрий Мозжухин",

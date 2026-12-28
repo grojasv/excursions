@@ -77,7 +77,7 @@
     }
   ],
   "checked": null,
-  "cover": "punta",
+  "cover": "cales",
   "stamp": "point",
   "claim": {
     "es": "¡Ya vemos las dos calas!",
@@ -359,8 +359,8 @@
       }
     },
     "point": {
-      "photo": "punta",
-      "extra": "cales",
+      "photo": "cales",
+      "extra": "punta",
       "title": {
         "es": "Piedras que se volvían blancas",
         "ca": "Pedres que es tornaven blanques",

@@ -14,13 +14,26 @@
 
 <p align="center"><img src="docs/phones.png" width="760" alt="The island with a corner in colour, a stop of a walk and a stamp postcard"></p>
 
-## A family walk in Mallorca
+## The island that gets its colours
 
-The island starts in pencil. Tap a place to see how far it is, how long it takes and what is there. After the walk, its corner of Mallorca turns to colour and keeps the dated stamp. Places still being prepared say so.
+The first screen is Mallorca, drawn in pencil. Tap a place to see how far it is, how long it takes and what is there. After the walk, its corner of the island turns to colour and keeps the dated stamp. Do all eight and the whole island is in colour.
+
+| Walk | Where | | What makes it special |
+|---|---|---|---|
+| Ses Fonts Ufanes | Campanet | 2.9 km · easy | Now and then, water bursts out of the forest floor |
+| Sa Roca | s’Albufera | 3.5 km · easy | Spying on birds from the hides |
+| Sa Punta de n’Amer | Sant Llorenç | 4 km · easy | A little castle that kept watch for pirates |
+| Cala Mondragó | Santanyí | 3.3 km · easy | Two coves, a wood and clues to find |
+| Sa Dragonera | Andratx | 1.1 km · easy | The island where lizards are in charge (closed for works until 2027) |
+| La volta a Cúber | Escorca | 4.7 km · easy | A mirror of water among the highest mountains |
+| Es Trenc | Campos | 2.9 km · easy | Who broke es Trenc? The sand knows |
+| Vall de Bóquer | Pollença | 5.5 km · medium | A valley of goats and rocks that ends in the sea |
+
+## A family walk
 
 Each walk has a few short stops with a credited photograph, one thing to do and something to discover. Any family can win the stamp, also on a day when the springs are dry. Open a walk before you leave: its photos are stored and it works without a connection, and its page says when it is ready.
 
-Pick your town, or use your location once, to see straight-line distances. **Locations, times and distances are approximate.** Follow the signs and local instructions, and check the source linked on each page before setting out.
+Pick your town, or use your location once, to see straight-line distances. **Locations, times and distances are approximate.** The guides come from official leaflets and local sources; nobody has walked them for this app yet. Follow the signs and local instructions, and check the source linked on each page before setting out.
 
 ## Keep a memory
 

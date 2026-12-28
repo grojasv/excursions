@@ -13,7 +13,7 @@ const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'stamps.js', 
   'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'data/island/pencil-day.webp', 'data/island/pencil-night.webp', 'data/island/island-day.webp', 'data/island/island-night.webp',
   'data/lines.json', 'data/news.json', 'speech/manifest.json',
-  'data/ufanes.json', 'data/punta-amer.json', 'data/cuber.json', 'data/boquer.json'];
+  'data/ufanes.json', 'data/sa-roca.json', 'data/punta-amer.json', 'data/mondrago.json', 'data/dragonera.json', 'data/cuber.json', 'data/es-trenc.json', 'data/boquer.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

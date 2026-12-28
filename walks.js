@@ -8,12 +8,12 @@
   // When the guide is written, delete `soon` (its name, town and place then come from the JSON).
   const LIST = [
     { id: 'ufanes' },
-    { id: 'sa-roca', soon: { name: 'Sa Roca', town: 's’Albufera', at: [39.795, 3.11] } },
+    { id: 'sa-roca' },
     { id: 'punta-amer' },
-    { id: 'mondrago', soon: { name: 'Cala Mondragó', town: 'Santanyí', at: [39.352, 3.19] } },
-    { id: 'dragonera', soon: { name: 'Sa Dragonera', town: 'Andratx', at: [39.588, 2.375] } },
+    { id: 'mondrago' },
+    { id: 'dragonera' },
     { id: 'cuber' },
-    { id: 'es-trenc', soon: { name: 'Es Trenc', town: 'Campos', at: [39.345, 2.985] } },
+    { id: 'es-trenc' },
     { id: 'boquer' },
   ];
   for (const w of LIST) if (!w.soon) App.need(w.id, null);
@@ -191,7 +191,7 @@
       view.innerHTML = `${back('', t('walks'))}
         <h1>${w.name}</h1>${place(w.town)}
         ${fieldPhoto(w, w.cover, `${icon('photo')} ${album(w).length} ${t('album').toLocaleLowerCase()}`)}
-        ${stats(w)}<p class="lead">${t(w.tagline)}</p>
+        ${stats(w)}${w.closed ? `<p class="closed">${t(w.closed)}</p>` : ''}<p class="lead">${t(w.tagline)}</p>
         <section class="paper"><p>${t(w.loop)}</p>${fact('arrive', w.arrival)}${fact('start', w.entrance)}<p>${t(w.access)}</p>
         ${w.season ? `<p>${t(w.season)}</p>` : ''}<p class="careful"><strong>${t('careful')}</strong> · ${t(w.warning)}</p></section>
         ${guideTools(w)}
@@ -271,7 +271,7 @@
       <circle cx="150" cy="150" r="143" fill="${paper}" stroke-width="6"/>
       <circle cx="150" cy="150" r="135" fill="none" stroke-width="2" stroke-dasharray="2 2"/>
       <circle cx="150" cy="150" r="101" fill="none" stroke-width="3"/>
-      ${arc(w.name, 107, 24, 9.9, 156)}${arc(w.town, 128, 21, 10.4, 110, true)}
+      ${arc(w.name, 107, 24, 9.9, 156)}${arc(w.town, 128, 21, 10.4, 86, true)}
       <path d="M32 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3zM268 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3z" stroke="none"/>
       <g transform="translate(15 14) scale(.9)">${bigMotif(id)}</g>
       <rect x="65" y="198" width="170" height="37" rx="5" fill="${ink}" stroke="${paper}" stroke-width="4"/>

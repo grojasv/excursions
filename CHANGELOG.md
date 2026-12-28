@@ -6,6 +6,8 @@ All notable changes to Excursions. Format: [Keep a Changelog](https://keepachang
 ### Added
 - **The island is the home screen** (`island.js`). Mallorca in pencil; every walk with a visit colours its corner and leaves its dated stamp, and all of it is in colour when every walk is done. A card shows the chosen place. The colour spreads once, the first time the family goes back to the island after winning a stamp.
 - **Several walks**: a list in `walks.js`, one JSON each, `#/walk/<id>` and `#/step/<id>/<n>` (the old addresses still open Ses Fonts Ufanes). Visits, stamps, drawing prompts and postcards follow their walk. A walk can be listed before its guide is written (`soon`).
+- **Seven new guides**, eight walks in all: Sa Roca, Sa Punta de n’Amer, Cala Mondragó, Sa Dragonera, La volta a Cúber, Es Trenc and Vall de Bóquer. Six or seven stops each, with credited photos, a true story and something to look for at every stop, and every source in the JSON.
+- `closed` in a walk's JSON: a place that is shut says so on its card and on top of its guide, and is never suggested first (Sa Dragonera, until 2027).
 - `stamps.js`: a big and a small drawing for the stamp of each walk.
 - `kit/turn.js`: a phone on its side sees "turn your phone". No sideways layouts any more.
 - `npm test` checks every walk's JSON and photos against the format in `SPEC.md`.
@@ -15,6 +17,7 @@ All notable changes to Excursions. Format: [Keep a Changelog](https://keepachang
 - A second visit to a walk is offered when its stamp is claimed again another day, instead of from the scrapbook.
 - The way on is always on screen in a walk's page, its stops and the drawing. One stylesheet instead of two layers.
 - Texts about the springs moved to `data/ufanes.json`.
+- With bigger text the photo of a stop gets smaller, so what to do stays above the button.
 - Two photos of Ses Fonts Ufanes: `stream.jpg` is 1200 px high, and `springs.jpg` loses the white edge of its scan.
 - Service worker cache `excursions-0.4.0`.
 ### Removed

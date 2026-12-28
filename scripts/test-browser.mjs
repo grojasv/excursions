@@ -246,6 +246,7 @@ await test(
   async (page, ctx) => {
     await ctx.grantPermissions([]);
     await hub(page);
+    await page.click('[data-place=ufanes]'); // or the island opens on whatever is nearest
     const click = (k) => page.click('[data-act="' + k + '"]');
     await click('origin');
     await click('gps');

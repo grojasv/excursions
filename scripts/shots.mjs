@@ -37,7 +37,7 @@ await page.locator('.wash').waitFor();
 await page.waitForTimeout(400);
 await shot('1-home');
 await open('');
-await page.evaluate(() => (location.hash = '#/step/ufanes/4'));
+await page.evaluate(() => (location.hash = '#/step/punta-amer/3'));
 await page.waitForSelector('.instruction');
 await page.waitForTimeout(400);
 await shot('2-step');

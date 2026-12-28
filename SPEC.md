@@ -30,6 +30,7 @@ Every text is `{ es, ca, en }`. No invented facts: each one comes from a page li
 | `arrival`, `entrance` | what to look for on arriving; where the walk starts |
 | `tagline` | what makes it special, 60 characters at most |
 | `loop`, `access`, `warning`, `season` | shape and time; parking, bus, opening; what to be careful with; optional: when it is best |
+| `closed` | optional, while the place is shut: why and until when, 60 characters at most. It shows on the island's card and on top of the guide, and the place is never suggested first |
 | `source`, `sourceName`, `sources` | the official page and its name (shown); every page a fact came from, `{ url, for }` (not shown) |
 | `checked` | `null` until the family has walked it, then the date |
 | `steps` | 5 to 7 `[id, title, instruction]` |

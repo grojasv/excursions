@@ -66,6 +66,7 @@ function checkWalk(id) {
   text(w.tagline, 'tagline', 60); text(w.claim, 'claim', 36);
   for (const k of ['loop', 'access', 'warning', 'prompt']) text(w[k], k);
   if (w.season) text(w.season, 'season');
+  if (w.closed) text(w.closed, 'closed', 60);
   const ids = (w.steps || []).map(([x]) => x), images = w.images || {};
   if (ids.length < 5 || ids.length > 7 || new Set(ids).size !== ids.length) bad(`5 to 7 different steps, it has ${ids.join()}`);
   if (ids.indexOf(w.stamp) < 1) bad(`the stamp must be won at a step after the first, is ${w.stamp}`);

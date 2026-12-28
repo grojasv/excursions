@@ -244,8 +244,8 @@
     return `<div class="card-body">
       <div class="cover">${ready ? `<img src="${imagePath(w, w.cover)}" alt="" onerror="this.remove()">` : '<i></i><i></i><i></i>'}${distanceTag}${visit ? stamp(id, visit) : ''}</div>
       <div class="card-text"><h1>${w.name}</h1><p class="facts">${facts}</p>
-      <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/walk/${id}">${t('seeGuide')} ›</a>` : t(w.tagline)}</p></div></div>
-      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t('go'))}`;
+      <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/walk/${id}">${t('seeGuide')} ›</a>` : w.closed ? `<span class="closed">${t(w.closed)}</span>` : t(w.tagline)}</p></div></div>
+      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t(w.closed ? 'seeGuide' : 'go'))}`;
   }
 
   // ---------- the screen ----------
@@ -261,7 +261,7 @@
     const ready = LIST.map((w) => guide(w.id)).filter(Boolean),
       todo = ready.filter((w) => !done[w.id]),
       from = origin();
-    const worth = (w) => (w.level === 'easy' ? 0 : 1000) + (from ? distance(from.point, w.pin) : 0);
+    const worth = (w) => (w.closed ? 5000 : 0) + (w.level === 'easy' ? 0 : 1000) + (from ? distance(from.point, w.pin) : 0);
     return (todo.length ? todo : ready).sort((a, b) => worth(a) - worth(b))[0].id;
   }
   function choose(id, { quiet = false } = {}) {
