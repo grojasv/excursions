@@ -74,6 +74,10 @@
     {
       "url": "https://www.openstreetmap.org/#map=15/39.5830/3.3930",
       "for": "coordinates"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the map, drawn from its data (ODbL)"
     }
   ],
   "checked": null,
@@ -272,6 +276,15 @@
       },
       "source": "https://commons.wikimedia.org/wiki/File:Punta_de_n%27Amer_-_Es_Castell_-_Upupa_epops_02_(HS).jpg",
       "licence": "CC BY-SA 3.0"
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta, con las paradas",
+        "ca": "Mapa aproximat de la ruta, amb les aturades",
+        "en": "Approximate map of the walk, with its stops"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
     }
   },
   "guide": {
@@ -321,7 +334,7 @@
       },
       "story": {
         "es": "Terminaron el castillo en 1696. Parte de la piedra la sacaron de aquí mismo, ¡y el hoyo que quedó es el foso!",
-        "ca": "Varen acabar el castell l’any 1696. Part de la pedra la tragueren d’aquí mateix, i el clot que va quedar és el fossat!",
+        "ca": "Varen acabar el castell l’any 1696. Part de la pedra la varen treure d’aquí mateix, i el clot que va quedar és el fossat!",
         "en": "The castle was finished in 1696. Some of its stone was dug up right here, and the hole that was left is the moat!"
       },
       "prompt": {

@@ -17,8 +17,8 @@
   "arrival": "Pont dels Anglesos",
   "entrance": "Centre de Recepció de sa Roca",
   "loop": {
-    "es": "Un camino llano hasta sa Roca, una vuelta corta con dos observatorios y regreso por el mismo camino. La vuelta pide una hora y media con paradas; en total, en familia, entre dos y tres horas.",
-    "ca": "Un camí pla fins a sa Roca, una volta curta amb dos aguaits i tornada pel mateix camí. La volta demana una hora i mitja amb aturades; tot plegat, en família, entre dues i tres hores.",
+    "es": "Un camino llano hasta sa Roca, una vuelta corta con dos observatorios y regreso por el mismo camino. La vuelta lleva una hora y media con paradas; en total, en familia, entre dos y tres horas.",
+    "ca": "Un camí pla fins a sa Roca, una volta curta amb dos aguaits i tornada pel mateix camí. La volta dura una hora i mitja amb aturades; tot plegat, en família, entre dues i tres hores.",
     "en": "A flat track to sa Roca, a short loop with two bird hides, and back the same way. The loop takes an hour and a half with stops; allow two to three hours in all as a family."
   },
   "access": {
@@ -138,7 +138,7 @@
         "en": "The Watkinson hide"
       },
       {
-        "es": "Id hasta el cruce, justo después del canal des Sol. A mano izquierda, un camino estrecho lleva al observatorio. ¡Ya estáis: el sello es vuestro!",
+        "es": "Id hasta el cruce, justo después del canal des Sol. A mano izquierda, un camino estrecho lleva al observatorio. ¡Ya habéis llegado: el sello es vuestro!",
         "ca": "Anau fins a la cruïlla, just passat el canal des Sol. A mà esquerra, un camí estret du a l’aguait. Ja hi sou: el segell és vostre!",
         "en": "Walk to the crossing, just past the Canal des Sol. On the left, a narrow path leads to the hide. You made it: the stamp is yours!"
       }
@@ -293,6 +293,11 @@
         "es": "Después fue una fábrica de papel. Lo hacían con una planta de aquí. Adivinad cuál: ¡está por todas partes!",
         "ca": "Després va ser una fàbrica de paper. El feien amb una planta d’aquí. Endevinau quina: n’hi ha pertot!",
         "en": "Later it was a paper factory. They used a plant that grows here. Guess which one: it’s everywhere!"
+      },
+      "answer": {
+        "es": "El carrizo, esas cañas finas que veis por todas partes.",
+        "ca": "El canyet, les canyes primes que veis pertot.",
+        "en": "Reeds: the tall, thin plants all around you."
       }
     },
     "ras": {
@@ -368,6 +373,11 @@
         "es": "Los arcos de un puente también se llaman ojos. ¿Cuántos ojos tiene este?",
         "ca": "Els arcs d’un pont també es diuen ulls. Quants d’ulls té aquest?",
         "en": "In Mallorca, the arches of a bridge are called its “eyes”. How many eyes has this one got?"
+      },
+      "answer": {
+        "es": "Tiene cinco.",
+        "ca": "En té cinc.",
+        "en": "Five."
       }
     }
   }

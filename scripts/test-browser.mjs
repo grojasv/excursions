@@ -395,6 +395,31 @@ const secondWalk = (page) =>
   });
 const OLD = { id: '1700000000000', date: '2023-11-14', walk: 'ufanes', media: [], draft: [] }; // a visit as 0.3 saved it
 
+await test('a walk ends, its postcard can be shared on a small phone, and Back closes the sheet', { motion: 'reduce', width: 360, height: 640 }, async (page) => {
+  await hub(page);
+  const step = (n) => page.goto(`${URL_}#/step/boquer/${n}`);
+  await step(6);
+  await page.click('.bar [data-act=claim]');
+  await page.waitForSelector('.earned .stamp');
+  await step(7);
+  assert.equal(await page.locator('[data-act=claim]').count(), 0); // the stamp is won: nothing asks for it again
+  await page.click('.bar .btn[href^="#/visit/"]');
+  await page.waitForSelector('.earned .stamp');
+  await page.evaluate(async () => {
+    const [v] = await Journal.all();
+    const c = Object.assign(document.createElement('canvas'), { width: 60, height: 80 });
+    await Journal.put({ ...v, date: '2026-01-02', media: [{ kind: 'photo', src: c.toDataURL('image/jpeg') }] });
+  });
+  await page.click('[data-act=postcard]');
+  await page.waitForSelector('[data-act=share]:enabled');
+  const [share, nav] = await page.evaluate(() => ['[data-act=share]', '#nav'].map((q) => document.querySelector(q).getBoundingClientRect()).map((r) => [r.top, r.bottom]));
+  assert.ok(share[1] <= nav[0], 'Share is above the tabs, with a photo in the postcard');
+  await step(6);
+  await page.click('.bar [data-act=claim]'); // another day: a new page?
+  await page.waitForSelector('dialog.kit-sheet[open]');
+  await page.goBack();
+  await page.waitForFunction(() => !document.querySelector('dialog.kit-sheet[open]'));
+});
 await test('an old visit, an old backup and a visit of an unknown walk all stay', { motion: 'reduce' }, async (page) => {
   await hub(page);
   const restore = async (extra) => {

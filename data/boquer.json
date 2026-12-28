@@ -17,9 +17,9 @@
   "arrival": "Avinguda de Bocchoris, Port de Pollença",
   "entrance": "Camí de Bóquer",
   "loop": {
-    "es": "Ida y vuelta por el mismo camino. Podéis dar media vuelta en el coll des Moro: ya habréis visto el mar, tendréis el sello y os ahorraréis la parte más empinada.",
-    "ca": "Anada i tornada pel mateix camí. Podeu fer mitja volta al coll des Moro: ja haureu vist la mar, tendreu el segell i vos estalviareu la part més dreta.",
-    "en": "There and back the same way. You can turn round at Coll des Moro: by then you will have seen the sea, earned the stamp and skipped the steepest part."
+    "es": "Ida y vuelta por el mismo camino. Podéis dar media vuelta en el coll des Moro: son unos 4 km en total y entre hora y media y dos horas. Ya habréis visto el mar, tendréis el sello y os ahorraréis la parte más empinada.",
+    "ca": "Anada i tornada pel mateix camí. Podeu fer mitja volta al coll des Moro: són uns 4 km en total i una hora i mitja o dues. Ja haureu vist la mar, tendreu el segell i vos estalviareu la part més dreta.",
+    "en": "There and back the same way. You can turn round at Coll des Moro: about 4 km in all, an hour and a half to two hours. By then you will have seen the sea, earned the stamp and skipped the steepest part."
   },
   "access": {
     "es": "Aparcad junto a la avenida de Bocchoris y buscad el letrero de madera «Camí de Bóquer». El paso por la finca puede cambiar: preguntad antes en la oficina de turismo, 971 86 54 67.",
@@ -70,6 +70,10 @@
     {
       "url": "https://www.openstreetmap.org/#map=15/39.9210/3.0880",
       "for": "coordinates"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the map, drawn from its data (ODbL)"
     }
   ],
   "checked": null,
@@ -268,6 +272,15 @@
       },
       "source": "https://commons.wikimedia.org/wiki/File:Cala_B%C3%B3quer_01.jpg",
       "licence": "CC BY 3.0"
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta, con las paradas",
+        "ca": "Mapa aproximat de la ruta, amb les aturades",
+        "en": "Approximate map of the walk, with its stops"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
     }
   },
   "guide": {

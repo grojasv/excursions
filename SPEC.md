@@ -36,14 +36,14 @@ Every text is `{ es, ca, en }`. No invented facts: each one comes from a page li
 | `steps` | 5 to 7 `[id, title, instruction]` |
 | `stamp`, `claim`, `prompt` | the step where the stamp is won; the button there; the question to draw |
 | `cover`, `images` | id of the main photo; `{ id: { title, credit, licence?, source? } }` for `data/<id>/<id of the photo>.jpg`. `map` is the optional trail map |
-| `guide` | for each step `{ photo, extra?, title, story, prompt }`: one surprising true thing in about 220 characters, and something to look for, listen to or count |
+| `guide` | for each step `{ photo, extra?, title, story, prompt }`: one surprising true thing in about 220 characters, and something to look for, listen to or count. `answer` (optional, `{ es, ca, en }`, 90 characters at most) when the question is a riddle |
 | `water` | optional, `{ dry, rain }`: two cross-sections to compare at the stamp's stop |
 
 Photos: 6 to 11, JPEG, 1200 px on the long side at most (a map 1800), 60 to 220 KB. Free licences only, or with permission, always with author, licence and source. Nobody recognisable in them.
 
 ## Still to check on foot
 
-No walk has been checked by the family yet (`checked: null`). For Ses Fonts Ufanes: parking, the fork, the detour and the way back against the signs, and the arrival link on a phone. The woodland photo does not show the real fork. The [official itinerary](https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes) gives 2.9 km and 45 minutes; the 40–60 minutes for a family follow [Turisme Petit](https://www.turismepetit.com/excursion/ses-fonts-ufanes/).
+No walk has been checked by the family yet (`checked: null`). For Ses Fonts Ufanes: parking, the fork, the detour and the way back against the signs, and the arrival link on a phone. The woodland photo does not show the real fork. The [official itinerary](https://www.caib.es/sites/espaisnaturalsprotegits/es/7_01_itinerario_de_ses_fonts_ufanes) gives 2.9 km and 45 minutes, the [page of the natural monument](https://www.caib.es/sites/espaisnaturalsprotegits/ca/monument_natural_de_ses_font_ufanes/) about an hour; the 60–90 minutes for a family are our own estimate.
 
 ## Media credits: Ses Fonts Ufanes
 

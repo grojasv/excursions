@@ -203,7 +203,9 @@ body.all-colour[data-route="home"] .brand { color: #fff; text-shadow: 0 1px 4px 
 .attribution { margin: 14px 0; }
 .guide-tools { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
 .guide-tools button, .viewer button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; background: var(--tint); border: 0; border-radius: 12px; font-weight: 750; padding: 6px; }
-.byline { display: flex; align-items: center; gap: 8px; color: var(--rust); font-size: 0.94rem; font-weight: 800; margin-bottom: 8px; }
+.byline { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; text-align: left; color: var(--rust); font-size: 0.94rem; font-weight: 800; margin-bottom: 8px; }
+.byline .symbol { width: 24px; margin-left: auto; }
+.answer { margin-top: 10px; } .answer summary { min-height: 44px; display: flex; align-items: center; color: var(--rust); font-weight: 800; }
 .byline svg { width: 44px; flex-shrink: 0; }
 .discovery p { margin: 6px 0 12px; }
 .discovery strong { display: block; border-top: 1.5px dashed var(--line); padding-top: 12px; }
@@ -239,8 +241,8 @@ canvas { display: block; max-width: none; }
 #pad, #preview { width: 100%; max-width: 480px; margin: 10px auto 16px; border-radius: 12px; box-shadow: 0 3px 14px #35220926; }
 #pad { width: min(100%, 46dvh); touch-action: none; cursor: crosshair; }
 .ask { font-size: 1.3rem; }
-.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; margin: 10px 0; }
-.tools button { min-height: 44px; min-width: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--color, #fff); color: #163d34; font-weight: 800; }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin: 10px 0; }
+.tools button { min-height: 44px; min-width: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--color, #fff); color: #163d34; font-weight: 800; }
 .tools [aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
 .include-media { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-weight: 750; cursor: pointer; }
 .include-media input { appearance: none; flex: none; margin: 0; width: 50px; height: 30px; border: 2px solid var(--muted); border-radius: 20px; cursor: pointer; background: var(--card); }

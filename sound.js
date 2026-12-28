@@ -30,6 +30,7 @@
 
   window.Sound = {
     speak,
+    hush() { clearTimeout(pending); Speech?.stop(); talk(false); },
     get muted() { return muted; },
     setMuted(v) {
       muted = !!v;

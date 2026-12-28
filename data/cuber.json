@@ -14,7 +14,7 @@
     39.78722,
     2.79705
   ],
-  "arrival": "Aparcament de Cúber, Ma-10, km 33,8",
+  "arrival": "Aparcament de Cúber, carretera Ma-10",
   "entrance": "Barrera de l’embassament de Cúber",
   "loop": {
     "es": "Vuelta completa al embalse, casi llana. No es apta para carritos ni sillas de ruedas, pero hasta la presa el camino está asfaltado.",
@@ -78,6 +78,10 @@
     {
       "url": "https://www.openstreetmap.org/#map=15/39.7820/2.7880",
       "for": "coordinates"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the map, drawn from its data (ODbL)"
     }
   ],
   "checked": null,
@@ -276,6 +280,15 @@
       },
       "source": "https://commons.wikimedia.org/wiki/File:Calma_(7554416822).jpg",
       "licence": "CC BY-SA 2.0"
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta, con las paradas",
+        "ca": "Mapa aproximat de la ruta, amb les aturades",
+        "en": "Approximate map of the walk, with its stops"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
     }
   },
   "guide": {
@@ -398,7 +411,7 @@
       },
       "story": {
         "es": "El puig Major es la montaña más alta de Baleares, y antes lo era aún más. Para poner un radar, le quitaron nueve metros de arriba.",
-        "ca": "El puig Major és la muntanya més alta de les Balears, i abans encara ho era més. Per posar-hi un radar, li llevaren nou metres de dalt.",
+        "ca": "El puig Major és la muntanya més alta de les Balears, i abans encara ho era més. Per posar-hi un radar, li varen llevar nou metres de dalt.",
         "en": "Puig Major is the highest mountain in the Balearic Islands, and it used to be even higher. Nine metres were taken off the top to put a radar there."
       },
       "prompt": {

@@ -3,7 +3,7 @@
   "name": "Ses Fonts Ufanes",
   "town": "Campanet",
   "km": 2.9,
-  "minutes": "40–60",
+  "minutes": "60–90",
   "level": "easy",
   "tagline": {
     "es": "A veces, el agua brota en medio del bosque.",
@@ -17,19 +17,19 @@
   "arrival": "Ermita de Sant Miquel",
   "entrance": "Gabellí Petit",
   "loop": {
-    "es": "Recorrido casi circular. La guía calcula entre 30 y 45 minutos; en familia, entre 40 y 60.",
-    "ca": "Recorregut quasi circular. La guia calcula entre 30 i 45 minuts; en família, entre 40 i 60.",
-    "en": "An almost circular walk. The guide says 30 to 45 minutes; allow 40 to 60 as a family."
+    "es": "Un recorrido casi circular. El Govern calcula alrededor de una hora; en familia, con paradas, entre una hora y una hora y media.",
+    "ca": "Un recorregut quasi circular. El Govern hi compta al voltant d’una hora; en família, amb aturades, entre una hora i una hora i mitja.",
+    "en": "An almost circular walk. The official page says about an hour; allow an hour to an hour and a half as a family, with stops."
   },
   "access": {
-    "es": "La finca no tiene aparcamiento propio. Aparcad solo donde esté permitido y buscad la entrada de la finca cerca de la ermita.",
-    "ca": "La finca no té aparcament propi. Aparcau només on estigui permès i cercau l’entrada de la finca a prop de l’ermita.",
-    "en": "The estate has no dedicated car park. Park only where permitted and look for the estate gate near the chapel."
+    "es": "La finca abre de 10 a 17 h y se entra a pie: no tiene aparcamiento. Aparcad solo donde esté permitido, cerca de la ermita de Sant Miquel, y buscad la entrada de la finca. Cerrad siempre el portillo.",
+    "ca": "La finca obri de 10 a 17 h i s’hi entra a peu: no té aparcament. Aparcau només on estigui permès, prop de l’ermita de Sant Miquel, i cercau l’entrada de la finca. Tancau sempre el portell petit.",
+    "en": "The estate is open from 10 am to 5 pm and you go in on foot: it has no car park. Park only where it is allowed, near the chapel of Sant Miquel, and look for the estate gate. Always close the small gate behind you."
   },
   "warning": {
-    "es": "Puede haber barro. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
-    "ca": "Hi pot haver fang. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
-    "en": "Paths can be muddy. If a sign says something different from this guide, follow the sign."
+    "es": "Puede haber barro: llevad botas y agua. Los perros, siempre atados. Cuando las fuentes brotan, hay personal que organiza la visita: hacedle caso, y dejad las bicicletas en casa. Si una señal dice otra cosa que esta guía, haced caso a la señal.",
+    "ca": "Hi pot haver fang: duis botes i aigua. Els cans, sempre fermats. Quan les fonts brollen, hi ha personal que organitza la visita: feis-los cas, i deixau les bicicletes a casa. Si un senyal diu una altra cosa que aquesta guia, feis cas del senyal.",
+    "en": "It can be muddy: bring boots and water. Keep dogs on a lead. When the springs are flowing, staff organise the visit: do as they say, and leave your bikes at home. If a sign says something different from this guide, follow the sign."
   },
   "season": {
     "es": "Las fuentes solo brotan cuando ha llovido mucho. El resto del año el bosque está seco, y también es bonito.",
@@ -46,6 +46,14 @@
     {
       "url": "https://www.turismepetit.com/excursion/ses-fonts-ufanes/",
       "for": "family time"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/ca/monument_natural_de_ses_font_ufanes/",
+      "for": "about an hour for the whole loop, staff when the springs flow, no loose dogs, no bikes then, the small gate, no car park"
+    },
+    {
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/es/finca_pablica_de_gabella_petit",
+      "for": "open every day from 10 to 17 h"
     }
   ],
   "checked": null,
@@ -259,7 +267,7 @@
         "en": "Who’s rustling the leaves?"
       },
       "story": {
-        "es": "Un mirlo busca comida en el suelo. Más abajo, entre los arbustos, el chochín esconde un nido redondo cubierto de musgo y líquenes.",
+        "es": "Un mirlo busca comida en el suelo. Entre los arbustos, el chochín esconde un nido redondo cubierto de musgo y líquenes.",
         "ca": "Una mèl·lera cerca menjar a terra. Entre les mates, el passaforadí amaga un niu rodó cobert de molsa i líquens.",
         "en": "A blackbird may be hunting under the leaves. In the low bushes a tiny wren hides its ball-shaped nest under moss and lichens."
       },

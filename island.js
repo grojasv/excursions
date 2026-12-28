@@ -13,6 +13,7 @@
     been: tr('estuvisteis el {date}', 'hi vàreu ser {date}', 'you were there on {date}'),
     isDone: tr('hecha', 'feta', 'done'),
     isTodo: tr('por hacer', 'per fer', 'to do'),
+    sayClosed: tr('Ahora no podemos ir.', 'Ara no hi podem anar.', 'We can’t go just now.'),
     sayTodo: tr('¿Vamos hoy?', 'Hi anam avui?', 'Shall we go today?'),
     sayDone: tr('¡Aquí ya hemos estado!', 'Ja hi hem estat!', 'We’ve been here!'),
     saySoon: tr('¡Pronto iremos!', 'Aviat hi anirem!', 'We’ll go soon!'),
@@ -245,7 +246,7 @@
       <div class="cover">${ready ? `<img src="${imagePath(w, w.cover)}" alt="" onerror="this.remove()">` : '<i></i><i></i><i></i>'}${distanceTag}${visit ? stamp(id, visit) : ''}</div>
       <div class="card-text"><h1>${w.name}</h1><p class="facts">${facts}</p>
       <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/walk/${id}">${t('seeGuide')} ›</a>` : w.closed ? `<span class="closed">${t(w.closed)}</span>` : t(w.tagline)}</p></div></div>
-      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t(w.closed ? 'seeGuide' : 'go'))}`;
+      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t(w.closed ? 'seeGuide' : 'go'), w.closed ? 'ghost' : '')}`;
   }
 
   // ---------- the screen ----------
@@ -270,7 +271,7 @@
     view.querySelectorAll('.spot').forEach((b) => b.setAttribute('aria-pressed', b.dataset.place === id));
     $('card').innerHTML = card(id, visit);
     $('card').dataset.state = visit ? 'done' : guide(id) ? 'todo' : 'soon';
-    if (!quiet) App.show(t(visit ? 'sayDone' : guide(id) ? 'sayTodo' : 'saySoon'), { quiet: true, pose: visit ? 'cheer' : 'idle' });
+    if (!quiet) App.show(t(visit ? 'sayDone' : guide(id)?.closed ? 'sayClosed' : guide(id) ? 'sayTodo' : 'saySoon'), { quiet: true, pose: visit ? 'cheer' : 'idle' });
   }
   acts.place = (el) => {
     store.set('place', el.dataset.place);
@@ -299,7 +300,7 @@
         <div class="dock"><div class="host"><button type="button" class="mascot" id="heroMascot" data-act="mascot" aria-label="${esc(t('mascotLabel'))}">${App.mascot(done[chosen] ? 'cheer' : 'idle')}</button>
           <p class="bubble kit-bubble" data-tail="left" id="bubble"></p></div>
           <section class="place-card" id="card"></section></div></div>`;
-      $('bubble').textContent = newHere ? App.line('hello') : t(done[chosen] ? 'sayDone' : guide(chosen) ? 'sayTodo' : 'saySoon');
+      $('bubble').textContent = newHere ? App.line('hello') : t(done[chosen] ? 'sayDone' : guide(chosen)?.closed ? 'sayClosed' : guide(chosen) ? 'sayTodo' : 'saySoon');
       document.body.classList.toggle('all-colour', screen.all && !play);
       choose(chosen, { quiet: true });
       layout();

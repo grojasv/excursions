@@ -91,8 +91,8 @@ window.Journal = (() => {
     download: tr('Guardar imagen', 'Desa la imatge', 'Save image'),
     backup: tr('Copia de seguridad', 'Còpia de seguretat', 'Back up or restore'),
     storageError: tr(
-      'No se pudo abrir o guardar la página. Comprueba el espacio disponible.',
-      'No s’ha pogut obrir o desar la pàgina. Comprova l’espai disponible.',
+      'No se pudo abrir o guardar la página. Comprobad el espacio disponible.',
+      'No s’ha pogut obrir o desar la pàgina. Comprovau l’espai disponible.',
       'Couldn’t open or save this page. Check available storage.',
     ),
     retry: tr(
@@ -122,6 +122,7 @@ window.Journal = (() => {
     const now = new Date();
     return new Date(+now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   };
+  App.today = today;
   async function newVisit(walk, first) {
     if (claiming) return;
     claiming = true;
@@ -204,10 +205,10 @@ window.Journal = (() => {
       after = guide(v.walk)?.steps.findIndex(([id]) => id === w.stamp) + 2; // the stop after the stamp's
     view.innerHTML = `${back('book', t('family'))}<div class="page"><h1>${w.name}</h1>${dateFmt(v.date)}
       <div class="earned">${stamp(v.walk, v)}${mascot('cheer')}</div>
-      ${button('see', 'big')}
+      ${button('see', 'big')}${v.date === today() && w.steps?.[after - 1] ? link(`step/${v.walk}/${after}`, t('resume'), 'ghost') : ''}
       <div class="gallery">${v.media.map((m, i) => `<figure><img alt="${t(m.kind === 'art' ? 'draw' : 'photo')}" src="${m.src}"><button type="button" aria-label="${t('remove')}" data-remove="${i}">×</button></figure>`).join('')}</div>
       <div class="pair">${button('photo', 'ghost')}${button('draw', 'ghost')}</div><input hidden type="file" accept="image/*" id="file">
-      ${button('postcard', 'ghost')}${w.steps?.[after - 1] ? link(`step/${v.walk}/${after}`, t('resume'), 'ghost') : ''}</div>`;
+      ${button('postcard', 'ghost')}</div>`;
     acts.see = () => {
       store.set('place', v.walk);
       go('#/');
@@ -260,11 +261,11 @@ window.Journal = (() => {
     };
   });
   routes.draw = visitRoute((v) => {
-    const colors = ['#185540', '#138bb0', '#eda71d', '#ce502e', '#9957ae'];
+    const colors = ['#185540', '#138bb0', '#eda71d', '#ce502e', '#9957ae', '#8a5a35'];
     view.innerHTML =
       back(`visit/${v.id}`, about(v.walk).name) +
       `<h1 class="ask">${t(about(v.walk).prompt || 'draw')}</h1>
- <canvas id="pad" width="1000" height="900"></canvas><div class="tools">${colors.map((c, i) => `<button style="--color:${c}" aria-label="${t([tr('Verde', 'Verd', 'Green'), tr('Azul', 'Blau', 'Blue'), tr('Amarillo', 'Groc', 'Yellow'), tr('Rojo', 'Vermell', 'Red'), tr('Violeta', 'Violeta', 'Purple')][i])}" data-color="${c}"></button>`).join('')}<button data-color="#ffffff">${t('erase')}</button></div><div class="bar">${button('undo', 'ghost')}${button('save')}</div>`;
+ <canvas id="pad" width="1000" height="900"></canvas><div class="tools">${colors.map((c, i) => `<button style="--color:${c}" aria-label="${t([tr('Verde', 'Verd', 'Green'), tr('Azul', 'Blau', 'Blue'), tr('Amarillo', 'Groc', 'Yellow'), tr('Rojo', 'Vermell', 'Red'), tr('Violeta', 'Violeta', 'Purple'), tr('Marrón', 'Marró', 'Brown')][i])}" data-color="${c}"></button>`).join('')}<button data-color="#ffffff">${t('erase')}</button></div><div class="bar">${button('undo', 'ghost')}${button('save')}</div>`;
     const pad = $('pad'),
       ctx = pad.getContext('2d'),
       tools = [...view.querySelectorAll('[data-color]')];
@@ -345,14 +346,13 @@ window.Journal = (() => {
       ${v.media.length ? `<label class="include-media"><input id="include" type="checkbox" role="switch" checked>${t('includeMedia')}</label>` : ''}
       <canvas width="1080" height="1080" id="preview" aria-label="${esc(w.name + ' · ' + dateFmt(v.date))}"></canvas>
       <div id="preview-error" role="alert"></div>
-      <div class="pair">${button('share')}${button('download', 'ghost')}</div>
       ${
         v.media.length
           ? `<details id="choices"><summary>${t('choose')} <span></span></summary>
         <div class="media-options">${v.media.map((m, i) => `<button aria-pressed="true" aria-label="${t(m.kind === 'art' ? 'draw' : 'photo')} ${i + 1}"><img src="${m.src}" alt=""></button>`).join('')}</div>
       </details>`
           : ''
-      }`;
+      }<div class="bar">${button('share')}${button('download', 'ghost')}</div>`;
     const canvas = $('preview'),
       toggle = $('include'),
       options = [...view.querySelectorAll('#choices button')];

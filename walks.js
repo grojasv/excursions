@@ -23,6 +23,10 @@
     medium: tr('Media', 'Mitjana', 'Medium'),
     walks: tr('Excursiones', 'Excursions', 'Walks'),
     someWalk: tr('Excursión', 'Excursió', 'Walk'),
+    lookGuide: tr('Mirad la guía', 'Mirau la guia', 'Look at the guide'),
+    finish: tr('¡Hemos terminado!', 'Hem acabat!', 'We’ve finished!'),
+    listen: tr('Escuchad la historia', 'Escoltau la història', 'Listen to the story'),
+    answer: tr('Respuesta', 'Resposta', 'Answer'),
     begin: tr('¡Empezamos!', 'Començam!', 'Let’s start!'),
     maps: tr('Cómo llegar', 'Com arribar-hi', 'Get there'),
     steps: tr('Paradas', 'Aturades', 'Stops'),
@@ -59,6 +63,7 @@
     photo: 'M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
     draw: 'm3 21 5-1L21 7l-4-4L4 16ZM14 6l4 4',
     clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    sound: 'M3 9v6h4l6 5V4L7 9ZM17 8q3 4 0 8M20 5q5 7 0 14',
     left: 'M20 12H4m7-7-7 7 7 7',
     right: 'M4 12h16m-7-7 7 7-7 7',
   };
@@ -88,7 +93,7 @@
 
   // ---------- photos ----------
   const imagePath = (w, id) => `data/${w.id}/${id}.jpg`;
-  const picture = (w, id) => `<img loading="lazy" src="${imagePath(w, id)}" alt="${esc(t(w.images[id].title))}">`;
+  const picture = (w, id) => `<img loading="lazy" src="${imagePath(w, id)}" alt="${esc(t(w.images[id].title))}" onerror="this.remove()">`;
   const album = (w) => [...new Set(Object.values(w.guide).flatMap((g) => (g.extra ? [g.photo, g.extra] : [g.photo])))];
   const openImage = (w, id, body, cls = '') =>
     `<button type="button" class="open-image ${cls}" data-act="inspect" data-walk="${w.id}" data-image="${id}">${body}</button>`;
@@ -128,6 +133,7 @@
     }
     zoom.onclick = () => {
       zoom.textContent = t(frame.classList.toggle('enlarged') ? 'fit' : 'zoom');
+      frame.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, (frame.scrollHeight - frame.clientHeight) / 2);
     };
     frame.onclick = () => zoom.click();
     if (ids.length > 1) {
@@ -173,6 +179,13 @@
   // ---------- the walk's page ----------
   const claimButton = (w, cls = '') =>
     `<button type="button" class="btn ${cls}" data-act="claim" data-walk="${w.id}">${t(w.claim)}</button>`;
+  // Today's visit to a walk, once its stamp is won: the walk then ends with "We've finished!", not with the stamp again.
+  const wonToday = async (id) => {
+    const visits = await Journal.all().catch(() => []);
+    return visits.find((v) => v.walk === id && v.date === App.today());
+  };
+  // A phone number in a text can be tapped.
+  const phones = (text) => text.replace(/(?:\+34 )?\d{3} \d{2} \d{2} \d{2}/g, (n) => `<a href="tel:${n.startsWith('+') ? '' : '+34'}${n.replace(/ /g, '')}">${n}</a>`);
   // A walk that is not ready, or that nobody knows, opens on the island.
   function open(id) {
     const w = guide(id);
@@ -192,7 +205,7 @@
         <h1>${w.name}</h1>${place(w.town)}
         ${fieldPhoto(w, w.cover, `${icon('photo')} ${album(w).length} ${t('album').toLocaleLowerCase()}`)}
         ${stats(w)}${w.closed ? `<p class="closed">${t(w.closed)}</p>` : ''}<p class="lead">${t(w.tagline)}</p>
-        <section class="paper"><p>${t(w.loop)}</p>${fact('arrive', w.arrival)}${fact('start', w.entrance)}<p>${t(w.access)}</p>
+        <section class="paper"><p>${t(w.loop)}</p>${fact('arrive', w.arrival)}${fact('start', w.entrance)}<p>${phones(t(w.access))}</p>
         ${w.season ? `<p>${t(w.season)}</p>` : ''}<p class="careful"><strong>${t('careful')}</strong> · ${t(w.warning)}</p></section>
         ${guideTools(w)}
         <h2>${t('steps')}</h2>
@@ -203,7 +216,7 @@
           )
           .join('')}</ol>
         ${claimButton(w, 'ghost')}${attribution(w)}<p id="offline" role="status"></p>
-        <div class="bar"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('maps')}</a>${link(`step/${w.id}/1`, t('begin'))}</div>`;
+        <div class="bar"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('maps')}</a>${link(`step/${w.id}/1`, t(w.closed ? 'lookGuide' : 'begin'), w.closed ? 'ghost' : '')}</div>`;
       keepPhotos(w, active);
     },
   };
@@ -222,12 +235,26 @@
         ? `<div class="pair weather">${['dry', 'rain'].map((k) => `<button type="button" class="btn" aria-pressed="${k === 'dry'}" data-act="weather" data-walk="${w.id}" data-weather="${k}">${t(k)}</button>`).join('')}</div>
       <div id="aquifer" aria-live="polite">${waterState(w, 'dry')}</div>`
         : '';
-    return `<section class="discovery"><div class="byline">${Mascot.head('idle')}${t('discovery')}</div>
-      <h2>${t(g.title)}</h2><p>${t(g.story)}</p>${g.extra ? fieldPhoto(w, g.extra) : ''}${water}<strong>${t(g.prompt)}</strong></section>`;
+    return `<section class="discovery"><button type="button" class="byline" data-act="listen" data-walk="${w.id}" data-step="${id}" aria-label="${t('listen')}">${Mascot.head('idle')}<span>${t('discovery')}</span>${icon('sound')}</button>
+      <h2>${t(g.title)}</h2><p>${t(g.story)}</p>${g.extra ? fieldPhoto(w, g.extra) : ''}${water}<strong>${t(g.prompt)}</strong>${g.answer ? `<details class="answer"><summary>${t('answer')}</summary>${t(g.answer)}</details>` : ''}</section>`;
   }
+  // Sargui tells the story: recorded lines are only for the island, so this is the phone's voice. A second tap stops it.
+  let telling = false;
+  const quiet = () => {
+    if (telling) Sound.hush();
+    telling = false;
+  };
+  addEventListener('hashchange', quiet); // the next stop starts in silence
+  acts.listen = (el) => {
+    if (telling && document.body.classList.contains('talking')) return quiet();
+    telling = true;
+    if (Sound.muted) acts.mute();
+    const g = guide(el.dataset.walk).guide[el.dataset.step];
+    Sound.speak([g.title, g.story, g.prompt].map((x) => t(x).replace(/([^.!?…])$/, '$1.')).join(' '), App.lang);
+  };
   routes.step = {
     tab: 'home',
-    render(arg = '') {
+    async render(arg = '', active) {
       const [, id = 'ufanes', n] = arg.match(/^(?:([\w-]+)\/)?(\d+)$/) || []; // #/step/4 is from when there was one walk
       const w = open(id);
       if (!w) return;
@@ -235,15 +262,17 @@
         last = w.steps.length - 1,
         s = w.steps[i];
       if (!s) return go(`#/walk/${w.id}`);
+      const won = await wonToday(w.id);
+      if (!active()) return;
       const arrow = (to, key) => `<a class="btn ghost arrow" href="#/step/${w.id}/${to + 1}" aria-label="${t(key)}">${icon(to < i ? 'left' : 'right')}</a>`;
       const atStamp = w.steps.findIndex(([x]) => x === w.stamp);
-      const main = i === atStamp || i === last ? claimButton(w) : link(`step/${w.id}/${i + 2}`, t('next') + icon('right'));
+      const main = won && i === last ? link(`visit/${won.id}`, t('finish')) : !won && (i === atStamp || i === last) ? claimButton(w) : link(`step/${w.id}/${i + 2}`, t('next') + icon('right'));
       view.innerHTML = `<div class="where">${back(`walk/${w.id}`, w.name)}<span>${t('stop', { n: i + 1, all: last + 1 })}</span></div>
         <div class="dots" aria-hidden="true">${w.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
         ${fieldPhoto(w, w.guide[s[0]].photo)}<h1>${t(s[1])}</h1><p class="instruction">${t(s[2])}</p>
-        ${discover(w, s[0])}${i > atStamp && i < last ? claimButton(w, 'ghost') : ''}${guideTools(w)}
+        ${discover(w, s[0])}${!won && i > atStamp && i < last ? claimButton(w, 'ghost') : ''}${guideTools(w)}
         <small class="attribution">${t(w.warning)}</small>${attribution(w)}
-        <div class="bar">${i ? arrow(i - 1, 'prev') : ''}${main}${i === atStamp && i < last ? arrow(i + 1, 'next') : ''}</div>`;
+        <div class="bar">${i ? arrow(i - 1, 'prev') : ''}${main}${!won && i === atStamp && i < last ? arrow(i + 1, 'next') : ''}</div>`;
     },
   };
 

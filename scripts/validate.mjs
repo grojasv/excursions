@@ -67,6 +67,7 @@ function checkWalk(id) {
   for (const k of ['loop', 'access', 'warning', 'prompt']) text(w[k], k);
   if (w.season) text(w.season, 'season');
   if (w.closed) text(w.closed, 'closed', 60);
+  for (const [k, g] of Object.entries(w.guide || {})) if (g.answer) text(g.answer, `guide.${k}.answer`, 90);
   const ids = (w.steps || []).map(([x]) => x), images = w.images || {};
   if (ids.length < 5 || ids.length > 7 || new Set(ids).size !== ids.length) bad(`5 to 7 different steps, it has ${ids.join()}`);
   if (ids.indexOf(w.stamp) < 1) bad(`the stamp must be won at a step after the first, is ${w.stamp}`);

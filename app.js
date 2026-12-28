@@ -132,7 +132,7 @@ window.App = (() => {
   }
   L.switcher(document.querySelector('.langs')); // the kit builds the switch: CA · ES · EN, its size and tap areas
   L.onChange(() => { renderMute(); route(); }); // the footer redraws itself on a language change
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { document.querySelector('dialog.kit-sheet')?.close(); route(); }); // Back leaves no sheet open
 
   // ---------- updates: the kit checks on return and reloads once, never while busy (App.busy) ----------
   Kit.update.start();
