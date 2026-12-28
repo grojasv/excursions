@@ -31,6 +31,11 @@ All notable changes to Excursions. Format: [Keep a Changelog](https://keepachang
 ### Removed
 - `data/mallorca.jpg`.
 
+## [0.3.2] - 2026-12-28
+### Changed
+- **Kit 1.8.0** (from 1.7.1), installed by the kit-update workflow after this app's tests passed with it. What changed: [the skeleton's docs/KIT.md](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md).
+- Service worker cache `excursions-0.3.2`.
+
 ## [0.3.1] - 2026-12-23
 ### Changed
 - **Kit 1.7.1** (from 1.6.1), installed by the kit-update workflow after this app's tests passed with it. What changed: [the skeleton's docs/KIT.md](https://github.com/grojasv/rvlabs-skeleton/blob/main/docs/KIT.md).
