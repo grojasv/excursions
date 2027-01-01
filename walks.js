@@ -391,7 +391,7 @@
       <circle cx="150" cy="150" r="143" fill="${paper}" stroke-width="6"/>
       <circle cx="150" cy="150" r="135" fill="none" stroke-width="2" stroke-dasharray="2 2"/>
       <circle cx="150" cy="150" r="101" fill="none" stroke-width="3"/>
-      ${arc(w.name, 107, 24, 9.9, 156)}${arc(w.town, 128, 21, 10.4, 86, true)}
+      ${arc(w.name, 107, 24, 9.9, 156)}${arc(w.town, 128, 21, 10.4, 68, true)}
       <path d="M32 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3zM268 137l4 10 10 3-10 4-4 10-4-10-10-4 10-3z" stroke="none"/>
       <g transform="translate(15 14) scale(.9)">${bigMotif(id)}</g>
       <rect x="65" y="198" width="170" height="37" rx="5" fill="${ink}" stroke="${paper}" stroke-width="4"/>

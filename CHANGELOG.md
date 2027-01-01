@@ -2,6 +2,11 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.7.1] - 2027-01-01
+### Fixed
+- On a stamp, a long town name (Llucmajor, Sant Llorenç) no longer hides its first and last letters behind the date.
+- Service worker cache `excursions-0.7.1`.
+
 ## [0.7.0] - 2027-01-01
 ### Added
 - **Santuari de Cura** (Randa), the tenth walk (`data/cura.json`): a loop of 5.3 km from Randa by Ramon Llull's cave, Cura, Sant Honorat and the Gràcia entrance, after Tomàs Vibot's route and Alcover's tales (the giant, the four golden columns, es Tupa-tup). Eleven credited photos, two maps drawn from OpenStreetMap data and its own stamp, won at the cave.
