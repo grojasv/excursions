@@ -2,6 +2,11 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.8.0] - 2027-01-01
+### Added
+- Delete walks: folded away at the end of the footer's More, a list of the saved visits, each with its button. It asks first. When a place has no visit left, the island shows it in pencil again and the app forgets the route it was on.
+- Service worker cache `excursions-0.8.0`.
+
 ## [0.7.1] - 2027-01-01
 ### Fixed
 - On a stamp, a long town name (Llucmajor, Sant Llorenç) no longer hides its first and last letters behind the date.

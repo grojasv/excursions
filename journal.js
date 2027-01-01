@@ -19,6 +19,7 @@ window.Journal = (() => {
   const all = () => transaction(false, (s) => s.getAll()).then((items) => items.reverse());
   const get = (id) => transaction(false, (s) => s.get(id));
   const put = (visit) => transaction(true, (s) => s.put(visit));
+  const remove = (id) => transaction(true, (s) => s.delete(id));
   function valid(v) {
     return (
       v &&
@@ -48,7 +49,7 @@ window.Journal = (() => {
       });
     },
   });
-  return { all, get, put };
+  return { all, get, put, remove };
 })();
 
 // The scrapbook: winning a stamp, the list of visits, a visit's page, the drawing and the postcard.
@@ -106,6 +107,18 @@ window.Journal = (() => {
       'Save the image to share it.',
     ),
     remove: tr('¿Eliminar esta imagen?', 'Voleu eliminar aquesta imatge?', 'Delete this image?'),
+    forget: tr('Eliminar excursiones', 'Elimina excursions', 'Delete walks'),
+    forgetHint: tr(
+      'Se borra la página del cuaderno, con sus fotos y dibujos. Si era la única de ese lugar, vuelve a estar a lápiz en la isla.',
+      'S’elimina la pàgina del quadern, amb les fotos i els dibuixos. Si era l’única d’aquell lloc, torna a estar en llapis a l’illa.',
+      'This deletes the scrapbook page, with its photos and drawings. If it was the only one of that place, the island shows it in pencil again.',
+    ),
+    forgetOne: tr('Eliminar: {walk}, {date}', 'Elimina: {walk}, {date}', 'Delete: {walk}, {date}'),
+    forgetAsk: tr(
+      '{walk}, {date}. ¿Eliminar esta página, con sus fotos y dibujos? No se puede deshacer.',
+      '{walk}, {date}. Voleu eliminar aquesta pàgina, amb les fotos i els dibuixos? No es pot desfer.',
+      '{walk}, {date}. Delete this page, with its photos and drawings? This cannot be undone.',
+    ),
   });
   App.tabs.splice(
     0,
@@ -180,6 +193,48 @@ window.Journal = (() => {
       }${button('backup', 'ghost')}`;
     },
   };
+
+  // ---------- deleting a visit: folded away at the end of the footer's More ----------
+  async function forget(v) {
+    await Journal.remove(v.id);
+    if ((await Journal.all()).some((x) => x.walk === v.walk)) return;
+    // Its last page: the walk is as new, so its next stamp gives the island its colour again.
+    const { [v.walk]: _, ...trail } = store.get('trail') || {};
+    store.set('trail', trail);
+    if (store.get('colour') === v.walk) store.set('colour', null);
+  }
+  Kit.more.add({
+    id: 'forget',
+    order: 90,
+    async render(box, sheet) {
+      const section = box.parentElement;
+      section.hidden = true; // until there is something to delete
+      const visits = await Journal.all();
+      if (!visits.length) return;
+      const words = (v) => ({ walk: about(v.walk).name, date: dateFmt(v.date) });
+      box.innerHTML = `<details class="forget"><summary>${t('forget')}</summary><p>${t('forgetHint')}</p><ul>${visits
+        .map((v) => `<li><span><b>${words(v).walk}</b> ${words(v).date}</span><button type="button" aria-label="${esc(t('forgetOne', words(v)))}">×</button></li>`)
+        .join('')}</ul></details>`;
+      section.hidden = false;
+      box.querySelectorAll('button').forEach((b, i) => {
+        b.onclick = async () => {
+          const v = visits[i];
+          if (!confirm(t('forgetAsk', words(v)))) return;
+          try {
+            await forget(v);
+          } catch {
+            sheet.close();
+            return App.toast(t('storageError'));
+          }
+          b.parentElement.remove();
+          section.hidden = !box.querySelector('li');
+          if (location.hash.endsWith(`/${v.id}`)) go('#/book'); // its own page was open: this closes the sheet too
+          else App.route();
+        };
+      });
+    },
+  });
+
   function visitRoute(render) {
     return {
       tab: 'book',

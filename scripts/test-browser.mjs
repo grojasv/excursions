@@ -427,6 +427,44 @@ await test('an old visit, an old backup and a visit of an unknown walk all stay'
   assert.equal(await page.evaluate(async () => (await Journal.all()).length), 2);
 });
 
+await test('a visit can be deleted from the footer (More); the others stay and the island goes back to pencil', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await hub(page);
+  const more = () => page.click('#foot .kit-more-btn');
+  const row = (name) => page.locator('.forget li', { hasText: name });
+  const ids = () => page.evaluate(async () => (await Journal.all()).map((v) => v.id));
+  await page.goto(`${URL_}#/book`);
+  await more();
+  await page.waitForSelector('.kit-more-backup .kit-bk-import');
+  assert.equal(await page.locator('.forget').count(), 0); // nothing to delete yet
+  await page.click('.kit-sheet-x');
+  await page.evaluate(async (old) => {
+    await Journal.put(old);
+    await Journal.put({ ...old, id: '1700000000001', walk: 'cura' });
+    await Journal.put({ ...old, id: '1700000000002', walk: 'cura', date: '2023-11-15' });
+    App.store.set('trail', { cura: { way: 'short', stop: 2 }, ufanes: { stop: 1 } });
+    App.store.set('colour', 'cura');
+  }, OLD);
+  await page.goto(`${URL_}#/visit/1700000000001`);
+  await page.waitForSelector('.earned');
+  await more();
+  await page.click('.forget summary');
+  assert.equal(await page.locator('.forget li').count(), 3);
+  page.once('dialog', (d) => d.dismiss());
+  await row('15 de').locator('button').click();
+  assert.equal((await ids()).length, 3); // asked, and the answer was no
+  page.on('dialog', (d) => d.accept());
+  await row('15 de').locator('button').click();
+  await page.waitForFunction(() => document.querySelectorAll('.forget li').length === 2); // the sheet stays open for the next one
+  assert.equal(await page.evaluate(() => App.store.get('trail').cura.way), 'short'); // it still has a page
+  await row('Cura').locator('button').click();
+  await page.waitForFunction(() => location.hash === '#/book' && !document.querySelector('.kit-sheet') && document.querySelectorAll('.entry').length === 1);
+  assert.deepEqual(await ids(), [OLD.id]);
+  assert.deepEqual(await page.evaluate(() => [App.store.get('trail'), App.store.get('colour')]), [{ ufanes: { stop: 1 } }, null]);
+  await page.goto(`${URL_}#/`);
+  await page.locator('.spot.done[data-place=ufanes]').waitFor();
+  assert.equal(await page.locator('.spot.done').count(), 1);
+});
+
 await test('two walks do not mix; another day asks before a new page', { motion: 'reduce' }, async (page) => {
   await page.route('**/data/cuber/*', (route) => route.fulfill({ path: join(ROOT, 'data/ufanes/dry.jpg') }));
   await hub(page);

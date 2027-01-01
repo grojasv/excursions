@@ -250,6 +250,12 @@ canvas { display: block; max-width: none; }
 .include-media input:checked { background: var(--brand); border-color: var(--brand); }
 .include-media input::before { content: ""; display: block; width: 20px; height: 20px; background: var(--muted); border-radius: 50%; margin: 3px; }
 .include-media input:checked::before { background: var(--on-brand); transform: translateX(20px); }
+.forget summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+.forget p { margin: 0 0 6px; }
+.forget ul { list-style: none; margin: 0; padding: 0; }
+.forget li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.forget li span { flex: 1; min-width: 0; } .forget b { display: block; }
+.forget li button { flex: none; width: 44px; height: 44px; border: 2px solid currentColor; border-radius: 50%; background: none; color: var(--rust); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 #choices summary { cursor: pointer; font-weight: 750; padding: 12px 0; }
 .media-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
 .media-options button { padding: 0; background: #fff; position: relative; overflow: hidden; border: 3px solid transparent; border-radius: 12px; aspect-ratio: 1; }

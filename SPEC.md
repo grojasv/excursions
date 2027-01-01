@@ -4,7 +4,7 @@ A family opens the app, sees Mallorca in pencil, taps a place and in five second
 
 ## Rules
 
-- **The island is the home screen.** A place is *to do* (pencil, its small drawing), *done* (in colour, its dated stamp) or *not ready yet* (three dots, "Aviat"). A visit is what makes a place done: nothing else can, and nothing takes the colour away but deleting the visits.
+- **The island is the home screen.** A place is *to do* (pencil, its small drawing), *done* (in colour, its dated stamp) or *not ready yet* (three dots, "Aviat"). A visit is what makes a place done: nothing else can, and nothing takes the colour away but deleting the visits (footer, More, “Delete walks”).
 - **The stamp is won at a stop of the walk**, not at the car park, and never depends on luck: dry springs count too. The six or so stops are optional.
 - **One visit, one dated page.** Claiming on the same day opens the page of that day. On another day the app asks first: a new page, or the old one.
 - **Places, times and distances are approximate**, and the app says so. Signs on the path win over the guide.
