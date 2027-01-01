@@ -32,13 +32,15 @@ Do them all and the whole island is in colour.
 |---|---|---|---|
 | Ses Fonts Ufanes | Campanet | 2.9 km, easy | Now and then, water bursts out of the forest floor |
 | Sa Roca | s’Albufera | 3.5 km, easy | Spying on birds from the hides |
-| Sa Punta de n’Amer | Sant Llorenç | 4 km, easy | A little castle that kept watch for pirates |
+| Sa Punta de n’Amer | Sant Llorenç | 2.6 or 4 km, easy | A little castle that kept watch for pirates |
 | Cala Mondragó | Santanyí | 3.3 km, easy | Two coves, a wood and clues to find |
 | Sa Dragonera | Andratx | 1.1 km, easy | The island where lizards are in charge (closed for works until 2027) |
 | La volta a Cúber | Escorca | 4.7 km, easy | A mirror of water among the highest mountains |
 | Es Trenc | Campos | 2.9 km, easy | Who broke es Trenc? The sand knows |
-| Vall de Bóquer | Pollença | 5.5 km, medium | A valley of goats and rocks that ends in the sea |
+| Vall de Bóquer | Pollença | 4 or 5.5 km, medium | A valley of goats and rocks that ends in the sea |
 | Es Salt des Freu | Orient | 3 km, medium | After rain, a waterfall that leaps 41 metres beside an old mill |
+| Santuari de Cura | Randa | 1 km, easy, or 5.3 km, medium | A giant, four golden columns and a wise man’s cave |
+| Santuari de Gràcia | Llucmajor | 4.3 km, easy, or 9.3 km, medium | Sixteen bends, a giant and a rock for a roof |
 
 **Places, times and distances are approximate.** The guides are written from official leaflets and local sources, and nobody has
 walked them for this app yet. Follow the signs, and check the source linked in each guide before you set out.

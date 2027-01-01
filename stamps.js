@@ -149,6 +149,33 @@ window.Motifs = {
       <circle cx="146" cy="168" r="3.5" fill="#fff8e4" stroke="none"/><circle cx="194" cy="166" r="3.5" fill="#fff8e4" stroke="none"/>
       <path d="M62 183q11-5 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0M94 193q11-5 22 0t22 0 22 0 22 0 22 0" fill="none" stroke-width="4"/>
     </g>`,
+
+    cura: `<g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M134 97V75l16-15 16 15v22z" stroke="none"/>
+      <path d="M150 58V44M144 49h12" fill="none" stroke-width="4"/>
+      <path d="M145 97V86a5 5 0 0 1 10 0v11z" fill="#fff8e4" stroke="none"/><circle cx="150" cy="73" r="3.5" fill="#fff8e4" stroke="none"/>
+      <path d="M166 82h34v15h-34zM113 86h21v11h-21z" stroke="none"/>
+      <path d="M174 89h4M188 89h4" stroke="#fff8e4" fill="none" stroke-width="4"/>
+      <path d="M92 97q-5-13 7-15 9-7 15 4 7 3 2 11z" stroke="none"/>
+      <path d="M56 142q12-8 17-22 4-16 20-20 57-7 114 0 16 4 20 20 5 14 17 22z" stroke="none"/>
+      <path d="M88 116l-9 13M109 110l-4 17M138 112l-3 12M164 110l5 16M192 112l8 15M214 120l7 10" stroke="#fff8e4" fill="none" stroke-width="3.5"/>
+      <path d="M66 149h168" fill="none" stroke-width="5"/>
+      <path d="M80 156h22M84 156v32M98 156v32M78 191h26M198 156h22M202 156v32M216 156v32M196 191h26" fill="none" stroke-width="5"/>
+      <path d="M91 161v24M209 161v5l-5 5 9 5-4 9" fill="none" stroke-width="3.5"/>
+      <path d="M119 156h22M123 156v9l6-5 4 7 4-5v-6M123 188v-9l5 4 4-6 5 6v5M117 191h26M159 156h22M163 156v6l5 6 4-7 5 5v-10M163 188v-6l5-5 4 7 5-4v8M157 191h26" fill="none" stroke-width="5"/>
+    </g>`,
+
+    gracia: `<g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 191v-82q2-34 30-46 30-12 66-10 40 1 58 15 12 11-2 19-30 3-56 12-26 10-32 34v58z" stroke="none"/>
+      <path d="M66 96q12-18 32-22M62 124q16-14 32-34M64 152q16-12 32-32M68 176q16-12 28-28M116 72q26-8 56-2M128 90q18-9 42-10" stroke="#fff8e4" fill="none" stroke-width="3.5"/>
+      <path d="M126 191v-51h80v51z" fill="#fff8e4" stroke-width="5"/>
+      <path d="M121 139h90" fill="none" stroke-width="7"/>
+      <path d="M135 191v-15a9 9 0 0 1 18 0v15zM157 191v-15a9 9 0 0 1 18 0v15zM179 191v-15a9 9 0 0 1 18 0v15z" stroke="none"/>
+      <path d="M143 153h4M164 153h4M185 153h4" fill="none" stroke-width="7"/>
+      <path d="M229 191q-11-4-10-20 1-22 10-36 9 14 10 36 1 16-10 20z" stroke="none"/>
+      <path d="M210 112q11-9 18 2 6-12 19-8-10 2-16 13-7-8-21-7z" stroke="none"/>
+      <path d="M50 192h194" fill="none" stroke-width="5"/>
+    </g>`,
   },
 
   small: {
@@ -195,5 +222,14 @@ window.Motifs = {
     freu: `<path d="M6 13h7v8h8v8"/>
       <path d="M13 9q6 0 6 8M21 17q7 0 7 12M21 21q3 0 3 8"/>
       <path d="M8 33q4-2 8 0t8 0 8 0"/>`,
+
+    cura: `<path d="M17 15v-4l3-3 3 3v4M20 8V5"/>
+      <path d="M6 24q4-2 5-6 1-3 4-3h10q3 0 4 3 1 4 5 6Z"/>
+      <path d="M10 27v6M17 27v2M17 32v1M23 27v1M23 31v2M30 27v6"/>
+      <path d="M7 34h26"/>`,
+
+    gracia: `<path d="M7 33V16q1-8 10-9h9q7 0 7 3 0 3-5 3-9 1-11 5-2 3-2 6"/>
+      <path d="M17 33v-9h14v9M15 24h18M22 33v-4a2 2 0 0 1 4 0v4"/>
+      <path d="M6 33h28M10 15l4-3M10 21l3-3"/>`,
   },
 };

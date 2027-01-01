@@ -1,0 +1,568 @@
+{
+  "id": "cura",
+  "name": "Santuari de Cura",
+  "town": "Randa",
+  "km": 5.3,
+  "minutes": "150–210",
+  "level": "medium",
+  "tagline": {
+    "es": "Un gigante, cuatro columnas de oro y la cueva de un sabio.",
+    "ca": "Un gegant, quatre columnes d’or i la cova d’un savi.",
+    "en": "A giant, four golden columns and a wise man’s cave."
+  },
+  "pin": [
+    39.52637,
+    2.91407
+  ],
+  "arrival": {
+    "es": "Aparcamiento de Randa, junto al huerto de Son Romeguera",
+    "ca": "Aparcament de Randa, vora l’hort de Son Romeguera",
+    "en": "Randa car park, by the Son Romeguera garden"
+  },
+  "entrance": "Carrer de sa Font, Randa",
+  "loop": {
+    "es": "Una vuelta de unos 5 km, con unos 300 metros de subida. Se sube por la cueva y se baja por Sant Honorat. La parte de antes de la cueva es empinada. En familia, con paradas, contad entre dos horas y media y tres y media. Mejor a partir de unos 6 años.",
+    "ca": "Una volta d’uns 5 km, amb uns 300 metres de pujada. Es puja per la cova i es baixa per Sant Honorat. La part d’abans de la cova és dreta. En família, amb aturades, comptau-hi entre dues hores i mitja i tres i mitja. Millor a partir d’uns 6 anys.",
+    "en": "A loop of about 5 km, with about 300 metres of climbing. You go up past the cave and come down by Sant Honorat. The part before the cave is steep. As a family, with stops, allow two and a half to three and a half hours. Best from about age 6."
+  },
+  "access": {
+    "es": "El aparcamiento de Randa es gratuito. Arriba, en Cura, hay bar y baños, pero el bar cierra en invierno (ahora, hasta el 26 de febrero de 2027). Preguntad antes el horario: 971 66 09 94.",
+    "ca": "L’aparcament de Randa és gratuït. Dalt de Cura hi ha bar i banys, però el bar tanca a l’hivern (ara, fins al 26 de febrer de 2027). Demanau abans l’horari: 971 66 09 94.",
+    "en": "The car park in Randa is free. Up at Cura there are a café and toilets, but the café closes in winter (at the moment, until 26 February 2027). Ask for the opening hours first: +34 971 66 09 94."
+  },
+  "warning": {
+    "es": "La subida tiene piedras sueltas: llevad buen calzado. Cerca de un kilómetro va por la carretera, con curvas, coches y muchas bicicletas: id en fila, por el lado. En Gràcia pueden caer piedras: si está cerrado, no entréis.",
+    "ca": "La pujada té pedres soltes: duis bon calçat. Devers un quilòmetre va per la carretera, amb revolts, cotxes i moltes bicicletes: anau en filera, pel costat. A Gràcia poden caure pedres: si està tancat, no hi entreu.",
+    "en": "The climb has loose stones, so wear good shoes. About a kilometre is along the road, with bends, cars and lots of bikes: walk in single file, at the side. At Gràcia stones can fall: if it is closed, don’t go in."
+  },
+  "season": {
+    "es": "Por el camino no hay agua: llevad un litro por persona, y merienda. En verano, salid temprano.",
+    "ca": "Pel camí no hi ha aigua: duis un litre per persona, i berenar. A l’estiu, sortiu de bon matí.",
+    "en": "There is no water on the way: bring a litre each, and a snack. In summer, start early."
+  },
+  "source": "https://www.santuaridecura.com/en/destination/",
+  "sourceName": "Santuari de Cura · Destination",
+  "sources": [
+    {
+      "url": "https://www.santuaridecura.com/en/destination/",
+      "for": "the 5 km route from Randa, signposted with paint or stone milestones; 543 m; views to Cabrera and Ibiza on clear days; Gràcia not open to the public"
+    },
+    {
+      "url": "https://www.santuaridecura.com/en/schedules/",
+      "for": "café and restaurant closed from 1 November 2026 to 26 February 2027; the phone (January 2027)"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Qanat_Randa.jpg",
+      "for": "the trough, at the mouth of the qanawat"
+    },
+    {
+      "url": "https://www.ultimahora.es/xaloc/viajar/2020/10/15/1203769/senderismo-mallorca-santuario-cura-por-cova-del-beat.html",
+      "for": "the loop turn by turn, by Tomàs Vibot (October 2020): carrer de sa Font, the dirt road after the two bends, the path with the sign “Cura”, the shortcuts with steps, the old path from Sant Honorat to the Gràcia entrance and the small gate there"
+    },
+    {
+      "url": "https://www.mallorcafuerkinder.de/kloster-randa-drei-kloester-und-eine-hoehle/",
+      "for": "with children from about 6; 3 to 4 hours for a 6.5 km version; the cave is locked and its key was lent at the restaurant; Gràcia partly closed because of falling stones"
+    },
+    {
+      "url": "https://adma.cat/ARXIUS/usr_245055867.pdf",
+      "for": "Randa, paisatge i misteri (Gabriel Janer Manila, Ajuntament d’Algaida, 2010), with Alcover’s tales: the giant, the four golden columns, the cave of es Tupa-tup, the riddle of the baskets; the fountain is a qanawat that fed a trough, the wash-house and a channel to Llucmajor; Arnau Desbrull, 1394"
+    },
+    {
+      "url": "https://ub.edu/llulldb/docs/Valriu-Llegendari.pdf",
+      "for": "the written bush beside the cave, in writing since 1612 (Caterina Valriu)"
+    },
+    {
+      "url": "https://www.mallorca.com/en/guide/sights/cova-del-beat-ramon-llull",
+      "for": "the cave: small, a few steps, a plaque and the kneeling figure; Llull here around 1274"
+    },
+    {
+      "url": "https://revistaplural.es/el-puig-de-randa-la-montana-de-los-tres-monasterios/",
+      "for": "the grammar school until 1826; the bonfires on the eve of Saint Catherine, answered from Montission in Porreres"
+    },
+    {
+      "url": "https://en.arabalears.cat/misc/after-55-years-in-gracia-we-only-ask-the-bishopric-for-dignified-departure_1_5733519.html",
+      "for": "Gràcia began in a cave in the 15th century"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.5230/2.9220",
+      "for": "coordinates, distances measured on its paths, the free car parks, the toilets"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the map, drawn from its data (ODbL)"
+    }
+  ],
+  "checked": null,
+  "cover": "church",
+  "stamp": "cave",
+  "claim": {
+    "es": "¡Ya estamos en la cueva!",
+    "ca": "Ja som a la cova!",
+    "en": "We’ve reached the cave!"
+  },
+  "prompt": {
+    "es": "¿Qué escribiríais en una hoja para que todos lo leyeran?",
+    "ca": "Què escriuríeu damunt una fulla perquè tothom ho llegís?",
+    "en": "What would you write on a leaf for everyone to read?"
+  },
+  "wayName": {
+    "es": "La vuelta entera",
+    "ca": "La volta sencera",
+    "en": "The whole loop"
+  },
+  "ways": [
+    {
+      "id": "short",
+      "name": {
+        "es": "De Cura a la cueva",
+        "ca": "De Cura a la cova",
+        "en": "From Cura to the cave"
+      },
+      "km": 1,
+      "minutes": "30–45",
+      "level": "easy",
+      "map": "map-short",
+      "tagline": {
+        "es": "Una escuela en lo alto y la cueva de un sabio.",
+        "ca": "Una escola dalt d’un puig i la cova d’un savi.",
+        "en": "A school on a mountain top and a wise man’s cave."
+      },
+      "pin": [
+        39.52745,
+        2.92683
+      ],
+      "arrival": {
+        "es": "Aparcamiento del Santuari de Cura",
+        "ca": "Aparcament del Santuari de Cura",
+        "en": "Santuari de Cura car park"
+      },
+      "entrance": {
+        "es": "Portal de Cura",
+        "ca": "Portal de Cura",
+        "en": "The gateway at Cura"
+      },
+      "loop": {
+        "es": "Subid en coche hasta Cura e id a pie hasta la cueva: medio kilómetro de bajada y medio de subida, a la vuelta. ¡El sello es el mismo!",
+        "ca": "Pujau amb cotxe fins a Cura i anau a peu fins a la cova: mig quilòmetre de baixada i mig de pujada, a la tornada. El segell és el mateix!",
+        "en": "Drive up to Cura and walk to the cave: half a kilometre down, and half a kilometre back up. You win the same stamp!"
+      },
+      "access": {
+        "es": "El aparcamiento de Cura es gratuito, y hay baños. El bar cierra en invierno (ahora, hasta el 26 de febrero de 2027). Preguntad antes el horario: 971 66 09 94.",
+        "ca": "L’aparcament de Cura és gratuït, i hi ha banys. El bar tanca a l’hivern (ara, fins al 26 de febrer de 2027). Demanau abans l’horari: 971 66 09 94.",
+        "en": "The car park at Cura is free, and there are toilets. The café closes in winter (at the moment, until 26 February 2027). Ask for the opening hours first: +34 971 66 09 94."
+      },
+      "warning": {
+        "es": "Hay un trozo corto de carretera, con coches y bicicletas: id en fila. Junto a la cueva hay escalones y piedras: dad la mano a los pequeños.",
+        "ca": "Hi ha un tros curt de carretera, amb cotxes i bicicletes: anau en filera. Vora la cova hi ha escalons i pedres: donau la mà als petits.",
+        "en": "There is a short stretch of road, with cars and bikes: walk in single file. Near the cave there are steps and stones: hold little ones by the hand."
+      },
+      "steps": [
+        [
+          "cura",
+          {
+            "es": "Cura, en lo más alto",
+            "ca": "Cura, a dalt de tot",
+            "en": "Cura, at the very top"
+          },
+          {
+            "es": "Dejad el coche en el aparcamiento y entrad por el portal. Buscad el mirador y, después, volved a salir.",
+            "ca": "Deixau el cotxe a l’aparcament i entrau pel portal. Cercau el mirador i, després, tornau a sortir.",
+            "en": "Leave the car in the car park and go in through the gateway. Find the viewpoint, then come back out."
+          }
+        ],
+        [
+          "hollow",
+          {
+            "es": "El camino de la cueva",
+            "ca": "El camí de la cova",
+            "en": "The path to the cave"
+          },
+          {
+            "es": "Salid de Cura por la carretera. Muy pronto, a la derecha, sale el camino de la cueva. Es ancho y va de bajada.",
+            "ca": "Sortiu de Cura per la carretera. Molt prest, a la dreta, surt el camí de la cova. És ample i fa baixada.",
+            "en": "Leave Cura along the road. Very soon, the path to the cave starts on the right. It is wide and goes downhill."
+          }
+        ],
+        [
+          "cave",
+          {
+            "es": "La cueva de Ramon Llull",
+            "ca": "La cova d’en Ramon Llull",
+            "en": "Ramon Llull’s cave"
+          },
+          {
+            "es": "Al final del camino está la cueva. ¡El sello es vuestro, aunque esté cerrada! Volved a Cura por el mismo camino.",
+            "ca": "Al final del camí hi ha la cova. El segell és vostre, encara que estigui tancada! Tornau a Cura pel mateix camí.",
+            "en": "The cave is at the end of the path. The stamp is yours, even if the cave is locked! Go back to Cura the same way."
+          }
+        ]
+      ],
+      "season": {
+        "es": "En la cueva hay escalones: mejor sin cochecito.",
+        "ca": "A la cova hi ha escalons: millor sense cotxet.",
+        "en": "There are steps at the cave, so leave the pushchair behind."
+      }
+    }
+  ],
+  "steps": [
+    [
+      "font",
+      {
+        "es": "La fuente de Randa",
+        "ca": "La font de Randa",
+        "en": "The Randa spring"
+      },
+      {
+        "es": "Id a la calle de sa Font. Allí están la fuente, los lavaderos y, un poco más arriba, una cruz de piedra. Allí, salid a la carretera.",
+        "ca": "Anau al carrer de sa Font. Hi ha la font, els rentadors i, un poc més amunt, una creu de pedra. Allà, sortiu a la carretera.",
+        "en": "Go to Carrer de sa Font. There you’ll find the spring, the old wash-house and, a little higher, a stone cross. From there, go out to the road."
+      }
+    ],
+    [
+      "giant",
+      {
+        "es": "El camino de tierra",
+        "ca": "El camí de terra",
+        "en": "The dirt track"
+      },
+      {
+        "es": "Subid por la carretera, en fila. Hay una curva muy cerrada a la izquierda y otra a la derecha. Allí mismo sale un camino de tierra: ¡es el vuestro!",
+        "ca": "Pujau per la carretera, en filera. Hi ha un revolt molt tancat a l’esquerra i un altre a la dreta. Allà mateix surt un camí de terra: és el vostre!",
+        "en": "Walk up the road, in single file. There is a very sharp bend to the left and another to the right. A dirt track starts right there: that’s yours!"
+      }
+    ],
+    [
+      "hollow",
+      {
+        "es": "La subida",
+        "ca": "La pujada",
+        "en": "The climb"
+      },
+      {
+        "es": "El camino gira a la izquierda bajo una cantera. Unos 20 metros más adelante, tomad el sendero con la placa «Cura» y montoncitos de piedras. Después sube fuerte: ¡haced paradas!",
+        "ca": "El camí gira a l’esquerra davall una pedrera. Uns 20 metres més envant, agafau el caminoi amb la placa «Cura» i piles de pedres. Després puja fort: feis aturades!",
+        "en": "The track bends left below a quarry. About 20 metres further on, take the little path with the sign “Cura” and small piles of stones. Then it gets steep: stop for breaks!"
+      }
+    ],
+    [
+      "cave",
+      {
+        "es": "La cueva de Ramon Llull",
+        "ca": "La cova d’en Ramon Llull",
+        "en": "Ramon Llull’s cave"
+      },
+      {
+        "es": "El sendero llega a un camino más ancho. Girad a la izquierda: allí está la cueva. ¡El sello es vuestro, aunque esté cerrada!",
+        "ca": "El caminoi arriba a un camí més ample. Girau a l’esquerra: allà teniu la cova. El segell és vostre, encara que estigui tancada!",
+        "en": "The little path reaches a wider one. Turn left, and there is the cave. The stamp is yours, even if the cave is locked!"
+      }
+    ],
+    [
+      "cura",
+      {
+        "es": "Cura, en lo más alto",
+        "ca": "Cura, a dalt de tot",
+        "en": "Cura, at the very top"
+      },
+      {
+        "es": "Desde la cueva, volved atrás y seguid el camino ancho hasta la carretera. Girad a la izquierda y ya estáis en Cura. ¡Buscad el mirador!",
+        "ca": "Des de la cova, tornau enrere i seguiu el camí ample fins a la carretera. Girau a l’esquerra i ja sou a Cura. Cercau el mirador!",
+        "en": "Go back from the cave and follow the wide path to the road. Turn left and you’re at Cura. Find the viewpoint!"
+      }
+    ],
+    [
+      "honorat",
+      {
+        "es": "Sant Honorat",
+        "ca": "Sant Honorat",
+        "en": "Sant Honorat"
+      },
+      {
+        "es": "Seguid la carretera hasta pasar las antenas. A la derecha sale el primero de tres atajos, con escalones. Entre uno y otro hay carretera: ¡cuidado con los coches! Después, tomad el camino de Sant Honorat.",
+        "ca": "Seguiu la carretera fins passades les antenes. A la dreta surt la primera de tres dreceres, amb escalons. Entre una i l’altra hi ha carretera: alerta als cotxes! Després, agafau el camí de Sant Honorat.",
+        "en": "Follow the road until you are past the antennas. The first of three shortcuts, with steps, starts on the right. Between them you are on the road, so watch for cars! Then take the lane to Sant Honorat."
+      }
+    ],
+    [
+      "gracia",
+      {
+        "es": "La entrada de Gràcia",
+        "ca": "L’entrada de Gràcia",
+        "en": "The way into Gràcia"
+      },
+      {
+        "es": "Bajad por el camino viejo, junto a una pared de piedra, hasta la curva de Gràcia. Pasad el portillo y, a la derecha, tomad el sendero que vuelve a Randa junto a la carretera. Abajo, seguid la carretera hasta el pueblo y el aparcamiento.",
+        "ca": "Baixau pel camí vell, vora una paret de pedra, fins al revolt de Gràcia. Passau el portell i, a la dreta, agafau el caminoi que torna a Randa vora la carretera. A baix, seguiu la carretera fins al poble i l’aparcament.",
+        "en": "Go down the old path, beside a stone wall, to the bend at Gràcia. Go through the small gate and, on the right, take the little path that runs beside the road back to Randa. At the bottom, follow the road to the village and the car park."
+      }
+    ]
+  ],
+  "images": {
+    "village": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "El pueblo de Randa, al pie de la montaña",
+        "ca": "El poble de Randa, al peu del puig",
+        "en": "Randa village, at the foot of the mountain"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Randa_(Mallorca).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "qanat": {
+      "credit": "Andreu Morell Pol",
+      "title": {
+        "es": "El abrevadero de la fuente de Randa",
+        "ca": "L’abeurador de la font de Randa",
+        "en": "The trough at the Randa spring"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Qanat_Randa.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "mountain": {
+      "credit": "GMA",
+      "title": {
+        "es": "La montaña de Randa, vista de lejos",
+        "ca": "El puig de Randa, vist de lluny",
+        "en": "Randa mountain, seen from far away"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Puigderanda00.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    "rock": {
+      "credit": "Graeme Churchard",
+      "title": {
+        "es": "La roca de Randa, rota en trocitos",
+        "ca": "La roca de Randa, rompuda a trossets",
+        "en": "Randa’s rock, broken into little pieces"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Jointed_turbidite_outcrop_at_Randa,_Mallorca.jpg",
+      "licence": "CC BY 2.0"
+    },
+    "llull": {
+      "credit": "rene boulay",
+      "title": {
+        "es": "Ramon Llull, en unos azulejos de Cura (detalle)",
+        "ca": "En Ramon Llull, en unes rajoles de Cura (detall)",
+        "en": "Ramon Llull on some tiles at Cura (detail)"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Majorque_Cura_Monastir_Faience_Ramon_Llull_-_panoramio.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "mata": {
+      "credit": "Enrique Cardillo",
+      "title": {
+        "es": "Un lentisco: hojas pequeñas y bolitas rojas",
+        "ca": "Una mata: fulles petites i bolletes vermelles",
+        "en": "A mastic bush: small leaves and little red berries"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Pistacea_lentiscus.jpg",
+      "licence": "CC BY 3.0"
+    },
+    "church": {
+      "credit": "rene boulay",
+      "title": {
+        "es": "La iglesia de Cura",
+        "ca": "L’església de Cura",
+        "en": "The church at Cura"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Majorque_Cura_Monastir_Chapelle_Notre_Dame_-_panoramio.jpg",
+      "licence": "CC BY-SA 3.0",
+      "focus": 35
+    },
+    "view": {
+      "credit": "Romtomtom",
+      "title": {
+        "es": "Media Mallorca, vista desde Cura",
+        "ca": "Mitja Mallorca, vista des de Cura",
+        "en": "Half of Mallorca, seen from Cura"
+      },
+      "source": "https://www.flickr.com/photos/84901326@N00/12541473634",
+      "licence": "CC BY 2.0"
+    },
+    "honorat": {
+      "credit": "Manfred Boelke",
+      "title": {
+        "es": "Sant Honorat y su árbol viejo",
+        "ca": "Sant Honorat i el seu arbre vell",
+        "en": "Sant Honorat and its old tree"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Randa_Honorat.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "sign": {
+      "credit": "Frank Vincentz",
+      "title": {
+        "es": "Un cartel en Sant Honorat: «Contempla y ama la naturaleza»",
+        "ca": "Un cartell a Sant Honorat: «Contempla i estima la natura»",
+        "en": "A sign at Sant Honorat: “Look at nature and love it”"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Algaida_-_Puig_de_Randa_-_Ermita_de_Sant_Honorat_02_ies.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "gracia": {
+      "credit": "Manfred Boelke",
+      "title": {
+        "es": "El santuario de Gràcia, bajo la roca",
+        "ca": "El santuari de Gràcia, davall la roca",
+        "en": "The Gràcia sanctuary, under the rock"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Randa_Gracia1.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la vuelta entera",
+        "ca": "Mapa aproximat de la volta sencera",
+        "en": "Approximate map of the whole loop"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
+    },
+    "map-short": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta corta",
+        "ca": "Mapa aproximat de la ruta curta",
+        "en": "Approximate map of the short route"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  "guide": {
+    "font": {
+      "photo": "village",
+      "title": {
+        "es": "El agua que hace tres trabajos",
+        "ca": "L’aigua que fa tres feines",
+        "en": "The water with three jobs"
+      },
+      "story": {
+        "es": "Esta fuente es un invento de los árabes para sacar agua de dentro de la montaña. Primero bebían los animales, después se lavaba la ropa y, al final, ¡el agua se iba por una acequia hasta Llucmajor!",
+        "ca": "Aquesta font és un invent dels àrabs per treure aigua de dins la muntanya. Primer hi bevien les bèsties, després s’hi rentava la roba i, al final, l’aigua partia per una síquia cap a Llucmajor!",
+        "en": "This spring is an Arab invention for bringing water out of the mountain. First the animals drank, then people washed their clothes, and last of all the water ran off down a channel to Llucmajor!"
+      },
+      "prompt": {
+        "es": "¿Cómo se lava la ropa sin lavadora? Haced el gesto todos juntos.",
+        "ca": "Com es renta la roba sense rentadora? Feis-ne el gest tots plegats.",
+        "en": "How do you wash clothes without a washing machine? Act it out together."
+      },
+      "extra": "qanat"
+    },
+    "giant": {
+      "photo": "mountain",
+      "title": {
+        "es": "El gigante de la cesta",
+        "ca": "El gegant de la senalla",
+        "en": "The giant with the basket"
+      },
+      "story": {
+        "es": "Cuentan que un gigante venía de Argel con un pie en cada barca y una cesta de tierra en la cabeza. Delante de Cabrera, las barcas se separaron. La cesta se cayó, ¡y la tierra hizo la montaña de Randa!",
+        "ca": "Conten que un gegant venia d’Alger amb un peu damunt cada barca i una senalla de terra damunt el cap. Davant Cabrera, les barques se varen separar. La senalla va tombar, i la terra va fer el puig de Randa!",
+        "en": "They say a giant was coming from Algiers with one foot on each of two boats and a basket of earth on his head. Near Cabrera the boats drifted apart. The basket fell, and the earth made Randa mountain!"
+      },
+      "prompt": {
+        "es": "Adivinanza: ¿cuántas cestas hacen falta para llevarse toda la montaña?",
+        "ca": "Endevinalla: quantes senalles fan falta per endur-se’n tot el puig?",
+        "en": "Riddle: how many baskets do you need to carry the whole mountain away?"
+      },
+      "answer": {
+        "es": "Solo una… ¡si cabe todo!",
+        "ca": "Només una… si hi cap tot!",
+        "en": "Just one… if it all fits in!"
+      }
+    },
+    "hollow": {
+      "photo": "rock",
+      "title": {
+        "es": "Cuatro columnas de oro",
+        "ca": "Quatre columnes d’or",
+        "en": "Four golden columns"
+      },
+      "story": {
+        "es": "Dicen que la montaña está hueca y que la aguantan cuatro columnas de oro. Tres ya están rotas, ¡y la cuarta está agrietada! Si también se rompe, la montaña y toda Mallorca se hundirán en el mar.",
+        "ca": "Diuen que el puig és buit i que l’aguanten quatre columnes d’or. Tres ja estan rompudes, i la quarta està cruixida! Si també es romp, el puig i tot Mallorca s’enfonsaran dins la mar.",
+        "en": "They say the mountain is hollow and stands on four golden columns. Three are already broken, and the fourth is cracked! If that one breaks too, the mountain and all of Mallorca will sink into the sea."
+      },
+      "prompt": {
+        "es": "Dad una patada en el suelo, todos a la vez. ¿Suena hueco?",
+        "ca": "Pegau una potada en terra, tots alhora. Sona buit?",
+        "en": "Stamp on the ground, all together. Does it sound hollow?"
+      }
+    },
+    "cave": {
+      "photo": "llull",
+      "extra": "mata",
+      "title": {
+        "es": "El arbusto escrito",
+        "ca": "La mata escrita",
+        "en": "The bush with writing on it"
+      },
+      "story": {
+        "es": "Hace más de 700 años, Ramon Llull, un gran sabio de Mallorca, subía a esta montaña a pensar. Cuentan que las hojas del lentisco de al lado de la cueva tenían letras. ¡En 1612 ya hablaban de él!",
+        "ca": "Fa més de 700 anys, en Ramon Llull, un gran savi de Mallorca, pujava a aquest puig a pensar. Conten que les fulles de la mata de devora la cova tenien lletres. L’any 1612 ja en parlaven!",
+        "en": "More than 700 years ago Ramon Llull, a great thinker from Mallorca, came up this mountain to think. They say the bush beside the cave had letters on its leaves. People were already talking about it in 1612!"
+      },
+      "prompt": {
+        "es": "Buscad un lentisco y mirad sus hojas sin arrancarlas. ¿Veis alguna letra?",
+        "ca": "Cercau una mata i mirau-ne les fulles sense arrencar-les. Hi veis cap lletra?",
+        "en": "Find a mastic bush and look at its leaves without picking them. Can you see any letters?"
+      }
+    },
+    "cura": {
+      "photo": "church",
+      "extra": "view",
+      "title": {
+        "es": "Una escuela en lo alto de una montaña",
+        "ca": "Una escola dalt d’un puig",
+        "en": "A school on top of a mountain"
+      },
+      "story": {
+        "es": "¡Estáis a 543 metros! Cada año, la víspera de Santa Catalina, aquí arriba encendían una hoguera, y desde Montission, en Porreres, contestaban con otra. Eran los estudiantes de la escuela de latín: hubo una hasta 1826.",
+        "ca": "Sou a 543 metres! Cada any, la vigília de Santa Caterina, aquí dalt encenien un foguer, i des de Montission, a Porreres, contestaven amb un altre. Eren els estudiants de l’escola de llatí: n’hi va haver una fins al 1826.",
+        "en": "You are 543 metres up! Every year, on the eve of Saint Catherine’s day, a bonfire was lit up here, and another one answered from Montission, in Porreres. It was the pupils of the Latin school, which was here until 1826."
+      },
+      "prompt": {
+        "es": "Mirad muy lejos. ¿Quién encuentra primero el mar? ¿Y una isla?",
+        "ca": "Mirau ben lluny. Qui troba primer la mar? I una illa?",
+        "en": "Look far away. Who can find the sea first? And an island?"
+      }
+    },
+    "honorat": {
+      "photo": "honorat",
+      "extra": "sign",
+      "title": {
+        "es": "Treinta años en la montaña",
+        "ca": "Trenta anys dalt del puig",
+        "en": "Thirty years on the mountain"
+      },
+      "story": {
+        "es": "Arnau Desbrull ya llevaba casi treinta años viviendo en esta montaña cuando, en 1394, pidió permiso para hacer una capilla. Eligió este borde, que mira al sur, porque no le da el viento del norte.",
+        "ca": "Arnau Desbrull ja feia quasi trenta anys que vivia en aquest puig quan, el 1394, va demanar permís per fer-hi una capella. Va triar aquesta vorera, que mira al sud, perquè no hi pega el vent del nord.",
+        "en": "Arnau Desbrull had already lived on this mountain for almost thirty years when, in 1394, he asked to build a chapel. He chose this edge, which faces south, because it is out of the north wind."
+      },
+      "prompt": {
+        "es": "Si vivierais treinta años aquí arriba, ¿qué echaríais más de menos?",
+        "ca": "Si visquéssiu trenta anys aquí dalt, què enyoraríeu més?",
+        "en": "If you lived up here for thirty years, what would you miss most?"
+      }
+    },
+    "gracia": {
+      "photo": "gracia",
+      "title": {
+        "es": "La cueva de es Tupa-tup",
+        "ca": "La cova d’es Tupa-tup",
+        "en": "The cave of es Tupa-tup"
+      },
+      "story": {
+        "es": "Entre Gràcia y Randa hay una cueva que se llama es Tupa-tup. Cuentan que, si tiraban una piedra, sonaba a hueco. ¡Por eso la gente decía que toda la montaña está hueca!",
+        "ca": "Entre Gràcia i Randa hi ha una cova que es diu es Tupa-tup. Conten que, si hi tiraven una pedra, feia renou de buit. Per això la gent deia que tot el puig és buit!",
+        "en": "Between Gràcia and Randa there is a cave called es Tupa-tup. They say that if you threw a stone in, it made a hollow sound. That is why people said the whole mountain is hollow!"
+      },
+      "prompt": {
+        "es": "¡Tupa-tup, tupa-tup! ¿Quién sabe hacer ese ruido con los pies hasta Randa?",
+        "ca": "Tupa-tup, tupa-tup! Qui sap fer aquest renou amb els peus fins a Randa?",
+        "en": "Tupa-tup, tupa-tup! Who can make that sound with their feet all the way to Randa?"
+      }
+    }
+  }
+}

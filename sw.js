@@ -6,14 +6,14 @@
 // SHELL lists every file the app needs offline (scripts/validate.mjs checks that each one exists).
 // The recorded voice clips are not in it: kit/speech.js keeps them in its own cache, `<repo>-speech`, across releases
 // (their file names never change meaning), so this worker leaves that cache and those requests alone.
-const CACHE = 'excursions-0.6.0';
+const CACHE = 'excursions-0.7.0';
 const PHOTOS = 'excursions-photos'; // the walks' photos: stored when a walk's page is opened (walks.js), kept across versions
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'stamps.js', 'walks.js', 'journal.js', 'island.js', 'mascot.js', 'sound.js', 'manifest.webmanifest', 'CHANGELOG.md', 'app.json',
   'kit/core.js', 'kit/turn.js', 'kit/i18n.js', 'kit/intro.js', 'kit/update.js', 'kit/install.js', 'kit/news.js', 'kit/footer.js', 'kit/backup.js', 'kit/season.js', 'kit/secrets.js', 'kit/speech.js', 'kit/sound.js', 'kit/share.js', 'kit/kit.css',
   'icons/icon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'data/island/pencil-day.webp', 'data/island/pencil-night.webp', 'data/island/island-day.webp', 'data/island/island-night.webp',
   'data/lines.json', 'data/news.json', 'speech/manifest.json',
-  'data/ufanes.json', 'data/sa-roca.json', 'data/punta-amer.json', 'data/mondrago.json', 'data/dragonera.json', 'data/cuber.json', 'data/es-trenc.json', 'data/boquer.json', 'data/freu.json'];
+  'data/ufanes.json', 'data/sa-roca.json', 'data/punta-amer.json', 'data/mondrago.json', 'data/dragonera.json', 'data/cuber.json', 'data/es-trenc.json', 'data/boquer.json', 'data/freu.json', 'data/cura.json', 'data/gracia.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -33,6 +33,9 @@ self.addEventListener('fetch', (e) => {
   if (request.method !== 'GET' || (url.origin !== location.origin && !fonts)) return;
   if (/\/speech\/\w+\/[^/]+$/.test(url.pathname)) return; // a voice clip: kit/speech.js caches it itself
   if (/\/data\/[\w-]+\/[\w-]+\.jpg$/.test(url.pathname)) return e.respondWith(photo(request));
+  // The link of one walk (w/<id>/<language>.html or w/<id>/<route>/<language>.html, for chats): a phone that has the app goes straight to the guide, offline too.
+  const sent = request.mode === 'navigate' && url.pathname.match(/\/w\/([\w-]+)(?:\/([\w-]+))?\/\w\w\.html$/);
+  if (sent) return e.respondWith(Response.redirect(`./#/walk/${[sent[1], sent[2]].filter(Boolean).join('/')}`));
   const network = fetch(request, fonts ? {} : { cache: 'no-cache' }).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
     return res;

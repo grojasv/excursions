@@ -2,6 +2,22 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.7.0] - 2027-01-01
+### Added
+- **Santuari de Cura** (Randa), the tenth walk (`data/cura.json`): a loop of 5.3 km from Randa by Ramon Llull's cave, Cura, Sant Honorat and the Gràcia entrance, after Tomàs Vibot's route and Alcover's tales (the giant, the four golden columns, es Tupa-tup). Eleven credited photos, two maps drawn from OpenStreetMap data and its own stamp, won at the cave.
+- **Choose your route**: a walk can have more than one (`ways` in its JSON), each with its distance, time, level and stops, and its own address (`#/walk/cura/short`). The stamp is the same. Cura has an easy one (1 km, from the top), Vall de Bóquer one to the pass (4 km) and Sa Punta de n'Amer one to the castle (2.6 km). The island's card shows the range.
+- **Share one walk**: a button at the top of its page. The link is a small page for each walk, route and language (`w/<id>/<language>.html`, `w/<id>/<route>/<language>.html`), so the chat shows its photo, name, distance, time and level, and a tap opens the guide, on the route that was shared. `npm run cards` makes them, and `npm test` says when one is old.
+- **Santuari de Gràcia** (Llucmajor), the eleventh walk (`data/gracia.json`): from the town by four old stone crosses and the sixteen bends of camí de ses Voltes, there and back (9.3 km), and an easy route from the car park at the top (4.3 km). Nine credited photos, two maps and its own stamp, won in front of the rock, also when the sanctuary is closed. The way down by s'Aresta is only dashed on the map: it is steep and nobody has tried it yet.
+- The app remembers the route and the stop each walk was last seen on: the island's card opens that route, and "Keep walking" goes on along it, and is gone once the walk is finished.
+- A route can have its own map, with its own numbers, and its own line under the title (`map`, `tagline`), and a tall photo can say which part to keep (`focus`).
+### Changed
+- "Arrival" on a walk's page is now "By car, to": it was read as the end of the walk.
+- On the pages of a walk the footer no longer has "Share the app": there, sharing sends the walk.
+- After the stamp's stop, the button that wins it says "We want our stamp!", not "We've reached the cave!".
+### Fixed
+- After the opening animation the island was blank for almost a second.
+- The phone's Back closes an open photo or map, and stays on the page.
+
 ## [0.6.0] - 2026-12-28
 ### Added
 - Share the app: a button in the top bar of the island, and in the footer of every other page (kit 1.9.0).

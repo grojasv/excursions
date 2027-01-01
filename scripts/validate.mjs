@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { checkIcons } from '../kit/tools/icons.mjs';
 import { langProblems } from '../kit/tools/langs.mjs';
 import { bubbleProblems } from '../kit/tools/bubble.mjs';
+import { cardProblems } from './cards.mjs';
 import { address } from '../kit/tools/app-json.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,7 +54,8 @@ function checkWalk(id) {
   const text = (o, what, max = 400) => { tri(o, `walk ${id} ${what}`); for (const l of LANGS) if (o?.[l]?.length > max) bad(`${what}.${l} is ${o[l].length} characters long, ${max} at most`); };
   const inMallorca = (p) => Array.isArray(p) && p.length === 2 && p[0] > 39.1 && p[0] < 40 && p[1] > 2.3 && p[1] < 3.5;
   if (w.id !== id) bad(`its id is ${w.id}`);
-  for (const k of ['name', 'town', 'arrival', 'entrance', 'sourceName']) if (typeof w[k] !== 'string' || !w[k].trim()) bad(`no ${k}`);
+  for (const k of ['name', 'town', 'sourceName']) if (typeof w[k] !== 'string' || !w[k].trim()) bad(`no ${k}`);
+  for (const k of ['arrival', 'entrance']) if (typeof w[k] === 'object') text(w[k], k, 90); else if (!w[k]?.trim()) bad(`no ${k}`); // a name, or a text
   if (w.name?.length > 24) bad(`the name goes round the stamp: 24 letters at most, it has ${w.name.length}`);
   if (!(w.km > 0)) bad('km must be a number');
   if (!/^\d+(–\d+)?$/.test(w.minutes || '')) bad(`minutes must look like "40–60", is ${w.minutes}`);
@@ -72,6 +74,23 @@ function checkWalk(id) {
   if (ids.length < 5 || ids.length > 7 || new Set(ids).size !== ids.length) bad(`5 to 7 different steps, it has ${ids.join()}`);
   if (ids.indexOf(w.stamp) < 1) bad(`the stamp must be won at a step after the first, is ${w.stamp}`);
   (w.steps || []).forEach(([x, title, how]) => { text(title, `step ${x} title`, 60); text(how, `step ${x}`); });
+  if (w.ways) text(w.wayName, 'wayName', 28);
+  for (const x of w.ways || []) {
+    const is = `way ${x.id}`, stops = (x.steps || []).map(([s]) => s);
+    if (!/^[a-z][\w-]*$/.test(x.id || '')) bad(`${is}: the id must be a short word`);
+    text(x.name, `${is} name`, 28); text(x.loop, `${is} loop`);
+    if (x.tagline) text(x.tagline, `${is} tagline`, 60);
+    if (x.map && !images[x.map]) bad(`${is}: no image ${x.map} for its map`);
+    for (const k of ['access', 'warning', 'season']) if (x[k]) text(x[k], `${is} ${k}`);
+    if (!(x.km > 0 && x.km < w.km)) bad(`${is}: km must be a number, smaller than the walk's own`);
+    if (!/^\d+–\d+$/.test(x.minutes || '')) bad(`${is}: minutes must look like "40–60"`);
+    if (!['easy', 'medium'].includes(x.level)) bad(`${is}: level must be easy or medium`);
+    if (x.pin && !inMallorca(x.pin)) bad(`${is}: pin must be [lat, lon] in Mallorca`);
+    if (stops.length < 3 || stops.some((s) => !ids.includes(s))) bad(`${is}: 3 or more of the walk's own stops, it has ${stops.join()}`);
+    if (stops.indexOf(w.stamp) < 1) bad(`${is}: it must pass by ${w.stamp}, where the stamp is won`);
+    for (const [s, title, how] of x.steps || []) { if (title) text(title, `${is} ${s} title`, 60); if (how) text(how, `${is} ${s}`); }
+  }
+  for (const m of cardProblems(id)) bad(m);
   if (Object.keys(w.guide || {}).sort().join() !== [...ids].sort().join()) bad('guide needs one entry for each step');
   for (const [x, g] of Object.entries(w.guide || {})) {
     text(g.title, `guide ${x} title`, 60); text(g.story, `guide ${x} story`, 260); text(g.prompt, `guide ${x} prompt`, 140);
@@ -83,11 +102,12 @@ function checkWalk(id) {
     const file = `data/${id}/${i}.jpg`;
     text(o.title, `image ${i}`, 90);
     if (!o.credit) bad(`image ${i}: no credit`);
+    if (o.focus != null && !(o.focus >= 0 && o.focus <= 100)) bad(`image ${i}: focus must be from 0 to 100`);
     if (o.licence && !/^https?:/.test(o.source || '')) bad(`image ${i}: a licence needs the source's address`);
     if (!existsSync(join(root, file))) { bad(`${file} is missing`); continue; }
     const b = readFileSync(join(root, file)), size = jpegSize(b);
     if (!size) bad(`${file} is not a JPEG`);
-    else if (Math.max(...size) > (i === 'map' ? 1800 : 1200)) bad(`${file} is ${size.join('×')}: 1200 px at most (a map, to zoom into, 1800)`);
+    else if (Math.max(...size) > (/^map/.test(i) ? 1800 : 1200)) bad(`${file} is ${size.join('×')}: 1200 px at most (a map, to zoom into, 1800)`);
     if (b.length > 270 * 1024) bad(`${file} is ${Math.round(b.length / 1024)} KB: too heavy (60 to 220 KB)`);
   }
   for (const f of existsSync(join(root, 'data', id)) ? readdirSync(join(root, 'data', id)) : []) if (!f.startsWith('.') && !images[f.replace(/\.jpg$/, '')]) bad(`data/${id}/${f} is not in images`);

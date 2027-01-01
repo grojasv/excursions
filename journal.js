@@ -54,7 +54,7 @@ window.Journal = (() => {
 // The scrapbook: winning a stamp, the list of visits, a visit's page, the drawing and the postcard.
 (() => {
   const { T, t, view, acts, routes, go, $, esc, mascot, dateFmt, store } = App;
-  const { about, guide, stamp, tr, back, link, button } = App.walks;
+  const { about, resume, stamp, tr, back, link, button } = App.walks;
   Object.assign(T, {
     book: tr('Cuaderno', 'Quadern', 'Scrapbook'),
     family: tr('Cuaderno familiar', 'Quadern familiar', 'Family scrapbook'),
@@ -202,10 +202,10 @@ window.Journal = (() => {
   }
   routes.visit = visitRoute((v, active) => {
     const w = about(v.walk),
-      after = guide(v.walk)?.steps.findIndex(([id]) => id === w.stamp) + 2; // the stop after the stamp's
+      onward = v.date === today() && resume(v.walk);
     view.innerHTML = `${back('book', t('family'))}<div class="page"><h1>${w.name}</h1>${dateFmt(v.date)}
       <div class="earned">${stamp(v.walk, v)}${mascot('cheer')}</div>
-      ${button('see', 'big')}${v.date === today() && w.steps?.[after - 1] ? link(`step/${v.walk}/${after}`, t('resume'), 'ghost') : ''}
+      ${button('see', 'big')}${onward ? link(onward, t('resume'), 'ghost') : ''}
       <div class="gallery">${v.media.map((m, i) => `<figure><img alt="${t(m.kind === 'art' ? 'draw' : 'photo')}" src="${m.src}"><button type="button" aria-label="${t('remove')}" data-remove="${i}">×</button></figure>`).join('')}</div>
       <div class="pair">${button('photo', 'ghost')}${button('draw', 'ghost')}</div><input hidden type="file" accept="image/*" id="file">
       ${button('postcard', 'ghost')}</div>`;

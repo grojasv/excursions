@@ -17,9 +17,9 @@
   "arrival": "Final del carrer del Castell, Cala Millor",
   "entrance": "Sa Punta de n’Amer, per Cala Nau",
   "loop": {
-    "es": "Ida y vuelta por el mismo camino, casi todo llano. Si solo vais hasta el castillo, son 2,6 km en total.",
-    "ca": "Anada i tornada pel mateix camí, quasi tot pla. Si només anau fins al castell, són 2,6 km en total.",
-    "en": "There and back the same way, almost all flat. If you only go as far as the castle, it is 2.6 km in total."
+    "es": "Ida y vuelta por el mismo camino, casi todo llano, hasta el talayot y las canteras.",
+    "ca": "Anada i tornada pel mateix camí, quasi tot pla, fins al talaiot i les pedreres.",
+    "en": "There and back the same way, almost all flat, as far as the talayot and the quarries."
   },
   "access": {
     "es": "Aparcad donde esté permitido, cerca del final de la calle del Castell. Cuando el castillo está abierto, la entrada es gratuita. El horario cambia mucho, pero el sello se gana desde fuera.",
@@ -416,5 +416,52 @@
         "en": "Walk for one minute without talking. How many birds can you hear?"
       }
     }
-  }
+  },
+  "wayName": {
+    "es": "Hasta las canteras",
+    "ca": "Fins a les pedreres",
+    "en": "To the quarries"
+  },
+  "ways": [
+    {
+      "id": "castell",
+      "name": {
+        "es": "Hasta el castillo",
+        "ca": "Fins al castell",
+        "en": "To the castle"
+      },
+      "km": 2.6,
+      "minutes": "50–70",
+      "level": "easy",
+      "loop": {
+        "es": "Ida y vuelta por el mismo camino, casi todo llano, hasta el castillo. ¡El sello es el mismo!",
+        "ca": "Anada i tornada pel mateix camí, quasi tot pla, fins al castell. El segell és el mateix!",
+        "en": "There and back the same way, almost all flat, as far as the castle. You win the same stamp!"
+      },
+      "steps": [
+        [
+          "start"
+        ],
+        [
+          "path"
+        ],
+        [
+          "castle"
+        ],
+        [
+          "lookout",
+          {
+            "es": "El puesto de los torreros",
+            "ca": "El lloc dels torrers",
+            "en": "The lookout’s place"
+          },
+          {
+            "es": "Quedaos un rato junto al castillo y mirad el mar, como hacían los torreros. Después, volved por el mismo camino.",
+            "ca": "Quedau-vos una estona devora el castell i mirau la mar, com feien els torrers. Després, tornau pel mateix camí.",
+            "en": "Stay by the castle for a while and watch the sea, just as the lookouts did. Then go back the same way."
+          }
+        ]
+      ]
+    }
+  ]
 }

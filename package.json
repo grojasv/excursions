@@ -7,6 +7,7 @@
     "start": "node scripts/serve.mjs 8786",
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/og.mjs",
+    "cards": "node scripts/cards.mjs",
     "shots": "node scripts/shots.mjs",
     "speech": "node kit/tools/speech.mjs"
   },

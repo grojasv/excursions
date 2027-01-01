@@ -10,6 +10,8 @@ A family opens the app, sees Mallorca in pencil, taps a place and in five second
 - **Places, times and distances are approximate**, and the app says so. Signs on the path win over the guide.
 - **Offline**: the app, the island and every guide's text are stored at install. A walk's photos are stored when its page is opened, and only then does it say so. Google Maps and the sources need internet.
 - **Phones are upright only**; the smallest is 360×640. The way on is always in sight.
+- **A walk can have several routes**, chosen on its page: each says its distance, time and level before you start. The stamp is the same on all of them. The app remembers the route and the stop each walk was last seen on, for the island’s card and “Keep walking”; an address always wins.
+- **Sharing a walk takes one tap.** The group sees its photo and its facts in the chat, and the link opens the guide with nothing to install.
 - Photos and drawings stay on the phone. A backup is the only way to move them.
 
 ## How to add a walk
@@ -18,7 +20,8 @@ A family opens the app, sees Mallorca in pencil, taps a place and in five second
 2. `stamps.js`: a big drawing for the stamp and a small one for the island. Without them a plain one is used.
 3. `walks.js`: add `{ id: '<id>' }` to `LIST`. For a place that is not written yet: `{ id, soon: { name, town, at: [lat, lon] } }`, with no JSON. When it is, delete `soon`.
 4. `sw.js`: add `data/<id>.json` to `SHELL` (not the photos).
-5. `node scripts/validate.mjs` says what is missing. Look at `?done=<id>` at 360×640: if the stamp sits badly on the picture, give the JSON an `at`.
+5. `npm run cards` makes its page for chats in `w/<id>/` (again after changing its name, facts, tagline or cover).
+6. `node scripts/validate.mjs` says what is missing. Look at `?done=<id>` at 360×640: if the stamp sits badly on the picture, give the JSON an `at`.
 
 Every text is `{ es, ca, en }`. No invented facts: each one comes from a page listed in `sources`.
 
@@ -37,6 +40,7 @@ Every text is `{ es, ca, en }`. No invented facts: each one comes from a page li
 | `stamp`, `claim`, `prompt` | the step where the stamp is won; the button there; the question to draw |
 | `cover`, `images` | id of the main photo; `{ id: { title, credit, licence?, source? } }` for `data/<id>/<id of the photo>.jpg`. `map` is the optional trail map |
 | `guide` | for each step `{ photo, extra?, title, story, prompt }`: one surprising true thing in about 220 characters, and something to look for, listen to or count. `answer` (optional, `{ es, ca, en }`, 90 characters at most) when the question is a riddle |
+| `wayName`, `ways` | optional, for a walk with more than one route. The walk itself is the longest, and `wayName` its name on the page. Each of `ways` is `{ id, name, km, minutes, level, loop, steps }`, and `pin`, `arrival`, `entrance`, `access`, `warning` or `season`, `tagline` or `map` (the id of its own map in `images`) when they are different. Its `steps` are 3 or more of the walk’s own, in the order they are walked, `[id]` or `[id, title, instruction]` with new words, and it passes by the stamp’s. The `id` is for ever: shared links use it |
 | `water` | optional, `{ dry, rain }`: two cross-sections to compare at the stamp's stop |
 
 Photos: 6 to 11, JPEG, 1200 px on the long side at most (a map 1800), 60 to 220 KB. Free licences only, or with permission, always with author, licence and source. Nobody recognisable in them.

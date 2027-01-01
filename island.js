@@ -3,7 +3,7 @@
 //   ?done=ufanes,cuber   shows those places as done, instead of the saved visits    ?colour=cuber   plays the colour moment of one
 (() => {
   const { T, t, view, acts, routes, $, esc, store, calm } = App;
-  const { LIST, guide, about, km, time, stamp, smallMotif, imagePath, tr, link } = App.walks;
+  const { LIST, guide, about, facts, stamp, smallMotif, imagePath, tr, link } = App.walks;
   Object.assign(T, {
     go: tr('¡Vamos!', 'Hi anam!', 'Let’s go!'),
     seePage: tr('Ver la página del cuaderno', 'Veure la pàgina del quadern', 'See the scrapbook page'),
@@ -159,12 +159,12 @@
     const w = about(id),
       ready = guide(id),
       page = visit?.id ? `visit/${visit.id}` : 'book';
-    const facts = !ready ? w.town : visit ? `${w.town} · ${t('been', { date: longDate(visit.date) })}` : [w.town, km(w), time(w), t(w.level)].join(' · ');
+    const line = !ready ? w.town : visit ? `${w.town} · ${t('been', { date: longDate(visit.date) })}` : `${w.town} · ${facts(w)}`;
     return `<div class="card-body">
       <div class="cover">${ready ? `<img src="${imagePath(w, w.cover)}" alt="" onerror="this.remove()">` : '<i></i><i></i><i></i>'}${visit ? stamp(id, visit) : ''}</div>
-      <div class="card-text"><h1>${w.name}</h1><p class="facts">${facts}</p>
-      <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/walk/${id}">${t('seeGuide')} ›</a>` : w.closed ? `<span class="closed">${t(w.closed)}</span>` : t(w.tagline)}</p></div></div>
-      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(`walk/${id}`, t(w.closed ? 'seeGuide' : 'go'), w.closed ? 'ghost' : '')}`;
+      <div class="card-text"><h1>${w.name}</h1><p class="facts">${line}</p>
+      <p class="tagline">${!ready ? t('soonLine') : visit ? `<a class="quiet kit-tap" href="#/${App.walks.page(id)}">${t('seeGuide')} ›</a>` : w.closed ? `<span class="closed">${t(w.closed)}</span>` : t(w.tagline)}</p></div></div>
+      ${!ready ? `<span class="btn off">${t('soon')}</span>` : visit ? link(page, t('seePage'), 'ghost') : link(App.walks.page(id), t(w.closed ? 'seeGuide' : 'go'), w.closed ? 'ghost' : '')}`;
   }
 
   // ---------- the screen ----------
@@ -179,7 +179,7 @@
     if (LIST.some((w) => w.id === last)) return last;
     const ready = LIST.map((w) => guide(w.id)).filter(Boolean),
       todo = ready.filter((w) => !done[w.id]);
-    const worth = (w) => (w.closed ? 2 : 0) + (w.level === 'easy' ? 0 : 1);
+    const worth = (w) => (w.closed ? 2 : 0) + ([w, ...(w.ways || [])].some((x) => x.level === 'easy') ? 0 : 1);
     return (todo.length ? todo : ready).sort((a, b) => worth(a) - worth(b))[0].id;
   }
   function choose(id, { quiet = false } = {}) {

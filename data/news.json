@@ -1,5 +1,27 @@
 [
   {
+    "id": 7,
+    "version": "0.7.0",
+    "date": "2027-01-01",
+    "emoji": "💌",
+    "text": {
+      "es": "¡Ahora podéis enviar una excursión al grupo! Abridla y tocad «Compartir»: verán la foto, los kilómetros y el tiempo.",
+      "ca": "Ara podeu enviar una excursió al grup! Obriu-la i tocau «Comparteix»: veuran la foto, els quilòmetres i el temps.",
+      "en": "Now you can send a walk to your group! Open it and tap “Share”: they’ll see the photo, the distance and the time."
+    }
+  },
+  {
+    "id": 6,
+    "version": "0.7.0",
+    "date": "2027-01-01",
+    "emoji": "⛰️",
+    "text": {
+      "es": "¡Dos excursiones nuevas en la montaña de Randa! Santuari de Cura y Santuari de Gràcia, con gigantes y cuevas. En cada una podéis elegir la ruta larga o la corta.",
+      "ca": "Dues excursions noves al puig de Randa! Santuari de Cura i Santuari de Gràcia, amb gegants i coves. A cada una podeu triar la ruta llarga o la curta.",
+      "en": "Two new walks on Randa mountain! Santuari de Cura and Santuari de Gràcia, with giants and caves. On each one you can choose the long route or the short one."
+    }
+  },
+  {
     "id": 5,
     "version": "0.5.0",
     "date": "2026-12-28",

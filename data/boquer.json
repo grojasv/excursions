@@ -17,9 +17,9 @@
   "arrival": "Avinguda de Bocchoris, Port de Pollença",
   "entrance": "Camí de Bóquer",
   "loop": {
-    "es": "Ida y vuelta por el mismo camino. Podéis dar media vuelta en el coll des Moro: son unos 4 km en total y entre hora y media y dos horas. Ya habréis visto el mar, tendréis el sello y os ahorraréis la parte más empinada.",
-    "ca": "Anada i tornada pel mateix camí. Podeu fer mitja volta al coll des Moro: són uns 4 km en total i una hora i mitja o dues. Ja haureu vist la mar, tendreu el segell i vos estalviareu la part més dreta.",
-    "en": "There and back the same way. You can turn round at Coll des Moro: about 4 km in all, an hour and a half to two hours. By then you will have seen the sea, earned the stamp and skipped the steepest part."
+    "es": "Ida y vuelta por el mismo camino, hasta el mar. La bajada a la cala es la parte más empinada, y luego hay que volver a subir.",
+    "ca": "Anada i tornada pel mateix camí, fins a la mar. La baixada a la cala és la part més dreta, i després s’ha de tornar a pujar.",
+    "en": "There and back the same way, all the way to the sea. The way down to the cove is the steepest part, and then you have to climb back up."
   },
   "access": {
     "es": "Aparcad junto a la avenida de Bocchoris y buscad el letrero de madera «Camí de Bóquer». El paso por la finca puede cambiar: preguntad antes en la oficina de turismo, 971 86 54 67.",
@@ -412,5 +412,48 @@
         "en": "Look to the left. Who can find the Ull de Bou, a hole that goes right through the mountain?"
       }
     }
-  }
+  },
+  "wayName": {
+    "es": "Hasta la cala",
+    "ca": "Fins a la cala",
+    "en": "To the cove"
+  },
+  "ways": [
+    {
+      "id": "coll",
+      "name": {
+        "es": "Hasta el collado",
+        "ca": "Fins al coll",
+        "en": "To the pass"
+      },
+      "km": 4,
+      "minutes": "90–120",
+      "level": "medium",
+      "loop": {
+        "es": "Ida y vuelta por el mismo camino, hasta el coll des Moro. Habréis visto el mar, tendréis el sello y os ahorraréis la parte más empinada.",
+        "ca": "Anada i tornada pel mateix camí, fins al coll des Moro. Haureu vist la mar, tendreu el segell i vos estalviareu la part més dreta.",
+        "en": "There and back the same way, as far as Coll des Moro. You’ll have seen the sea and earned the stamp, and you’ll skip the steepest part."
+      },
+      "steps": [
+        [
+          "start"
+        ],
+        [
+          "houses"
+        ],
+        [
+          "door"
+        ],
+        [
+          "town"
+        ],
+        [
+          "valley"
+        ],
+        [
+          "pass"
+        ]
+      ]
+    }
+  ]
 }

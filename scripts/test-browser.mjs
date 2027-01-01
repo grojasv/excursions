@@ -461,7 +461,9 @@ await test('the colour moment: seen once, saved before it starts, and it ends in
   await page.click('[data-act=see]');
   await page.waitForSelector('.isle.playing');
   assert.equal(await page.locator('.spot.done .rim').count(), 0, 'first the island as it was');
-  assert.equal(await stored(page, 'colour'), null, 'a reload from here on shows it finished');
+  // Saved as soon as the pictures are ready, some 20 ms after .playing: a reload from here on shows it finished.
+  await page.waitForFunction((k) => localStorage.getItem(k) === 'null', `${STORE}.colour`, { timeout: 1000 });
+  assert.equal(await page.locator('.isle.playing').count(), 1, 'and the colour is still spreading');
   await page.waitForSelector('.isle:not(.playing)', { timeout: 9000 });
   assert.equal(await page.locator('.spot.done .rim').count(), 1);
   assert.ok(await page.evaluate(() => [...document.querySelectorAll('.wash')].every((c) => getComputedStyle(c).opacity === '1')));
@@ -483,6 +485,99 @@ await test('the app can be shared from the island (top bar) and from the footer 
   await page.click('.foot .kit-share-app');
   assert.equal(await page.locator('#shareBtn').isVisible(), false, 'one at a time');
   assert.deepEqual(await page.evaluate(() => window.sent), [URL_, URL_], 'the front page, never the screen');
+});
+await test('a walk can be shared: its own link, words and page for chats, on the route that is chosen', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await page.addInitScript(() => { window.sent = []; navigator.share = async (o) => { window.sent.push(o); }; });
+  await hub(page);
+  await page.goto(`${URL_}#/walk/freu`);
+  await page.click('[data-act=send]');
+  assert.equal(await page.locator('.foot .kit-share-app').isVisible(), false, 'here "share" is always the walk');
+  await page.goto(`${URL_}#/walk/cura`);
+  await page.click('[data-act=send]');
+  await page.click('.ways [data-way=short]');
+  await page.click('[data-act=send]');
+  await page.click('.ways [data-way=""]');
+  await page.click('[data-act=send]');
+  const sent = await page.evaluate(() => window.sent);
+  assert.deepEqual(sent.map((s) => s.url), [`${URL_}w/freu/es.html`, `${URL_}w/cura/es.html`, `${URL_}w/cura/short/es.html`, `${URL_}w/cura/es.html`]);
+  assert.match(sent[0].text, /Es Salt des Freu, Orient\. 3 km · .* · Media\./);
+  assert.match(sent[1].text, /1 km · 30–45 min · Fácil\n.*5,3 km · 2,5–3,5 h · Media\n/);
+  assert.match(sent[2].text, /\(De Cura a la cueva\)\. 1 km · 30–45 min · Fácil\.\n📍 Aparcamiento/);
+  assert.match(sent[3].text, /\(La vuelta entera\)\. 5,3 km/, 'the route they tapped, and only that one');
+  assert.doesNotMatch(sent[2].text + sent[3].text, /•/);
+  await page.goto(sent[0].url);
+  await page.waitForURL(`${URL_}#/walk/freu`);
+  await page.goto(sent[2].url);
+  await page.waitForURL(`${URL_}#/walk/cura/short`);
+  await page.waitForSelector('.ways [data-way=short][aria-pressed=true]');
+});
+await test('the phone that has the app opens a shared walk offline', { sw: true }, async (page, ctx) => {
+  await hub(page);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 8000 });
+  await page.goto(`${URL_}#/walk/cura`); // its photos are stored now
+  await page.waitForFunction(() => document.getElementById('offline')?.textContent.startsWith('✓'), null, { timeout: 9000 });
+  await ctx.setOffline(true);
+  await page.goto(`${URL_}w/cura/short/ca.html`);
+  await page.waitForSelector('.ways [data-way=short][aria-pressed=true]');
+  await ctx.setOffline(false);
+});
+await test('choosing a route changes its stops, its start and its length; the stamp is the same', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await hub(page);
+  await page.goto(`${URL_}#/walk/cura`);
+  await page.waitForSelector('.stops');
+  assert.equal(await page.locator('.stops li').count(), 7);
+  const there = () => page.getAttribute('.bar a[href*="google"]', 'href');
+  const far = await there();
+  await page.click('.ways [data-way=short]');
+  assert.equal(await page.locator('.stops li').count(), 3);
+  assert.notEqual(await there(), far, 'it starts somewhere else');
+  await page.click('.bar a[href="#/step/cura/short/1"]');
+  await page.click('.bar a[href="#/step/cura/short/2"]');
+  await page.click('.bar a[href="#/step/cura/short/3"]');
+  await page.click('.bar [data-act=claim]');
+  await page.waitForSelector('.earned .stamp');
+  await page.goto(`${URL_}#/step/cura/short/3`);
+  await page.locator('.bar .btn[href^="#/visit/"]').waitFor();
+  await page.click('.where .back');
+  await page.waitForSelector('.ways [data-way=short][aria-pressed=true]');
+  await page.goto(`${URL_}#/walk/cura/not-a-route`);
+  await page.waitForSelector('.ways [data-way=""][aria-pressed=true]');
+});
+await test('the app remembers the route: the card opens it, and "Keep walking" goes on along it', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await hub(page);
+  const visit = async (hash) => {
+    await page.goto(`${URL_}#/step/${hash}`);
+    await page.click('.bar [data-act=claim]');
+    await page.waitForSelector('.earned .stamp');
+  };
+  const onward = page.locator('.page > a.btn.ghost[href^="#/step/"]');
+  await visit('cura/short/3');
+  assert.equal(await onward.count(), 0, 'the short route ends at the stamp');
+  await page.goto(`${URL_}#/`);
+  await page.click('[data-place=cura]');
+  await page.locator('.place-card a[href="#/walk/cura/short"]').waitFor();
+  await visit('punta-amer/castell/3');
+  assert.equal(await onward.getAttribute('href'), '#/step/punta-amer/castell/4');
+  await onward.click();
+  await page.click('.bar a[href^="#/visit/"]');
+  await page.waitForSelector('.earned .stamp');
+  assert.equal(await onward.count(), 0, 'finished: nothing to go on with');
+  await visit('freu/' + (await page.evaluate(() => App.walks.guide('freu').steps.findIndex(([x]) => x === App.walks.guide('freu').stamp) + 1)));
+  assert.equal(await onward.count(), 1, 'a walk with one route goes on as before');
+});
+await test('Back closes an open photo and stays on the page, and so does its cross', { width: 360, height: 640, motion: 'reduce' }, async (page) => {
+  await hub(page);
+  await page.goto(`${URL_}#/walk/cura/short`);
+  for (const close of [() => page.goBack(), () => page.click('.viewer .dismiss'), () => page.keyboard.press('Escape')]) {
+    await page.click('.field-photo .open-image');
+    await page.locator('.viewer[open]').waitFor();
+    await close();
+    await page.locator('.viewer').waitFor({ state: 'detached' });
+    assert.match(page.url(), /#\/walk\/cura\/short$/);
+    await page.waitForFunction(() => !history.state?.photo);
+  }
+  await page.goBack();
+  await page.waitForFunction(() => !/walk/.test(location.hash));
 });
 await test('a phone on its side sees one screen, and is where it was when it stands again', { width: 360, height: 640, mobile: true }, async (page) => {
   await hub(page);
@@ -543,6 +638,8 @@ for (const [width, height, text = 100, dark = false] of [
     await page.click('[data-place=ufanes]');
     await page.click('.place-card .btn');
     await check('ol', '.bar .btn:last-child');
+    await page.goto(`${URL_}#/walk/cura/short`);
+    await check('.ways', '.bar .btn:last-child');
     await page.goto(`${URL_}#/step/ufanes/4`);
     await check('.dots', '.bar [data-act=claim]');
     await page.click('[data-act=claim]');

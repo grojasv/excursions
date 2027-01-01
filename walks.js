@@ -16,15 +16,22 @@
     { id: 'es-trenc' },
     { id: 'boquer' },
     { id: 'freu' },
+    { id: 'cura' },
+    { id: 'gracia' },
   ];
   for (const w of LIST) if (!w.soon) App.need(w.id, null);
 
   Object.assign(T, {
     easy: tr('Fácil', 'Fàcil', 'Easy'),
     medium: tr('Media', 'Mitjana', 'Medium'),
+    or: tr('{a} o {b}', '{a} o {b}', '{a} or {b}'),
+    pick: tr('Elegid la ruta', 'Triau la ruta', 'Choose your route'),
+    send: tr('Compartir', 'Comparteix', 'Share'),
+    invite: tr('¿Quién se apunta?', 'Qui s’hi apunta?', 'Who’s in?'),
     walks: tr('Excursiones', 'Excursions', 'Walks'),
     someWalk: tr('Excursión', 'Excursió', 'Walk'),
     lookGuide: tr('Mirad la guía', 'Mirau la guia', 'Look at the guide'),
+    late: tr('¡Queremos el sello!', 'Volem el segell!', 'We want our stamp!'),
     finish: tr('¡Hemos terminado!', 'Hem acabat!', 'We’ve finished!'),
     listen: tr('Escuchad la historia', 'Escoltau la història', 'Listen to the story'),
     answer: tr('Respuesta', 'Resposta', 'Answer'),
@@ -32,7 +39,7 @@
     maps: tr('Cómo llegar', 'Com arribar-hi', 'Get there'),
     steps: tr('Paradas', 'Aturades', 'Stops'),
     stop: tr('Parada {n} de {all}', 'Aturada {n} de {all}', 'Stop {n} of {all}'),
-    arrive: tr('Llegada', 'Arribada', 'Arrival'),
+    arrive: tr('En coche, hasta', 'Amb cotxe, fins a', 'By car, to'),
     start: tr('Inicio a pie', 'Inici a peu', 'Start on foot'),
     careful: tr('Atención', 'Alerta', 'Take care'),
     source: tr('Guía oficial', 'Guia oficial', 'Official guide'),
@@ -65,6 +72,7 @@
     draw: 'm3 21 5-1L21 7l-4-4L4 16ZM14 6l4 4',
     clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
     sound: 'M3 9v6h4l6 5V4L7 9ZM17 8q3 4 0 8M20 5q5 7 0 14',
+    send: 'M8.6 10.7l6.8-3.9M8.6 13.3l6.8 3.9M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 18.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     left: 'M20 12H4m7-7-7 7 7 7',
     right: 'M4 12h16m-7-7 7 7-7 7',
   };
@@ -92,9 +100,80 @@
   const km = (w) => `${w.km.toLocaleString(App.lang)} km`;
   const stats = (w) => `<div class="stats">${icon('walks')} ${km(w)} <i></i>${icon('clock')} ${time(w)} <i></i>${t(w.level)}</div>`;
 
+  // ---------- a walk with more than one route (`ways`) ----------
+  // The walk itself is the long one. A route says only what is different: its length, its stops, perhaps where it starts.
+  // `on(w, 'short')` is the same walk seen along that route, and `w.way` is then its id. The stamp is the same on all of them.
+  function on(w, id) {
+    const way = w.ways?.find((x) => x.id === id);
+    if (!way) return w;
+    const steps = way.steps.map(([step, title, how]) => {
+      const same = w.steps.find(([x]) => x === step);
+      return [step, title || same[1], how || same[2]];
+    });
+    return { ...w, ...way, steps, id: w.id, name: w.name, wayName: way.name, way: id };
+  }
+  const address = (w) => [w.id, w.way].filter(Boolean).join('/');
+  // The route each walk was last seen on, and the stop: the island's card and "Keep walking" go back there. An address always wins.
+  const trail = (id) => store.get('trail')?.[id] || {};
+  const follow = (w, stop = 0) => store.set('trail', { ...store.get('trail'), [w.id]: { way: w.way, stop } });
+  const chosen = (id) => on(guide(id) || { id }, trail(id).way);
+  // The stop that comes after the stamp, or the later one they have already reached; nothing after the last.
+  function resume(id) {
+    const w = chosen(id),
+      { stop = 0 } = trail(id),
+      next = Math.max(w.steps?.findIndex(([x]) => x === w.stamp) + 2, stop);
+    return w.steps?.[next - 1] && stop < w.steps.length ? `step/${address(w)}/${next}` : null;
+  }
+  const line = (w) => `${km(w)} · ${time(w)} · ${t(w.level)}`;
+  // Short first, with the name each has on the page. A walk seen along one route is only that one.
+  const routesIn = (w) => (w.way || !w.ways ? [w] : [...w.ways, { ...w, name: w.wayName }].sort((a, b) => a.km - b.km));
+  // For the island's card: "1 o 5,3 km · 0,5–3,5 h · Fàcil o mitjana".
+  function facts(w) {
+    const all = routesIn(w),
+      mins = all.flatMap((x) => x.minutes.split('–').map(Number)).sort((a, b) => a - b),
+      either = (list) => ((list = [...new Set(list)]).length > 1 ? t('or', { a: list[0], b: list.at(-1) }) : list[0]);
+    const levels = ['easy', 'medium'].filter((l) => all.some((x) => x.level === l)).map((l, i) => (i ? t(l).toLocaleLowerCase() : t(l)));
+    return [`${either(all.map((x) => x.km.toLocaleString(App.lang)))} km`, time({ minutes: all.length > 1 ? `${mins[0]}–${mins.at(-1)}` : w.minutes }), either(levels)].join(' · ');
+  }
+  const routesOf = (w) => `<section class="ways" role="group" aria-labelledby="pick"><h2 id="pick">${t('pick')}</h2>${routesIn(guide(w.id))
+    .map((x) => {
+      const id = x.wayName ? '' : x.id; // the long one is the walk itself
+      return `<button type="button" data-act="way" data-walk="${w.id}" data-way="${id}" aria-pressed="${id === (w.way || '')}"><strong>${t(x.name)}</strong><span>${km(x)} · ${time(x)}</span><em class="${x.level}">${t(x.level)}</em></button>`;
+    })
+    .join('')}</section>`;
+  // Another route: the same page, without moving it under the finger, and no extra step for Back.
+  let picked = ''; // the walk whose route they have tapped: then only that route is sent
+  acts.way = (el) => {
+    const { walk, way } = el.dataset,
+      y = scrollY;
+    picked = walk;
+    history.replaceState(null, '', `#/walk/${walk}${way ? `/${way}` : ''}`);
+    App.route();
+    scrollTo(0, y);
+    view.querySelector(`.ways [data-way="${way}"]`)?.focus({ preventScroll: true });
+  };
+
+  // ---------- send a walk to the group ----------
+  // The link is a small page of its own, w/<id>/<language>.html or w/<id>/<route>/<language>.html (scripts/cards.mjs makes them):
+  // chats read from it the walk's photo and facts, and it opens the guide. A route chosen here travels with it.
+  const card = (w) => ({ title: `${w.name} · ${w.town}`, text: `${w.way ? `${t(w.wayName)}: ` : ''}${routesIn(w).map(line).join(' / ')}. ${t(w.tagline)}` });
+  const words = (x) => (typeof x === 'string' ? x : t(x)); // a place: only its name, or a text in three languages
+  acts.send = (el) => {
+    const w = on(guide(el.dataset.walk), el.dataset.way),
+      routes = picked === w.id ? [w] : routesIn(w);
+    const which = routes.length > 1 ? `:\n${routes.map((x) => `• ${t(x.name)}: ${line(x)}`).join('\n')}\n` : `${w.ways ? ` (${t(w.wayName)})` : ''}. ${line(w)}.\n📍 ${words(w.arrival)}\n`;
+    Kit.shareApp({
+      name: w.name,
+      text: `${t('invite')} ${w.name}, ${w.town}${which}`,
+      url: Kit.url(`w/${address(w)}/${App.lang}.html`),
+    });
+  };
+
   // ---------- photos ----------
   const imagePath = (w, id) => `data/${w.id}/${id}.jpg`;
-  const picture = (w, id) => `<img loading="lazy" src="${imagePath(w, id)}" alt="${esc(t(w.images[id].title))}" onerror="this.remove()">`;
+  // A tall photo is cut to a low one: `focus` says which part to keep, from 0 (the top) to 100.
+  const focus = (w, id) => (w.images[id].focus != null ? ` style="object-position:50% ${w.images[id].focus}%"` : '');
+  const picture = (w, id) => `<img loading="lazy"${focus(w, id)} src="${imagePath(w, id)}" alt="${esc(t(w.images[id].title))}" onerror="this.remove()">`;
   const album = (w) => [...new Set(Object.values(w.guide).flatMap((g) => (g.extra ? [g.photo, g.extra] : [g.photo])))];
   const openImage = (w, id, body, cls = '') =>
     `<button type="button" class="open-image ${cls}" data-act="inspect" data-walk="${w.id}" data-image="${id}">${body}</button>`;
@@ -103,7 +182,7 @@
     ${openImage(w, id, `${picture(w, id)}<span>${label}</span>`)}
     <figcaption>${t(w.images[id].title)} · ${credit(w.images[id])}</figcaption></figure>`;
   const guideTools = (w) =>
-    `<div class="guide-tools">${w.images.map ? openImage(w, 'map', icon('walks') + t('trailMap')) : ''}${openImage(w, album(w)[0], `${icon('photo')}${t('album')} (${album(w).length})`)}</div>`;
+    `<div class="guide-tools">${w.images.map ? openImage(w, w.map || 'map', icon('walks') + t('trailMap')) : ''}${openImage(w, album(w)[0], `${icon('photo')}${t('album')} (${album(w).length})`)}</div>`;
   const outside = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text} ↗</a>`;
   const attribution = (w) => `<small class="attribution">${t('guideSource')} · ${outside(w.source, w.sourceName)}</small>`;
 
@@ -148,10 +227,18 @@
       };
     }
     dialog.querySelector('.dismiss').onclick = () => dialog.close();
-    dialog.onclose = () => dialog.remove();
+    // The phone's Back closes the photo and stays on the page: an open photo is one more entry of the history.
+    const away = () => dialog.close();
+    dialog.onclose = () => {
+      removeEventListener('popstate', away);
+      if (history.state?.photo) history.back();
+      dialog.remove();
+    };
     view.append(dialog);
     display();
     dialog.showModal();
+    history.pushState({ photo: true }, '');
+    addEventListener('popstate', away);
   };
 
   // ---------- a walk's photos stay on the phone once its page has been opened (sw.js keeps this cache across versions) ----------
@@ -178,8 +265,8 @@
   }
 
   // ---------- the walk's page ----------
-  const claimButton = (w, cls = '') =>
-    `<button type="button" class="btn ${cls}" data-act="claim" data-walk="${w.id}">${t(w.claim)}</button>`;
+  const claimButton = (w, cls = '', late = false) =>
+    `<button type="button" class="btn ${cls}" data-act="claim" data-walk="${w.id}">${late ? t('late') : t(w.claim)}</button>`;
   // Today's visit to a walk, once its stamp is won: the walk then ends with "We've finished!", not with the stamp again.
   const wonToday = async (id) => {
     const visits = await Journal.all().catch(() => []);
@@ -188,36 +275,38 @@
   // A phone number in a text can be tapped.
   const phones = (text) => text.replace(/(?:\+34 )?\d{3} \d{2} \d{2} \d{2}/g, (n) => `<a href="tel:${n.startsWith('+') ? '' : '+34'}${n.replace(/ /g, '')}">${n}</a>`);
   // A walk that is not ready, or that nobody knows, opens on the island.
-  function open(id) {
+  function open(id, way) {
     const w = guide(id);
     if (!w) {
       if (byId(id)) store.set('place', id);
       go('#/');
     }
-    return w;
+    return w && on(w, way);
   }
   routes.walk = {
     tab: 'home',
-    render(id = 'ufanes', active) {
-      const w = open(id);
+    render(arg = 'ufanes', active) {
+      const [id, way] = arg.split('/');
+      const w = open(id, way);
       if (!w) return;
+      if (trail(id).way !== w.way) follow(w);
       const fact = (key, text) => `<p><strong>${t(key)}</strong> · ${text}</p>`;
-      view.innerHTML = `${back('', t('walks'))}
+      view.innerHTML = `<div class="where">${back('', t('walks'))}<button type="button" class="send" data-act="send" data-walk="${w.id}" data-way="${w.way || ''}">${icon('send')}${t('send')}</button></div>
         <h1>${w.name}</h1>${place(w.town)}
         ${fieldPhoto(w, w.cover, `${icon('photo')} ${album(w).length} ${t('album').toLocaleLowerCase()}`)}
-        ${stats(w)}${w.closed ? `<p class="closed">${t(w.closed)}</p>` : ''}<p class="lead">${t(w.tagline)}</p>
-        <section class="paper"><p>${t(w.loop)}</p>${fact('arrive', w.arrival)}${fact('start', w.entrance)}<p>${phones(t(w.access))}</p>
+        ${w.ways ? routesOf(w) : stats(w)}${w.closed ? `<p class="closed">${t(w.closed)}</p>` : ''}<p class="lead">${t(w.tagline)}</p>
+        <section class="paper"><p>${t(w.loop)}</p>${fact('arrive', words(w.arrival))}${fact('start', words(w.entrance))}<p>${phones(t(w.access))}</p>
         ${w.season ? `<p>${t(w.season)}</p>` : ''}<p class="careful"><strong>${t('careful')}</strong> · ${t(w.warning)}</p></section>
         ${guideTools(w)}
         <h2>${t('steps')}</h2>
         <ol class="stops">${w.steps
           .map(
-            ([step, title], i) => `<li><a href="#/step/${w.id}/${i + 1}"><img class="stop-thumb" loading="lazy" alt="" src="${imagePath(w, w.guide[step].photo)}">
+            ([step, title], i) => `<li><a href="#/step/${address(w)}/${i + 1}"><img class="stop-thumb" loading="lazy" alt=""${focus(w, w.guide[step].photo)} src="${imagePath(w, w.guide[step].photo)}">
           <div>${t(title)}<small>${t(w.guide[step].title)}</small></div>${step === w.stamp ? stamp(w.id) : ''}<span>›</span></a></li>`,
           )
           .join('')}</ol>
         ${claimButton(w, 'ghost')}${attribution(w)}<p id="offline" role="status"></p>
-        <div class="bar"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('maps')}</a>${link(`step/${w.id}/1`, t(w.closed ? 'lookGuide' : 'begin'), w.closed ? 'ghost' : '')}</div>`;
+        <div class="bar"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('maps')}</a>${link(`step/${address(w)}/1`, t(w.closed ? 'lookGuide' : 'begin'), w.closed ? 'ghost' : '')}</div>`;
       keepPhotos(w, active);
     },
   };
@@ -256,22 +345,23 @@
   routes.step = {
     tab: 'home',
     async render(arg = '', active) {
-      const [, id = 'ufanes', n] = arg.match(/^(?:([\w-]+)\/)?(\d+)$/) || []; // #/step/4 is from when there was one walk
-      const w = open(id);
+      const [, id = 'ufanes', way, n] = arg.match(/^(?:([\w-]+)\/(?:([\w-]+)\/)?)?(\d+)$/) || []; // #/step/4 is from when there was one walk
+      const w = open(id, way);
       if (!w) return;
       const i = n - 1,
         last = w.steps.length - 1,
         s = w.steps[i];
-      if (!s) return go(`#/walk/${w.id}`);
+      if (!s) return go(`#/walk/${address(w)}`);
+      follow(w, +n);
       const won = await wonToday(w.id);
       if (!active()) return;
-      const arrow = (to, key) => `<a class="btn ghost arrow" href="#/step/${w.id}/${to + 1}" aria-label="${t(key)}">${icon(to < i ? 'left' : 'right')}</a>`;
+      const arrow = (to, key) => `<a class="btn ghost arrow" href="#/step/${address(w)}/${to + 1}" aria-label="${t(key)}">${icon(to < i ? 'left' : 'right')}</a>`;
       const atStamp = w.steps.findIndex(([x]) => x === w.stamp);
-      const main = won && i === last ? link(`visit/${won.id}`, t('finish')) : !won && (i === atStamp || i === last) ? claimButton(w) : link(`step/${w.id}/${i + 2}`, t('next') + icon('right'));
-      view.innerHTML = `<div class="where">${back(`walk/${w.id}`, w.name)}<span>${t('stop', { n: i + 1, all: last + 1 })}</span></div>
+      const main = won && i === last ? link(`visit/${won.id}`, t('finish')) : !won && (i === atStamp || i === last) ? claimButton(w, '', i > atStamp) : link(`step/${address(w)}/${i + 2}`, t('next') + icon('right'));
+      view.innerHTML = `<div class="where">${back(`walk/${address(w)}`, w.name)}<span>${t('stop', { n: i + 1, all: last + 1 })}</span></div>
         <div class="dots" aria-hidden="true">${w.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
         ${fieldPhoto(w, w.guide[s[0]].photo)}<h1>${t(s[1])}</h1><p class="instruction">${t(s[2])}</p>
-        ${discover(w, s[0])}${!won && i > atStamp && i < last ? claimButton(w, 'ghost') : ''}${guideTools(w)}
+        ${discover(w, s[0])}${!won && i > atStamp && i < last ? claimButton(w, 'ghost', true) : ''}${guideTools(w)}
         <small class="attribution">${t(w.warning)}</small>${attribution(w)}
         <div class="bar">${i ? arrow(i - 1, 'prev') : ''}${main}${!won && i === atStamp && i < last ? arrow(i + 1, 'next') : ''}</div>`;
     },
@@ -309,5 +399,5 @@
     </g></svg>`;
   }
 
-  App.walks = { LIST, guide, about, km, time, stamp, smallMotif, imagePath, tr, icon, back, link, button };
+  App.walks = { LIST, guide, on, about, resume, page: (id) => `walk/${address(chosen(id))}`, facts, card, stamp, smallMotif, imagePath, tr, icon, back, link, button };
 })();

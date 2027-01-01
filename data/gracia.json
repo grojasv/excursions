@@ -1,0 +1,537 @@
+{
+  "id": "gracia",
+  "name": "Santuari de Gràcia",
+  "town": "Llucmajor",
+  "km": 9.3,
+  "minutes": "180–270",
+  "level": "medium",
+  "tagline": {
+    "es": "Dieciséis curvas, un gigante y una roca que hace de techo.",
+    "ca": "Setze revolts, un gegant i una roca que fa de sostre.",
+    "en": "Sixteen bends, a giant and a rock for a roof."
+  },
+  "pin": [
+    39.49448,
+    2.89826
+  ],
+  "arrival": {
+    "es": "Carrer de Gràcia, Llucmajor, delante del instituto",
+    "ca": "Carrer de Gràcia, Llucmajor, davant l’institut",
+    "en": "Carrer de Gràcia, Llucmajor, by the secondary school"
+  },
+  "entrance": "Camí de Gràcia",
+  "loop": {
+    "es": "Ida y vuelta por el mismo camino: 9,3 km, con unos 260 metros de subida. Los primeros 2,5 km son llanos, por un camino asfaltado con poca sombra; después vienen las curvas. En familia, con paradas, contad entre tres horas y cuatro y media. Con niños pequeños, mejor la ruta corta. En el mapa hay, a rayitas, una bajada por s’Aresta: es empinada y aún no la hemos probado.",
+    "ca": "Anada i tornada pel mateix camí: 9,3 km, amb uns 260 metres de pujada. Els primers 2,5 km són plans, per un camí asfaltat amb poca ombra; després venen els revolts. En família, amb aturades, comptau-hi entre tres hores i quatre i mitja. Amb nins petits, millor la ruta curta. Al mapa hi ha, amb ratlletes, una baixada per s’Aresta: és dreta i encara no l’hem provada.",
+    "en": "There and back the same way: 9.3 km, with about 260 metres of climbing. The first 2.5 km are flat, on a tarmac lane with little shade; then come the bends. As a family, with stops, allow three to four and a half hours. With small children, choose the short route. The dashed line on the map is a way down by s’Aresta: it is steep, and we haven’t tried it yet."
+  },
+  "access": {
+    "es": "Delante del instituto hay aparcamiento público y gratuito (el de dentro es del centro). El santuario puede estar cerrado y no sabemos su horario: la excursión y el sello valen igual.",
+    "ca": "Davant l’institut hi ha aparcament públic i gratuït (el de dins és del centre). El santuari pot estar tancat i no en sabem l’horari: l’excursió i el segell valen igual.",
+    "en": "There is free public parking in front of the secondary school (the one inside is the school’s). The sanctuary may be closed, and we don’t know its opening hours: the walk and the stamp count all the same."
+  },
+  "warning": {
+    "es": "Por los caminos asfaltados pasan coches y bicicletas: id en fila. Cuando subís, los coches vienen por detrás. En Gràcia pueden caer piedras de la peña: no paséis ninguna valla ni barrera.",
+    "ca": "Pels camins asfaltats passen cotxes i bicicletes: anau en filera. Quan pujau, els cotxes venen de darrere. A Gràcia poden caure pedres de la penya: no passeu cap tanca ni cap barrera.",
+    "en": "Cars and bikes use the tarmac lanes, so walk in single file. On the way up, cars come from behind you. At Gràcia stones can fall from the cliff: don’t go past any fence or barrier."
+  },
+  "season": {
+    "es": "No hay agua segura por el camino: llevad un litro por persona, y merienda. En verano, salid temprano.",
+    "ca": "No hi ha aigua segura pel camí: duis un litre per persona, i berenar. A l’estiu, sortiu de bon matí.",
+    "en": "There is no reliable water on the way: bring a litre each, and a snack. In summer, start early."
+  },
+  "source": "https://visitllucmajor.org/ascenso-al-santuario-de-gracia-vistas-panoramicas-desde-randa/",
+  "sourceName": "Visit Llucmajor · Santuari de Gràcia",
+  "sources": [
+    {
+      "url": "https://visitllucmajor.org/ascenso-al-santuario-de-gracia-vistas-panoramicas-desde-randa/",
+      "for": "the way up from the secondary school by camí de Gràcia and camí de ses Voltes: 1 h 15 up, 2 h 20 there and back; the panel at the start of the climb; the little cave with the Virgin five minutes before the top; the views to Cabrera"
+    },
+    {
+      "url": "https://arabalears.cat/premium/esports/que-cami-Gracia-del-Sant_0_1526247451.html",
+      "for": "the same way, cross by cross: left at the stone cross, 16 bends in a row with shortcuts, the cross of es Blanquer (15th–16th century) with Jesus and the Virgin, the cross of 1910; crows, doves, crag martins and the peregrine falcon on the cliff; prayers in times of plague and drought"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Creu_de_ses_Dones",
+      "for": "the legend of the two women (26 July 1523), the little crosses scratched in the stone; the cross is documented in 1545"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Creu_des_Gegant",
+      "for": "the cross of 1772 at the junction, with its two names"
+    },
+    {
+      "url": "https://adma.cat/ARXIUS/usr_245055867.pdf",
+      "for": "the giant of Galdent who threw stones at the one from Cabrera and tripped: “sa sopegada des gegant” (Randa, paisatge i misteri, Gabriel Janer Manila, 2010)"
+    },
+    {
+      "url": "https://en.arabalears.cat/misc/six-centuries-of-grace-contemplate-him_130_5430084.html",
+      "for": "friar Antoni Caldés and his companions in the cave of s’Aresta, 15th century; the little spring; gunpowder to break the rock for the church; prayers for rain; open again in 2025 after the landslide"
+    },
+    {
+      "url": "https://ca.wikipedia.org/wiki/Santuari_de_Nostra_Senyora_de_Gr%C3%A0cia",
+      "for": "the church of 1819 under the Falconera cliff; the sundial"
+    },
+    {
+      "url": "https://en.arabalears.cat/misc/after-55-years-in-gracia-we-only-ask-the-bishopric-for-dignified-departure_1_5733519.html",
+      "for": "the caretakers had to leave by 26 June 2026: nobody confirms today’s opening hours"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+      "for": "the fastest animal in the world: over 300 km/h in a dive"
+    },
+    {
+      "url": "https://www.openstreetmap.org/#map=15/39.5070/2.9140",
+      "for": "coordinates, distances measured along the lanes, the car parks; ses Voltes is one-way uphill for cars; the path down to camí de s’Aresta, steep and with a fork (no written guide describes it)"
+    },
+    {
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "for": "aerial photo: the car park at Gràcia, no room for cars at the foot of the bends, the s’Aresta track"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "for": "the maps, drawn from its data (ODbL)"
+    }
+  ],
+  "checked": null,
+  "cover": "rock",
+  "stamp": "rock",
+  "claim": {
+    "es": "¡Ya estamos bajo la roca!",
+    "ca": "Ja som davall la roca!",
+    "en": "We’ve reached the rock!"
+  },
+  "prompt": {
+    "es": "Si vivierais en una cueva, ¿cómo sería la puerta?",
+    "ca": "Si visquéssiu dins una cova, com seria la porta?",
+    "en": "If you lived in a cave, what would your front door look like?"
+  },
+  "wayName": {
+    "es": "Desde Llucmajor",
+    "ca": "Des de Llucmajor",
+    "en": "From Llucmajor"
+  },
+  "ways": [
+    {
+      "id": "short",
+      "name": {
+        "es": "Las curvas, desde arriba",
+        "ca": "Les Voltes, des de dalt",
+        "en": "The bends, from the top"
+      },
+      "km": 4.3,
+      "minutes": "90–150",
+      "level": "easy",
+      "map": "map-short",
+      "tagline": {
+        "es": "Dieciséis curvas y una roca que hace de techo.",
+        "ca": "Setze revolts i una roca que fa de sostre.",
+        "en": "Sixteen bends and a rock for a roof."
+      },
+      "pin": [
+        39.51905,
+        2.927
+      ],
+      "arrival": {
+        "es": "Aparcamiento de Gràcia",
+        "ca": "Aparcament de Gràcia",
+        "en": "Gràcia car park"
+      },
+      "entrance": "Camí de ses Voltes",
+      "loop": {
+        "es": "Aparcad arriba, en Gràcia, bajad a pie por las dieciséis curvas y volved a subir: 4,3 km en total, con unos 190 metros de subida a la vuelta. ¡Guardad fuerzas! Podéis dar la vuelta cuando queráis.",
+        "ca": "Aparcau a dalt, a Gràcia, baixau a peu pels setze revolts i tornau a pujar: 4,3 km en total, amb uns 190 metres de pujada a la tornada. Guardau forces! Podeu girar cua quan vulgueu.",
+        "en": "Park at the top, at Gràcia, walk down the sixteen bends and climb back up: 4.3 km in all, with about 190 metres of climbing on the way back. Save your energy! You can turn back whenever you like."
+      },
+      "access": {
+        "es": "Se llega por la carretera de Randa a Cura (Ma-5018). Si el aparcamiento de Gràcia está cerrado, hay uno pequeño en el desvío de la carretera. El santuario puede estar cerrado; el sello vale igual.",
+        "ca": "S’hi va per la carretera de Randa a Cura (Ma-5018). Si l’aparcament de Gràcia és tancat, n’hi ha un de petit al trencall de la carretera. El santuari pot estar tancat; el segell val igual.",
+        "en": "Drive up the road from Randa to Cura (Ma-5018). If the car park at Gràcia is closed, there is a small one where you leave the road. The sanctuary may be closed, but the stamp counts all the same."
+      },
+      "steps": [
+        [
+          "creu",
+          null,
+          {
+            "es": "Desde el aparcamiento, volved atrás por el camino asfaltado y tomad el camí de ses Voltes, a la izquierda, de bajada. (Si venís del desvío de la carretera, está a la derecha.) Muy pronto encontraréis una cruz de piedra junto a la roca.",
+            "ca": "De l’aparcament, tornau enrere pel camí asfaltat i agafau el camí de ses Voltes, a l’esquerra, de baixada. (Si veniu del trencall de la carretera, és a la dreta.) Molt prest trobareu una creu de pedra vora la roca.",
+            "en": "From the car park, go back along the tarmac lane and take camí de ses Voltes, on the left, downhill. (Coming from the main road, it is on the right.) Very soon you’ll find a stone cross beside the rock."
+          }
+        ],
+        [
+          "blanquer",
+          null,
+          {
+            "es": "Seguid bajando unos 700 metros. Donde empiezan las curvas seguidas, entre los pinos, está la cruz des Blanquer.",
+            "ca": "Seguiu baixant uns 700 metres. Allà on comencen els revolts seguits, entre els pins, hi ha la creu des Blanquer.",
+            "en": "Keep going down for about 700 metres. Where the run of bends begins, among the pines, stands the cross of es Blanquer."
+          }
+        ],
+        [
+          "voltes",
+          {
+            "es": "Al pie de las curvas",
+            "ca": "Al peu de les Voltes",
+            "en": "At the foot of the bends"
+          },
+          {
+            "es": "Bajad las curvas hasta que el camino sea llano y otro camino se junte con él. Aquí damos la vuelta: ¡volved a subir hasta Gràcia, poco a poco!",
+            "ca": "Baixau els revolts fins que el camí es faci pla i trobeu un altre camí que s’hi ajunta. Aquí giram cua: tornau a pujar fins a Gràcia, a poc a poc!",
+            "en": "Go down the bends until the lane is flat and another lane joins it. This is where we turn round: climb back up to Gràcia, nice and slowly!"
+          }
+        ],
+        [
+          "rock",
+          null,
+          {
+            "es": "Ya volvéis a estar en el aparcamiento. Acercaos a la cruz de la entrada. ¡El sello es vuestro, aunque el santuario esté cerrado!",
+            "ca": "Ja tornau a ser a l’aparcament. Acostau-vos a la creu de l’entrada. El segell és vostre, encara que el santuari estigui tancat!",
+            "en": "You’re back at the car park. Walk up to the cross at the entrance. The stamp is yours, even if the sanctuary is closed!"
+          }
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "dones",
+      {
+        "es": "La cruz de ses Dones",
+        "ca": "La creu de ses Dones",
+        "en": "The cross of ses Dones"
+      },
+      {
+        "es": "Delante del instituto, seguid el camí de Gràcia hacia fuera del pueblo. Unos 200 metros más adelante está la cruz, entre cipreses.",
+        "ca": "Davant l’institut, seguiu el camí de Gràcia cap a fora del poble. Devers 200 metres més envant hi ha la creu, entre xiprers.",
+        "en": "From the school, follow camí de Gràcia out of town. The cross is about 200 metres along, among cypress trees."
+      }
+    ],
+    [
+      "gegant",
+      {
+        "es": "La cruz des Gegant",
+        "ca": "La creu des Gegant",
+        "en": "The Giant’s cross"
+      },
+      {
+        "es": "Seguid el camino asfaltado durante algo más de un kilómetro, hasta otra cruz de piedra. Si el camino se divide en dos, id por la izquierda. En la cruz, girad a la izquierda.",
+        "ca": "Seguiu el camí asfaltat durant un poc més d’un quilòmetre, fins a una altra creu de pedra. Si el camí es parteix en dos, anau per l’esquerra. A la creu, girau a l’esquerra.",
+        "en": "Follow the tarmac lane for just over a kilometre, to another stone cross. Where the lane forks, keep left. At the cross, turn left."
+      }
+    ],
+    [
+      "voltes",
+      {
+        "es": "Empiezan las curvas",
+        "ca": "Comencen les Voltes",
+        "en": "The bends begin"
+      },
+      {
+        "es": "Caminad un kilómetro hacia la montaña. Dejad a la izquierda el camí des Putxets y seguid recto: aquí empieza la subida. Id por el camino asfaltado; los atajos de tierra son empinados y tienen piedras sueltas.",
+        "ca": "Caminau un quilòmetre cap al puig. Deixau a l’esquerra el camí des Putxets i seguiu recte: aquí comença la pujada. Anau pel camí asfaltat; les dreceres de terra són dretes i tenen pedres soltes.",
+        "en": "Walk towards the mountain for a kilometre. Pass camí des Putxets, on your left, and keep straight on: the climb starts here. Stay on the tarmac lane; the rough shortcuts are steep and have loose stones."
+      }
+    ],
+    [
+      "blanquer",
+      {
+        "es": "La cruz des Blanquer",
+        "ca": "La creu des Blanquer",
+        "en": "The cross of es Blanquer"
+      },
+      {
+        "es": "Donde se acaban las curvas seguidas, entre los pinos, hay una cruz muy vieja. ¡Buen sitio para merendar!",
+        "ca": "Allà on s’acaben els revolts seguits, entre els pins, hi ha una creu molt vella. Bon lloc per berenar!",
+        "en": "Where the bends end, among the pines, there is a very old cross. A good place for a snack!"
+      }
+    ],
+    [
+      "creu",
+      {
+        "es": "La cruz de las flores",
+        "ca": "La creu de les flors",
+        "en": "The cross with flowers"
+      },
+      {
+        "es": "Seguid subiendo unos 700 metros, sin dejar el camino asfaltado. La cruz de 1910 está junto a la roca, casi arriba.",
+        "ca": "Seguiu pujant uns 700 metres, sense deixar el camí asfaltat. La creu de 1910 és vora la roca, quasi a dalt.",
+        "en": "Keep climbing for about 700 metres, without leaving the tarmac lane. The cross of 1910 is beside the rock, nearly at the top."
+      }
+    ],
+    [
+      "rock",
+      {
+        "es": "Gràcia, bajo la roca",
+        "ca": "Gràcia, davall la roca",
+        "en": "Gràcia, under the rock"
+      },
+      {
+        "es": "Cuando el camino se junte con otro, seguid a la derecha. En pocos minutos estaréis en la cruz de la entrada de Gràcia. ¡El sello es vuestro, aunque esté cerrado!",
+        "ca": "Quan el camí s’ajunti amb un altre, seguiu a la dreta. En pocs minuts sereu a la creu de l’entrada de Gràcia. El segell és vostre, encara que estigui tancat!",
+        "en": "When the lane meets another one, keep right. In a few minutes you’ll reach the cross at the entrance to Gràcia. The stamp is yours, even if it is closed!"
+      }
+    ],
+    [
+      "back",
+      {
+        "es": "La vuelta",
+        "ca": "La tornada",
+        "en": "The way back"
+      },
+      {
+        "es": "Volved por el mismo camino: las curvas, de bajada, y después el camino recto hasta la cruz des Gegant (unos 3 km). Allí girad a la derecha. En 1,4 km estáis en Llucmajor.",
+        "ca": "Tornau pel mateix camí: els revolts, de baixada, i després el camí recte fins a la creu des Gegant (uns 3 km). Allà girau a la dreta. En 1,4 km sou a Llucmajor.",
+        "en": "Go back the same way: down the bends, then along the straight lane to the Giant’s cross (about 3 km). Turn right there. It is 1.4 km to Llucmajor."
+      }
+    ]
+  ],
+  "images": {
+    "dones": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "La cruz de ses Dones, entre cipreses",
+        "ca": "La creu de ses Dones, entre xiprers",
+        "en": "The cross of ses Dones, among cypress trees"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Creu_de_ses_Dones.jpg",
+      "licence": "CC BY-SA 3.0 ES",
+      "focus": 4
+    },
+    "gegant": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "La cruz des Gegant, en el cruce",
+        "ca": "La creu des Gegant, a la cruïlla",
+        "en": "The Giant’s cross, at the junction"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Creu_des_Gegant.jpg",
+      "licence": "CC BY-SA 3.0 ES",
+      "focus": 0
+    },
+    "far": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "Gràcia, de lejos: las casas blancas bajo la roca",
+        "ca": "Gràcia, de lluny: les cases blanques davall la roca",
+        "en": "Gràcia from far away: the white houses under the rock"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Santuari_Gracia_2.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "blanquer": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "La cruz des Blanquer, entre los pinos",
+        "ca": "La creu des Blanquer, entre els pins",
+        "en": "The cross of es Blanquer, among the pines"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Creu_des_Blanquer.jpg",
+      "licence": "CC BY-SA 4.0",
+      "focus": 2
+    },
+    "figures": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "La cruz des Blanquer, de cerca",
+        "ca": "La creu des Blanquer, de prop",
+        "en": "The cross of es Blanquer, close up"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Creu_des_Blanquer_2.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    "creu": {
+      "credit": "Antoni Salvà",
+      "title": {
+        "es": "La cruz de 1910, con flores",
+        "ca": "La creu de 1910, amb flors",
+        "en": "The cross of 1910, with flowers"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Creu_del_cam%C3%AD_de_Gr%C3%A0cia.jpg",
+      "licence": "CC BY-SA 4.0",
+      "focus": 8
+    },
+    "rock": {
+      "credit": "Manfred Boelke",
+      "title": {
+        "es": "Gràcia, bajo la peña Falconera",
+        "ca": "Gràcia, davall la penya Falconera",
+        "en": "Gràcia, under the Falconera cliff"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Randa_Gracia.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "sundial": {
+      "credit": "Frank Vincentz",
+      "title": {
+        "es": "El reloj de sol de Gràcia",
+        "ca": "El rellotge de sol de Gràcia",
+        "en": "The sundial at Gràcia"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Algaida_-_Puig_de_Randa_-_Santuari_de_Gr%C3%A0cia_14_ies.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    "falcon": {
+      "credit": "Scontardi",
+      "title": {
+        "es": "Un halcón peregrino (este es de Italia)",
+        "ca": "Un falcó pelegrí (aquest és d’Itàlia)",
+        "en": "A peregrine falcon (this one is in Italy)"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_-_San_Giuliano_Terme_(Toscana).jpg",
+      "licence": "CC BY-SA 4.0",
+      "focus": 40
+    },
+    "map": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta desde Llucmajor",
+        "ca": "Mapa aproximat de la ruta des de Llucmajor",
+        "en": "Approximate map of the route from Llucmajor"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
+    },
+    "map-short": {
+      "credit": "OpenStreetMap · ODbL",
+      "title": {
+        "es": "Mapa aproximado de la ruta corta",
+        "ca": "Mapa aproximat de la ruta curta",
+        "en": "Approximate map of the short route"
+      },
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  "guide": {
+    "dones": {
+      "photo": "dones",
+      "title": {
+        "es": "Las cruces pequeñas",
+        "ca": "Les creus petites",
+        "en": "The little crosses"
+      },
+      "story": {
+        "es": "Hace 500 años, la gente iba en procesión a Gràcia para pedir que se acabara la peste, una enfermedad muy mala. Cuentan que esta cruz recuerda a dos mujeres que murieron por el camino. Muchos caminantes grabaron cruces pequeñas en ella.",
+        "ca": "Fa 500 anys, la gent anava en processó a Gràcia per demanar que s’acabàs la pesta, una malaltia molt dolenta. Conten que aquesta creu recorda dues dones que moriren pel camí. Molts de caminants hi gravaren creus petites.",
+        "en": "500 years ago, people walked to Gràcia together to pray for the end of the plague, a terrible illness. They say this cross remembers two women who died on the way. Many walkers scratched little crosses in the stone."
+      },
+      "prompt": {
+        "es": "Buscad cruces pequeñas en la piedra. ¿Cuántas encontráis? (Mirad, ¡pero no grabéis ninguna!)",
+        "ca": "Cercau creus petites a la pedra. Quantes en trobau? (Mirau, però no n’hi graveu cap!)",
+        "en": "Look for little crosses in the stone. How many can you find? (Look, but don’t scratch any!)"
+      }
+    },
+    "gegant": {
+      "photo": "gegant",
+      "title": {
+        "es": "La guerra de los gigantes",
+        "ca": "La guerra dels gegants",
+        "en": "The war of the giants"
+      },
+      "story": {
+        "es": "Cuentan que en la sierra de Galdent, aquí cerca, vivía un gigante muy peleón. ¡Tiraba piedras a otro gigante que vivía en la isla de Cabrera! Un día resbaló, tropezó y, con el dedo pequeño del pie, hizo una mella en la montaña.",
+        "ca": "Conten que a la serra de Galdent, aquí prop, hi vivia un gegant molt baralladís. Tirava pedres a un altre gegant que vivia a l’illa de Cabrera! Un dia va llenegar, va sopegar i, amb el dit petit del peu, va fer una osca a la muntanya.",
+        "en": "They say that in the Galdent hills, close to here, lived a giant who was always picking fights. He threw stones at another giant on the island of Cabrera! One day he slipped and tripped, and his little toe left a notch in the mountain."
+      },
+      "prompt": {
+        "es": "Fuera del camino de los coches, dad diez pasos de gigante. ¿Quién llega más lejos?",
+        "ca": "Fora del camí dels cotxes, feis deu passes de gegant. Qui arriba més enfora?",
+        "en": "Away from the cars, take ten giant steps. Who gets the furthest?"
+      }
+    },
+    "voltes": {
+      "photo": "far",
+      "title": {
+        "es": "Dieciséis curvas seguidas",
+        "ca": "Setze revolts seguits",
+        "en": "Sixteen bends in a row"
+      },
+      "story": {
+        "es": "Este camino hace dieciséis curvas seguidas. ¿Por qué no sube recto? ¡Porque sería demasiado empinado! En zigzag se anda más, pero cansa menos. La gente de Llucmajor sube por aquí desde hace más de 500 años.",
+        "ca": "Aquest camí fa setze revolts seguits. Per què no puja tot dret? Perquè seria massa costerut! Fent ziga-zagues es camina més, però cansa menys. La gent de Llucmajor hi puja des de fa més de 500 anys.",
+        "en": "This lane has sixteen bends in a row. Why doesn’t it go straight up? It would be far too steep! A zigzag is longer but less tiring. People from Llucmajor have been walking up here for more than 500 years."
+      },
+      "prompt": {
+        "es": "Contad las curvas en voz alta. ¿Os salen dieciséis?",
+        "ca": "Comptau els revolts en veu alta. Us en surten setze?",
+        "en": "Count the bends out loud. Do you get sixteen?"
+      }
+    },
+    "blanquer": {
+      "photo": "blanquer",
+      "extra": "figures",
+      "title": {
+        "es": "Una cruz con dos caras",
+        "ca": "Una creu amb dues cares",
+        "en": "A cross with two faces"
+      },
+      "story": {
+        "es": "Esta cruz tiene unos 500 años. La lluvia y el viento han gastado sus figuras, pero todavía queda una en cada cara. Antes no había mapas ni móviles: una cruz de piedra decía a los caminantes que iban bien.",
+        "ca": "Aquesta creu té uns 500 anys. La pluja i el vent n’han gastat les figures, però encara n’hi ha una a cada cara. Abans no hi havia mapes ni mòbils: una creu de pedra deia als caminants que anaven bé.",
+        "en": "This cross is about 500 years old. Rain and wind have worn its figures, but there is still one on each side. Long ago there were no maps or phones: a stone cross told walkers they were on the right path."
+      },
+      "prompt": {
+        "es": "Dad la vuelta a la cruz. ¿Quién está en cada cara?",
+        "ca": "Donau la volta a la creu. Qui hi ha a cada cara?",
+        "en": "Walk round the cross. Who is on each side?"
+      },
+      "answer": {
+        "es": "En una, Jesús. En la otra, la Virgen María.",
+        "ca": "A una, Jesús. A l’altra, la Mare de Déu.",
+        "en": "Jesus on one side, and the Virgin Mary on the other."
+      }
+    },
+    "creu": {
+      "photo": "creu",
+      "title": {
+        "es": "Un paseo para pedir lluvia",
+        "ca": "Una passejada per demanar pluja",
+        "en": "A walk to ask for rain"
+      },
+      "story": {
+        "es": "Cuando hacía meses que no llovía y los campos se secaban, la gente de Llucmajor subía a Gràcia a pedir agua. Esta cruz es de 1910, y hay gente que todavía le deja flores.",
+        "ca": "Quan feia mesos que no plovia i els camps s’assecaven, la gent de Llucmajor pujava a Gràcia a demanar aigua. Aquesta creu és de 1910, i hi ha gent que encara hi deixa flors.",
+        "en": "When it hadn’t rained for months and the fields were drying up, people from Llucmajor walked up to Gràcia to ask for water. This cross is from 1910, and some people still leave flowers here."
+      },
+      "prompt": {
+        "es": "¡Haced llover! Dad palmas con un dedo, después con dos, con tres… hasta que sea una tormenta.",
+        "ca": "Feis ploure! Picau de mans amb un dit, després amb dos, amb tres… fins que sigui una tempesta.",
+        "en": "Make it rain! Clap with one finger, then two, then three… until it’s a storm."
+      }
+    },
+    "rock": {
+      "photo": "rock",
+      "extra": "sundial",
+      "title": {
+        "es": "Los frailes de la cueva",
+        "ca": "Els frares de la cova",
+        "en": "The friars in the cave"
+      },
+      "story": {
+        "es": "Hace unos 600 años, fray Antoni Caldés, de Llucmajor, y sus compañeros vivían bajo esta roca, en una cueva. Tenían una fuente pequeña y poco más. Después, para hacer la iglesia de ahora, ¡tuvieron que romper la roca con explosiones!",
+        "ca": "Fa uns 600 anys, fra Antoni Caldés, de Llucmajor, i els seus companys vivien davall aquesta roca, dins una cova. Tenien una font petita i poca cosa més. Després, per fer l’església d’ara, hagueren de rompre la roca amb explosions!",
+        "en": "About 600 years ago, a friar from Llucmajor, Antoni Caldés, and his companions lived under this rock, in a cave. They had a little spring and not much else. Later, to build today’s church, people had to blow up bits of the rock!"
+      },
+      "prompt": {
+        "es": "Haced una foto: levantad los brazos, como si aguantarais la roca entre todos.",
+        "ca": "Feis una foto: aixecau els braços, com si aguantàssiu la roca entre tots.",
+        "en": "Take a photo: lift up your arms, as if you were all holding up the rock."
+      }
+    },
+    "back": {
+      "photo": "falcon",
+      "title": {
+        "es": "La peña de los halcones",
+        "ca": "La penya dels falcons",
+        "en": "The falcons’ cliff"
+      },
+      "story": {
+        "es": "La roca de Gràcia se llama peña Falconera. Allí viven cuervos, palomas y halcones peregrinos. El halcón peregrino es el animal más rápido del mundo: cuando se lanza hacia abajo, ¡pasa de 300 kilómetros por hora!",
+        "ca": "La roca de Gràcia es diu penya Falconera. Hi viuen corbs, coloms i falcons pelegrins. El falcó pelegrí és l’animal més ràpid del món: quan es tira cap avall, passa de 300 quilòmetres per hora!",
+        "en": "The rock at Gràcia is called Falconera, the falcons’ cliff. Ravens, doves and peregrine falcons live there. The peregrine is the fastest animal in the world: when it dives, it goes at over 300 kilometres an hour!"
+      },
+      "prompt": {
+        "es": "Cuando estéis abajo, daos la vuelta hacia la montaña. ¿Quién encuentra primero las casas blancas de Gràcia?",
+        "ca": "Quan sigueu a baix, girau-vos cap al puig. Qui troba primer les cases blanques de Gràcia?",
+        "en": "When you’re at the bottom, turn round and look at the mountain. Who can spot the white houses of Gràcia first?"
+      }
+    }
+  }
+}
