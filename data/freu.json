@@ -316,9 +316,9 @@
         "en": "The stream that comes and goes"
       },
       "story": {
-        "es": "Este torrente recoge el agua de todo el valle de Orient. Después de llover baja lleno y hace mucho ruido. ¡En verano se puede secar del todo!",
-        "ca": "Aquest torrent recull l’aigua de tota la vall d’Orient. Després de ploure baixa ple i fa molt de renou. A l’estiu es pot eixugar del tot!",
-        "en": "This stream collects the water of the whole Orient valley. After rain it is full and very noisy. In summer it can dry up completely!"
+        "es": "¡Este torrente juega al escondite! Recoge el agua de todo el valle de Orient. Después de llover baja lleno y hace mucho ruido. ¡Y en verano se puede secar del todo!",
+        "ca": "Aquest torrent juga a amagar-se! Recull l’aigua de tota la vall d’Orient. Després de ploure baixa ple i fa molt de renou. I a l’estiu es pot eixugar del tot!",
+        "en": "This stream plays hide-and-seek! It collects the water of the whole Orient valley. After rain it is full and very noisy. And in summer it can dry up completely!"
       },
       "prompt": {
         "es": "¿Cuántas piedras habéis pisado para cruzar? ¿Quién lo hace con menos?",
@@ -335,9 +335,9 @@
         "en": "As tall as a thirteen-storey building"
       },
       "story": {
-        "es": "El agua baja 41 metros, pero no de un solo salto. Primero da uno de 22 metros y después otro de 15. Entre los dos, corre y salpica sobre las piedras.",
-        "ca": "L’aigua baixa 41 metres, però no d’un sol bot. Primer en fa un de 22 metres i després un altre de 15. Entremig, corre i esquitxa per damunt les pedres.",
-        "en": "The water drops 41 metres, but not in one go. First it leaps 22 metres, and later another 15. In between, it runs and splashes over the stones."
+        "es": "El agua baja 41 metros, pero no de un solo salto. Primero da uno de 22 metros y después otro de 15. Entre los dos, corre y salpica sobre las piedras. ¡Mis saltos solo miden cuatro dedos!",
+        "ca": "L’aigua baixa 41 metres, però no d’un sol bot. Primer en fa un de 22 metres i després un altre de 15. Entremig, corre i esquitxa per damunt les pedres. Els meus bots només fan quatre dits!",
+        "en": "The water drops 41 metres, but not in one go. First it leaps 22 metres, and later another 15. In between, it runs and splashes over the stones. My own leaps are only four fingers long!"
       },
       "prompt": {
         "es": "Cerrad los ojos. ¿A qué se parece el ruido del agua? Y si hoy no hay, ¿qué oís?",
@@ -353,9 +353,9 @@
         "en": "The stream had a job"
       },
       "story": {
-        "es": "¡Aquí el agua hacía harina! Con su fuerza giraba una piedra redonda y muy pesada, la muela, que aplastaba el grano. Por eso el molino está justo al lado del Salt.",
-        "ca": "Aquí l’aigua feia farina! Amb la seva força voltava una pedra rodona i molt feixuga, la mola, que esclafava el gra. Per això el molí és just devora es Salt.",
-        "en": "Here the water made flour! Its push turned a round, very heavy stone, the millstone, which crushed the grain. That is why the mill is right beside the falls."
+        "es": "¡Aquí el agua hacía harina! Con su fuerza hacía girar la muela, una piedra redonda y muy pesada que aplastaba el grano. Por eso el molino está justo al lado del Salt.",
+        "ca": "Aquí l’aigua feia farina! Amb la seva força feia voltar la mola, una pedra rodona i molt feixuga que esclafava el gra. Per això el molí és just devora es Salt.",
+        "en": "Here the water made flour! Its push turned the millstone, a round and very heavy stone that crushed the grain. That is why the mill is right beside the falls."
       },
       "prompt": {
         "es": "En la foto hay una muela rota, en el suelo. ¿La encontráis también aquí?",
@@ -372,9 +372,9 @@
         "en": "The rock that grows"
       },
       "story": {
-        "es": "El agua lleva un polvillo de piedra que no se ve. Al caer, se pega a hojas y ramas y se vuelve roca. La hoja se pudre, ¡pero queda su molde! Se llama travertino.",
-        "ca": "L’aigua duu un polsim de pedra que no es veu. Quan cau, el polsim s’aferra a fulles i branques i es torna roca. La fulla es podreix, però en queda el motlle! Es diu travertí.",
-        "en": "The water carries stone too fine to see. As it falls, the stone sticks to leaves and twigs and turns into rock. The leaf rots away, but its shape stays! It is called travertine."
+        "es": "El agua lleva un polvillo de piedra que no se ve. Al caer, se pega a hojas y ramas y se vuelve roca. La hoja se pudre, ¡pero queda su molde! Esta roca se llama travertino.",
+        "ca": "L’aigua du un polsim de pedra que no es veu. Quan cau, el polsim s’aferra a fulles i branques i es torna roca. La fulla es podreix, però en queda el motlle! Aquesta roca es diu travertí.",
+        "en": "The water carries stone too fine to see. As it falls, the stone sticks to leaves and twigs and turns into rock. The leaf rots away, but its shape stays! This rock is called travertine."
       },
       "prompt": {
         "es": "Buscad una roca llena de agujeritos. ¿Tiene la forma de una hoja o de una ramita?",

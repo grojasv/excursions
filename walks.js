@@ -194,38 +194,55 @@
     dialog.className = 'viewer';
     dialog.setAttribute('aria-labelledby', 'image-title');
     dialog.innerHTML = `<header><strong id="image-title"></strong><button type="button" class="dismiss" aria-label="${t('closeGuide')}">×</button></header>
-      <div class="frame" tabindex="0"></div><small class="credit"></small>
+      <div class="frame" tabindex="0">${ids.map((id) => `<div class="slide">${picture(w, id).replace('loading="lazy"', '')}</div>`).join('')}</div><small class="credit"></small>
       <div class="viewer-actions">${ids.length > 1 ? `<button type="button" aria-label="${t('prev')}">←</button><span aria-live="polite"></span><button type="button" aria-label="${t('next')}">→</button>` : ''}
       <button type="button" class="zoom"></button></div>`;
     const frame = dialog.querySelector('.frame'),
+      slides = [...frame.children],
       zoom = dialog.querySelector('.zoom');
-    function display(delta = 0) {
-      index = (index + delta + ids.length) % ids.length;
-      const id = ids[index],
-        item = w.images[id];
+    // The photos are side by side: a finger moves the strip (scroll snap, style.css) and the words follow the photo it stops at.
+    const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1);
+    function words() {
+      const item = w.images[ids[index]];
+      frame.classList.toggle('first', !index);
       dialog.querySelector('strong').textContent = t(item.title);
-      frame.innerHTML = picture(w, id);
-      frame.classList.remove('enlarged');
-      frame.scrollTo(0, 0);
       zoom.textContent = t('zoom');
       dialog.querySelector('.credit').innerHTML = `${credit(item)} · ${outside(item.source || w.source, t('guideSource'))}`;
       if (ids.length > 1) dialog.querySelector('[aria-live]').textContent = `${index + 1} / ${ids.length}`;
     }
+    function display(delta = 0) {
+      slides[index].classList.remove('enlarged');
+      index = (index + delta + ids.length) % ids.length;
+      frame.scrollLeft = index * step();
+      words();
+    }
+    frame.onscroll = () => {
+      if (!dialog.open) return; // closing moves the strip too, when it has no width any more
+      const at = Math.max(0, Math.min(ids.length - 1, Math.round(frame.scrollLeft / step())));
+      if (at === index) return;
+      index = at;
+      words();
+    };
     zoom.onclick = () => {
-      zoom.textContent = t(frame.classList.toggle('enlarged') ? 'fit' : 'zoom');
-      frame.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, (frame.scrollHeight - frame.clientHeight) / 2);
+      const slide = slides[index];
+      zoom.textContent = t(slide.classList.toggle('enlarged') ? 'fit' : 'zoom');
+      frame.scrollLeft = index * step();
+      slide.scrollTo((slide.scrollWidth - slide.clientWidth) / 2, (slide.scrollHeight - slide.clientHeight) / 2);
     };
     frame.onclick = () => zoom.click();
     if (ids.length > 1) {
       const [prev, next] = dialog.querySelectorAll('.viewer-actions button');
       prev.onclick = () => display(-1);
       next.onclick = () => display(1);
-      dialog.onkeydown = (e) => {
-        if (frame.classList.contains('enlarged')) return;
-        if (e.key === 'ArrowRight') display(1);
-        if (e.key === 'ArrowLeft') display(-1);
-      };
     }
+    dialog.onkeydown = (e) => {
+      const [x, y] = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key] || [0, 0];
+      const large = slides[index].classList.contains('enlarged');
+      if (!x && !(y && large)) return;
+      e.preventDefault(); // or the strip would move by itself too
+      if (large) slides[index].scrollBy(x * 60, y * 60);
+      else if (ids.length > 1) display(x);
+    };
     dialog.querySelector('.dismiss').onclick = () => dialog.close();
     // The phone's Back closes the photo and stays on the page: an open photo is one more entry of the history.
     const away = () => dialog.close();
@@ -235,14 +252,14 @@
       dialog.remove();
     };
     view.append(dialog);
-    display();
     dialog.showModal();
+    display();
     history.pushState({ photo: true }, '');
     addEventListener('popstate', away);
   };
 
   // ---------- a walk's photos stay on the phone once its page has been opened (sw.js keeps this cache across versions) ----------
-  async function keepPhotos(w, active) {
+  async function keepPhotos(w, active, stories) {
     const say = (key) => {
       if (active() && $('offline')) $('offline').textContent = (key === 'offline' ? '✓ ' : '') + t(key);
     };
@@ -258,6 +275,7 @@
         await cache.put(url, res);
       }
       await navigator.serviceWorker.ready; // the app itself is stored too
+      await stories; // Sargui's recordings of this walk; if they do not come, the phone's voice reads
       say('offline');
     } catch {
       say('notStored');
@@ -307,7 +325,7 @@
           .join('')}</ol>
         ${claimButton(w, 'ghost')}${attribution(w)}<p id="offline" role="status"></p>
         <div class="bar"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${w.pin.join('%2C')}&travelmode=driving">${t('maps')}</a>${link(`step/${address(w)}/1`, t(w.closed ? 'lookGuide' : 'begin'), w.closed ? 'ghost' : '')}</div>`;
-      keepPhotos(w, active);
+      keepPhotos(w, active, Sound.keep(Object.values(w.guide).map(told), App.lang).catch(() => 0));
     },
   };
 
@@ -328,7 +346,8 @@
     return `<section class="discovery"><button type="button" class="byline" data-act="listen" data-walk="${w.id}" data-step="${id}" aria-label="${t('listen')}">${Mascot.head('idle')}<span>${t('discovery')}</span>${icon('sound')}</button>
       <h2>${t(g.title)}</h2><p>${t(g.story)}</p>${g.extra ? fieldPhoto(w, g.extra) : ''}${water}<strong>${t(g.prompt)}</strong>${g.answer ? `<details class="answer"><summary>${t('answer')}</summary>${t(g.answer)}</details>` : ''}</section>`;
   }
-  // Sargui tells the story: recorded lines are only for the island, so this is the phone's voice. A second tap stops it.
+  // Sargui tells the story, in his recorded voice (speech/phrases.mjs joins the same three texts). A second tap stops it.
+  const told = (g) => [g.title, g.story, g.prompt].map((x) => t(x).replace(/([^.!?…])$/, '$1.')).join(' ');
   let telling = false;
   const quiet = () => {
     if (telling) Sound.hush();
@@ -340,7 +359,7 @@
     telling = true;
     if (Sound.muted) acts.mute();
     const g = guide(el.dataset.walk).guide[el.dataset.step];
-    Sound.speak([g.title, g.story, g.prompt].map((x) => t(x).replace(/([^.!?…])$/, '$1.')).join(' '), App.lang);
+    Sound.speak(told(g), App.lang);
   };
   routes.step = {
     tab: 'home',

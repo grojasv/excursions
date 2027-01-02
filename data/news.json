@@ -1,5 +1,27 @@
 [
   {
+    "id": 9,
+    "version": "0.9.0",
+    "date": "2027-01-02",
+    "emoji": "👆",
+    "text": {
+      "es": "Las fotos de una excursión ya se pasan con el dedo. Tocad una para verla más grande.",
+      "ca": "Les fotos d’una excursió ja es passen amb el dit. Tocau-ne una per veure-la més grossa.",
+      "en": "You can now swipe through the photos of a walk. Tap one to see it bigger."
+    }
+  },
+  {
+    "id": 8,
+    "version": "0.9.0",
+    "date": "2027-01-02",
+    "emoji": "🗣️",
+    "text": {
+      "es": "¡Sargui estrena voz! Y ahora os cuenta él mismo las historias de cada parada: tocad su cara en una parada, o tocadlo a él en la isla.",
+      "ca": "En Sargui estrena veu! I ara us conta ell mateix les històries de cada aturada: tocau la seva cara a una aturada, o tocau-lo a ell a l’illa.",
+      "en": "Sargui has a new voice! And now he tells you the stories of every stop himself: tap his face at a stop, or tap him on the island."
+    }
+  },
+  {
     "id": 7,
     "version": "0.7.0",
     "date": "2027-01-01",

@@ -285,9 +285,9 @@
         "en": "The machine that lost to the water"
       },
       "story": {
-        "es": "Hace más de 150 años, unos ingleses pusieron aquí una máquina de vapor muy potente. Querían secar toda s’Albufera, pero el agua volvió.",
-        "ca": "Fa més de 150 anys, uns anglesos hi varen posar una màquina de vapor molt potent. Volien eixugar tota s’Albufera, però l’aigua va tornar.",
-        "en": "More than 150 years ago, an English company put a mighty steam engine here. They wanted to dry out all of s’Albufera, but the water came back."
+        "es": "Hace más de 150 años, unos ingleses pusieron aquí una máquina de vapor muy potente. Querían secar toda s’Albufera. Pero el agua no estuvo de acuerdo, ¡y volvió!",
+        "ca": "Fa més de 150 anys, uns anglesos varen posar aquí una màquina de vapor molt potent. Volien eixugar tota s’Albufera. Però l’aigua no hi va estar d’acord, i va tornar!",
+        "en": "More than 150 years ago, an English company put a mighty steam engine here. They wanted to dry out all of s’Albufera. But the water had other ideas, and it came back!"
       },
       "prompt": {
         "es": "Después fue una fábrica de papel. Lo hacían con una planta de aquí. Adivinad cuál: ¡está por todas partes!",
@@ -328,9 +328,9 @@
         "en": "A hill made on purpose"
       },
       "story": {
-        "es": "Este montículo es la tierra que sacaron para hacer la laguna de aquí abajo. En la laguna pasan un tiempo animales heridos, antes de volver a ser libres.",
-        "ca": "Aquest turó és la terra que varen treure per fer la llacuna d’aquí davall. A la llacuna hi passen un temps animals ferits, abans de tornar a ser lliures.",
-        "en": "This hill is the earth they dug out to make the pond below. Injured animals spend some time in the pond before they go free again."
+        "es": "¿De dónde ha salido este montículo? ¡De la laguna de aquí abajo! Es la tierra que sacaron para hacerla. Ahora pasan un tiempo en ella animales heridos, antes de volver a ser libres.",
+        "ca": "D’on ha sortit, aquest turó? De la llacuna d’aquí davall! És la terra que varen treure per fer-la. Ara hi passen un temps animals ferits, abans de tornar a ser lliures.",
+        "en": "Where did this hill come from? From the pond below! It is the earth they dug out to make it. Now injured animals spend some time in that pond before they go free again."
       },
       "prompt": {
         "es": "Girad despacio, una vuelta entera. ¿De qué hay más: agua, cañas o cielo?",
@@ -347,9 +347,9 @@
         "en": "Blue, purple and red-beaked"
       },
       "story": {
-        "es": "El calamón había desaparecido de s’Albufera, y el Parque lo trajo de nuevo. Hoy vuelve a criar aquí.",
-        "ca": "El gall faver havia desaparegut de s’Albufera, i el Parc l’hi va tornar a dur. Avui hi cria una altra vegada.",
-        "en": "The purple swamphen had vanished from s’Albufera, and the Park brought it back. Now it raises its chicks here again."
+        "es": "¿Sabéis qué pájaro es? ¡El calamón! Había desaparecido de s’Albufera, pero el Parque lo trajo de nuevo. Hoy vuelve a criar aquí.",
+        "ca": "Sabeu quin ocell és? El gall faver! Havia desaparegut de s’Albufera, però el Parc el va tornar a dur. Avui hi cria una altra vegada.",
+        "en": "Do you know which bird it is? The purple swamphen! It had vanished from s’Albufera, but the Park brought it back. Now it raises its chicks here again."
       },
       "prompt": {
         "es": "Quedaos quietos durante diez respiraciones. ¿Qué se mueve primero: un pájaro, un pez o una tortuga?",
@@ -365,9 +365,9 @@
         "en": "Fifteen hundred men and a canal"
       },
       "story": {
-        "es": "Unos 1.500 hombres abrieron canales por aquí, y terminaron el Gran Canal en 1871. Mide 50 metros de ancho: ¡lo que mide de largo una piscina olímpica!",
-        "ca": "Uns 1.500 homes varen obrir canals per aquí, i varen acabar el Gran Canal el 1871. Fa 50 metres d’ample: com una piscina olímpica de llarg!",
-        "en": "About 1,500 men dug canals here, and the Gran Canal was finished in 1871. It is 50 metres wide: as wide as an Olympic pool is long!"
+        "es": "Unos 1500 hombres abrieron canales por aquí, y terminaron el Gran Canal en 1871. Mide 50 metros de ancho. ¡Una piscina olímpica cabría atravesada!",
+        "ca": "Uns 1500 homes varen obrir canals per aquí, i varen acabar el Gran Canal el 1871. Fa 50 metres d’ample. Una piscina olímpica hi cabria travessada!",
+        "en": "About 1,500 men dug canals here, and the Gran Canal was finished in 1871. It is 50 metres wide. An Olympic pool would fit right across it!"
       },
       "prompt": {
         "es": "Los arcos de un puente también se llaman ojos. ¿Cuántos ojos tiene este?",

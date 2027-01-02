@@ -208,7 +208,9 @@ await test(
     await page.click('[data-image="gate"]');
     const seen = new Set();
     for (let i = 0; i < 8; i++) {
-      const src = await page.locator('.viewer img').evaluate(async (img) => {
+      const src = await page.locator('.viewer .frame').evaluate(async (frame) => {
+        const x = frame.getBoundingClientRect().x;
+        const img = [...frame.children].find((s) => Math.abs(s.getBoundingClientRect().x - x) < 2).firstElementChild;
         await img.decode();
         return img.src;
       });
@@ -465,6 +467,21 @@ await test('a visit can be deleted from the footer (More); the others stay and t
   assert.equal(await page.locator('.spot.done').count(), 1);
 });
 
+await test('the stories of the stops play Sargui’s recordings, and a walk’s come down when its page is opened', { motion: 'reduce' }, async (page) => {
+  await hub(page);
+  for (const lang of ['ca', 'es', 'en']) {
+    await page.goto(`${URL_}#/`);
+    await page.click(`[data-lang=${lang}]`);
+    await page.goto(`${URL_}#/walk/boquer`);
+    const stories = await page.evaluate((l) => Object.values(App.data.boquer.guide).map((g) => [g.title, g.story, g.prompt].map((x) => x[l].replace(/([^.!?…])$/, '$1.')).join(' ')), lang);
+    assert.ok(await page.evaluate(([list, l]) => list.every((x) => Kit.speech.has(x, l)), [stories, lang]), `${lang}: every story of the walk is recorded`);
+    await page.waitForFunction(async ([list, l]) => {
+      const { clips } = await Kit.speech.load(), have = new Set((await (await caches.open(`${App.ID}-speech`)).keys()).map((r) => r.url.split('/speech/')[1]));
+      return list.flatMap(Kit.speech.sentences).every((s) => have.has(clips[l][Kit.speech.key(s)]));
+    }, [stories, lang]);
+  }
+});
+
 await test('two walks do not mix; another day asks before a new page', { motion: 'reduce' }, async (page) => {
   await page.route('**/data/cuber/*', (route) => route.fulfill({ path: join(ROOT, 'data/ufanes/dry.jpg') }));
   await hub(page);
@@ -617,6 +634,56 @@ await test('Back closes an open photo and stays on the page, and so does its cro
   await page.goBack();
   await page.waitForFunction(() => !/walk/.test(location.hash));
 });
+await test('a finger swipes from photo to photo, and moves about a large one without leaving it', { width: 360, height: 640, mobile: true }, async (page, ctx) => {
+  await hub(page);
+  await page.goto(`${URL_}#/walk/boquer`);
+  await page.click('.guide-tools .open-image >> nth=-1');
+  await page.locator('.viewer[open]').waitFor();
+  const cdp = await ctx.newCDPSession(page);
+  const swipe = async (by) => {
+    const b = await page.locator('.viewer .frame').boundingBox();
+    const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x == null ? [] : [{ x, y: Math.round(b.y + b.height / 2) }] });
+    await touch('touchStart', 180 - by / 2);
+    for (let i = 1; i <= 10; i++) {
+      await touch('touchMove', 180 - by / 2 + (by * i) / 10);
+      await page.waitForTimeout(12);
+    }
+    await touch('touchEnd');
+  };
+  const at = (n) => page.waitForFunction((x) => document.querySelector('.viewer [aria-live]').textContent.startsWith(`${x} /`), n);
+  const seen = () => page.evaluate(() => {
+    const f = document.querySelector('.frame').getBoundingClientRect();
+    return [...document.querySelectorAll('.slide')].findIndex((s) => Math.abs(s.getBoundingClientRect().x - f.x) < 2) + 1;
+  });
+  const settled = (n) => page.waitForFunction((i) => Math.abs(document.querySelectorAll('.slide')[i - 1].getBoundingClientRect().x - document.querySelector('.frame').getBoundingClientRect().x) < 2, n);
+  const title = () => page.textContent('#image-title');
+  await at(1);
+  const first = await title();
+  await swipe(-200);
+  await at(2);
+  await settled(2);
+  assert.notEqual(await title(), first);
+  await swipe(200);
+  await at(1);
+  await settled(1);
+  await swipe(200); // nothing before the first one
+  await page.waitForTimeout(200);
+  assert.equal(await seen(), 1);
+  await page.click('.viewer-actions button >> nth=0'); // the arrow does go round
+  assert.equal(await seen(), await page.locator('.slide').count());
+  await page.click('.viewer-actions button >> nth=1');
+  await at(1);
+  await page.click('.viewer .frame');
+  await page.locator('.slide.enlarged').waitFor();
+  const before = await page.evaluate(() => document.querySelector('.enlarged').scrollLeft);
+  await swipe(-120);
+  assert.ok((await page.evaluate(() => document.querySelector('.enlarged').scrollLeft)) > before);
+  assert.equal(await seen(), 1);
+  await page.click('.viewer-actions button >> nth=1');
+  await at(2);
+  assert.equal(await page.locator('.slide.enlarged').count(), 0);
+});
+
 await test('a phone on its side sees one screen, and is where it was when it stands again', { width: 360, height: 640, mobile: true }, async (page) => {
   await hub(page);
   await page.goto(`${URL_}#/step/ufanes/2`);

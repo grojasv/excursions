@@ -498,9 +498,9 @@
         "en": "The bush with writing on it"
       },
       "story": {
-        "es": "Hace más de 700 años, Ramon Llull, un gran sabio de Mallorca, subía a esta montaña a pensar. Cuentan que las hojas del lentisco de al lado de la cueva tenían letras. ¡En 1612 ya hablaban de él!",
-        "ca": "Fa més de 700 anys, en Ramon Llull, un gran savi de Mallorca, pujava a aquest puig a pensar. Conten que les fulles de la mata de devora la cova tenien lletres. L’any 1612 ja en parlaven!",
-        "en": "More than 700 years ago Ramon Llull, a great thinker from Mallorca, came up this mountain to think. They say the bush beside the cave had letters on its leaves. People were already talking about it in 1612!"
+        "es": "Hace más de 700 años, Ramon Llull, un gran sabio de Mallorca, subía a esta montaña a pensar. Cuentan que junto a la cueva había un lentisco con letras en las hojas. ¡En 1612 la gente ya hablaba de ese arbusto!",
+        "ca": "Fa més de 700 anys, Ramon Llull, un gran savi de Mallorca, pujava a aquest puig a pensar. Conten que devora la cova hi havia una mata amb lletres a les fulles. L’any 1612 la gent ja en parlava!",
+        "en": "More than 700 years ago Ramon Llull, a great thinker from Mallorca, came up this mountain to think. They say that beside the cave there was a bush with letters on its leaves. People were already talking about it in 1612!"
       },
       "prompt": {
         "es": "Buscad un lentisco y mirad sus hojas sin arrancarlas. ¿Veis alguna letra?",
@@ -517,9 +517,9 @@
         "en": "A school on top of a mountain"
       },
       "story": {
-        "es": "¡Estáis a 543 metros! Cada año, la víspera de Santa Catalina, aquí arriba encendían una hoguera, y desde Montission, en Porreres, contestaban con otra. Eran los estudiantes de la escuela de latín: hubo una hasta 1826.",
-        "ca": "Sou a 543 metres! Cada any, la vigília de Santa Caterina, aquí dalt encenien un foguer, i des de Montission, a Porreres, contestaven amb un altre. Eren els estudiants de l’escola de llatí: n’hi va haver una fins al 1826.",
-        "en": "You are 543 metres up! Every year, on the eve of Saint Catherine’s day, a bonfire was lit up here, and another one answered from Montission, in Porreres. It was the pupils of the Latin school, which was here until 1826."
+        "es": "¡Estáis a 543 metros! Hasta 1826, aquí arriba hubo una escuela de latín. Cada año, la víspera de Santa Catalina, los estudiantes encendían una hoguera. Y desde Montission, en Porreres, ¡les contestaban con otra!",
+        "ca": "Sou a 543 metres! Fins al 1826, aquí dalt hi va haver una escola de llatí. Cada any, la vigília de Santa Caterina, els estudiants encenien un fogueró. I des de Montission, a Porreres, els contestaven amb un altre!",
+        "en": "You are 543 metres up! Until 1826 there was a Latin school here. Every year, on the eve of Saint Catherine’s day, the pupils lit a bonfire. And from Montission, in Porreres, another bonfire answered!"
       },
       "prompt": {
         "es": "Mirad muy lejos. ¿Quién encuentra primero el mar? ¿Y una isla?",
@@ -536,9 +536,9 @@
         "en": "Thirty years on the mountain"
       },
       "story": {
-        "es": "Arnau Desbrull ya llevaba casi treinta años viviendo en esta montaña cuando, en 1394, pidió permiso para hacer una capilla. Eligió este borde, que mira al sur, porque no le da el viento del norte.",
-        "ca": "Arnau Desbrull ja feia quasi trenta anys que vivia en aquest puig quan, el 1394, va demanar permís per fer-hi una capella. Va triar aquesta vorera, que mira al sud, perquè no hi pega el vent del nord.",
-        "en": "Arnau Desbrull had already lived on this mountain for almost thirty years when, in 1394, he asked to build a chapel. He chose this edge, which faces south, because it is out of the north wind."
+        "es": "Arnau Desbrull vivió casi treinta años en esta montaña antes de pedir permiso para hacer una capilla. Era el año 1394. Eligió este borde, que mira al sur, porque no le da el viento del norte. ¡Yo también lo habría elegido!",
+        "ca": "Arnau Desbrull va viure quasi trenta anys en aquest puig abans de demanar permís per fer-hi una capella. Era l’any 1394. Va triar aquesta vorera, que mira al sud, perquè no hi pega el vent del nord. Jo també l’hauria triada!",
+        "en": "Arnau Desbrull lived on this mountain for almost thirty years before he asked to build a chapel. That was in 1394. He chose this edge, which faces south, because it is out of the north wind. I would have chosen it too!"
       },
       "prompt": {
         "es": "Si vivierais treinta años aquí arriba, ¿qué echaríais más de menos?",
@@ -550,12 +550,12 @@
       "photo": "gracia",
       "title": {
         "es": "La cueva de es Tupa-tup",
-        "ca": "La cova d’es Tupa-tup",
+        "ca": "La cova des Tupa-tup",
         "en": "The cave of es Tupa-tup"
       },
       "story": {
-        "es": "Entre Gràcia y Randa hay una cueva que se llama es Tupa-tup. Cuentan que, si tiraban una piedra, sonaba a hueco. ¡Por eso la gente decía que toda la montaña está hueca!",
-        "ca": "Entre Gràcia i Randa hi ha una cova que es diu es Tupa-tup. Conten que, si hi tiraven una pedra, feia renou de buit. Per això la gent deia que tot el puig és buit!",
+        "es": "Entre Gràcia y Randa está la cueva de es Tupa-tup. Cuentan que, si tiraban una piedra, sonaba a hueco. ¡Por eso la gente decía que toda la montaña está hueca!",
+        "ca": "Entre Gràcia i Randa hi ha la cova des Tupa-tup. Conten que, si hi tiraven una pedra, feia renou de buit. Per això la gent deia que tot el puig és buit!",
         "en": "Between Gràcia and Randa there is a cave called es Tupa-tup. They say that if you threw a stone in, it made a hollow sound. That is why people said the whole mountain is hollow!"
       },
       "prompt": {

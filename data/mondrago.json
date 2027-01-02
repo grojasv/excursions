@@ -293,13 +293,13 @@
         "en": "The forest is coming back"
       },
       "story": {
-        "es": "Aquí había campos. Ahora nadie los labra, y el bosque los va ocupando poco a poco. Las paredes de piedra aún dicen dónde estaban.",
-        "ca": "Aquí hi havia camps. Ara ningú no els llaura, i el bosc els ocupa a poc a poc. Les parets de pedra encara diuen on eren.",
-        "en": "There were fields here once. Nobody ploughs them now, and the forest is slowly taking over. The stone walls still show where they were."
+        "es": "Aquí había campos. Ahora nadie los labra, y el bosque se los come poco a poco. Las paredes de piedra aún dicen dónde estaban.",
+        "ca": "Aquí hi havia camps. Ara ningú no els llaura, i el bosc se’ls menja a poc a poc. Les parets de pedra encara diuen on eren.",
+        "en": "There were fields here once. Nobody ploughs them now, and the forest is slowly eating them up. The stone walls still show where they were."
       },
       "prompt": {
         "es": "Primera pista: encontrad una pared vieja. ¿Qué crece encima?",
-        "ca": "Primera pista: trobau una paret vella. Què hi creix, a damunt?",
+        "ca": "Primera pista: trobau una paret vella. Què hi creix, damunt?",
         "en": "First clue: find an old wall. What is growing on top of it?"
       }
     },
@@ -330,9 +330,9 @@
         "en": "One beach, two names"
       },
       "story": {
-        "es": "Los de s’Alqueria Blanca la llaman caló d’en Garrot. Los de Santanyí, ses Fonts de n’Alis, porque en el torrente el agua sale de debajo de la tierra.",
-        "ca": "Els de s’Alqueria Blanca en diuen caló d’en Garrot. Els de Santanyí en diuen ses Fonts de n’Alis, perquè al torrent l’aigua surt de davall terra.",
-        "en": "People from s’Alqueria Blanca call it Caló d’en Garrot. People from Santanyí say Ses Fonts de n’Alis, after the springs that come out of the ground in the stream bed."
+        "es": "¡Dos pueblos no se ponen de acuerdo! En s’Alqueria Blanca la llaman caló d’en Garrot. En Santanyí la llaman ses Fonts de n’Alis, porque en el torrente el agua sale de debajo de la tierra.",
+        "ca": "Dos pobles no es posen d’acord! A s’Alqueria Blanca en diuen caló d’en Garrot. A Santanyí en diuen ses Fonts de n’Alis, perquè al torrent l’aigua surt de davall terra.",
+        "en": "Two towns can’t agree! In s’Alqueria Blanca they call it Caló d’en Garrot. In Santanyí they call it Ses Fonts de n’Alis, after the springs that come out of the ground in the stream bed."
       },
       "prompt": {
         "es": "Y vosotros, ¿qué nombre le pondríais?",
@@ -348,9 +348,9 @@
         "en": "The beach that used to stink"
       },
       "story": {
-        "es": "«Amarar» quiere decir dejar una cosa en remojo. En el estanque de aquí detrás ponían lino y cáñamo para sacar hilo, y olía muy mal.",
-        "ca": "Amarar vol dir deixar una cosa dins l’aigua. A l’estany d’aquí darrere hi posaven lli i cànem per treure’n fil, i feia molta pudor.",
-        "en": "“Amarar” means to leave something soaking. People soaked flax and hemp in the pond behind the beach to make thread, and it smelled awful."
+        "es": "«Amarar» quiere decir dejar una cosa en remojo. En el estanque de aquí detrás ponían lino y cáñamo para sacar hilo, y olía muy mal. ¡Yo me habría tapado la nariz con la cola!",
+        "ca": "Amarar vol dir deixar una cosa dins l’aigua. A l’estany d’aquí darrere hi posaven lli i cànem per treure’n fil, i feia molta pudor. Jo m’hauria tapat el nas amb la coa!",
+        "en": "“Amarar” means to leave something soaking. People soaked flax and hemp in the pond behind the beach to make thread, and it smelled awful. I would have held my nose with my tail!"
       },
       "prompt": {
         "es": "Oled fuerte. ¿A qué huele hoy s’Amarador?",
@@ -367,9 +367,9 @@
         "en": "Stones that turned white"
       },
       "story": {
-        "es": "Un poco más adelante, junto al camino, hay un horno de cal, redondo. El fuego ardía días y días, y las piedras se volvían cal para blanquear las casas.",
-        "ca": "Un poc més endavant, vora el camí, hi ha un forn de calç, rodó. El foc hi cremava dies i dies, i les pedres es tornaven calç per emblanquinar les cases.",
-        "en": "A little further on, by the path, there is a round lime kiln. The fire burned for days and days, and turned the stones into lime for painting houses white."
+        "es": "Un poco más adelante, junto al camino, hay un horno de cal muy redondo. El fuego ardía días y días. ¡Demasiado calor hasta para mí! Así las piedras se volvían cal para blanquear las casas.",
+        "ca": "Un poc més endavant, vora el camí, hi ha un forn de calç ben rodó. El foc hi cremava dies i dies. Massa calor fins i tot per a mi! Així les pedres es tornaven calç per emblanquinar les cases.",
+        "en": "A little further on, by the path, there is a round lime kiln. The fire burned for days and days. Too hot, even for me! That is how the stones turned into lime for painting houses white."
       },
       "prompt": {
         "es": "Señalad las dos calas con el dedo. ¿A cuál hemos llegado primero?",
@@ -386,9 +386,9 @@
         "en": "The smugglers’ secret"
       },
       "story": {
-        "es": "Pasado el caló, mirad al suelo a la izquierda: hay un agujero cuadrado. Es un «secret»: allí escondían cosas que llegaban por mar. ¡No entréis!",
-        "ca": "Passat el caló, mirau a terra a l’esquerra: hi ha un forat quadrat. És un «secret»: hi amagaven coses que arribaven per mar. No hi entreu!",
-        "en": "Past the inlet, look at the ground on your left: there is a square hole. It is a “secret”, where smugglers hid what came in by sea. Don’t climb in!"
+        "es": "Pasada la calita, mirad al suelo, a la izquierda. ¿Veis un agujero cuadrado? ¡Es un secreto! Así llamaban a los escondites donde los contrabandistas guardaban lo que llegaba por mar. ¡No entréis!",
+        "ca": "Passat el caló, mirau a terra, a l’esquerra. Veis un forat quadrat? És un secret! Així en deien, dels amagatalls on els contrabandistes guardaven el que arribava per mar. No hi entreu!",
+        "en": "Past the inlet, look at the ground on your left. Can you see a square hole? It’s a secret! That was the name for the places where smugglers hid what came in by sea. Don’t climb in!"
       },
       "prompt": {
         "es": "Última pista: en las rocas del camino hay conchas y caracoles de piedra. ¿Quién encuentra uno?",

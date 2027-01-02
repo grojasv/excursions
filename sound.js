@@ -2,7 +2,7 @@
  * app.json "sound") and the mascot's voice (kit/speech.js: recorded lines, and the phone's voice for the rest). One mute silences
  * both, and the vibration that comes with the sounds. Moments only: the jingle when Sargui is tapped and on wins, success and error
  * where they happen; ordinary button taps stay silent.
- * Sound.play('jingle'), Sound.speak(text, lang), Sound.muted, Sound.setMuted(true). */
+ * Sound.play('jingle'), Sound.speak(text, lang), Sound.keep(texts, lang) for the recordings offline, Sound.muted, Sound.setMuted(true). */
 (function () {
   'use strict';
   const KEY = 'excursions.mute'; // the app's storage prefix (App.ID), written out: this file loads first
@@ -17,7 +17,18 @@
   // The voice is the kit's (kit/speech.js): a recorded clip when the line has one, else the phone's best voice.
   const Speech = Kit?.speech;
   const talk = (on) => document.body.classList.toggle('talking', on);
-  Speech?.start({ id: KEY.slice(0, -'.mute'.length), onStart: () => talk(true), onEnd: () => talk(false) });
+  Speech?.start({ id: KEY.slice(0, -'.mute'.length), preload: false, onStart: () => talk(true), onEnd: () => talk(false) });
+  // Brings the recordings of some texts to the phone, to have them with no signal: Sargui's own lines when the app opens (app.js), and a
+  // walk's stories when its page is opened (walks.js). The kit brings everything listed under a name, so each call has one of its own.
+  let calls = 0;
+  async function keep(texts, lang) {
+    if (!Speech || navigator.onLine === false) return 0;
+    const { clips } = await Speech.load(), name = `here-${++calls}`;
+    const keys = texts.flatMap(Speech.sentences).map(Speech.key).filter((k) => clips[lang]?.[k]);
+    if (!keys.length) return 0;
+    clips[name] = Object.fromEntries(keys.map((k) => [k, clips[lang][k]]));
+    return Speech.preload(name).catch(() => 0);
+  }
   let pending = 0;
   // A line waits for a sound that is still playing (the jingle), so the voice never talks over it.
   function speak(text, lang) {
@@ -29,7 +40,7 @@
   }
 
   window.Sound = {
-    speak,
+    speak, keep,
     hush() { clearTimeout(pending); Speech?.stop(); talk(false); },
     get muted() { return muted; },
     setMuted(v) {

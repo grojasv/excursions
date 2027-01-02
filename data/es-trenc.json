@@ -249,9 +249,9 @@
         "en": "Who broke es Trenc?"
       },
       "story": {
-        "es": "El agua de aquí detrás, cuando quiere salir al mar, rompe las dunas. ¡Por eso se llama es Trenc! Pero hay quien cuenta que fue una ola gigante.",
+        "es": "Cuando el agua de aquí detrás quiere salir al mar, rompe las dunas. Aquí, «trencar» quiere decir romper. ¡Por eso se llama es Trenc! Pero hay quien cuenta que fue una ola gigante.",
         "ca": "L’aigua d’aquí darrere, quan vol sortir a la mar, trenca les dunes. Per això es diu es Trenc! Però hi ha qui conta que va ser una ona gegant.",
-        "en": "When the water behind the beach wants to reach the sea, it breaks through the dunes. “Trencar” means “to break”! But some people say a giant wave did it."
+        "en": "When the water behind the beach wants to reach the sea, it breaks through the dunes. Here, “trencar” means to break. That is why the beach is called es Trenc! But some people say a giant wave did it."
       },
       "prompt": {
         "es": "¿Quién vive en el estanque? Contad todos los pájaros que veáis.",
@@ -286,9 +286,9 @@
         "en": "Who moved?"
       },
       "story": {
-        "es": "Los hicieron hacia 1940, bien escondidos detrás de las dunas. Ahora algunos están junto al agua. No han andado ellos: es la playa, que se encoge.",
-        "ca": "Els varen fer cap al 1940, ben amagats darrere les dunes. Ara n’hi ha que són vora l’aigua. No han caminat ells: és la platja, que es fa petita.",
-        "en": "They were built around 1940, well hidden behind the dunes. Now some are right by the water. They didn’t walk there: the beach is shrinking."
+        "es": "Hicieron estos búnkeres hacia 1940, bien escondidos detrás de las dunas. Ahora algunos están junto al agua. No han andado ellos: ¡es la playa, que se encoge!",
+        "ca": "Varen fer aquests búnquers cap al 1940, ben amagats darrere les dunes. Ara n’hi ha que són vora l’aigua. No han caminat ells: és la platja, que es fa petita!",
+        "en": "These bunkers were built around 1940, well hidden behind the dunes. Now some are right by the water. They didn’t walk there: the beach is shrinking!"
       },
       "prompt": {
         "es": "En 2014, unos artistas pintaron versos en ellos. ¿Queda alguna letra?",
@@ -304,9 +304,9 @@
         "en": "Who turns the stones over?"
       },
       "story": {
-        "es": "¡El vuelvepiedras! Tiene las patas naranjas y con el pico gira piedrecitas para comer lo que hay debajo. Viene del norte frío a pasar aquí el invierno.",
-        "ca": "El girapedres! Té les potes taronja i amb el bec gira pedretes per menjar el que hi ha davall. Ve del nord fred a passar l’hivern aquí.",
-        "en": "The turnstone! It has orange legs and flips little stones with its beak to eat what is underneath. It comes from the cold north to spend the winter here."
+        "es": "¡Es el vuelvepiedras! Viene del norte frío a pasar aquí el invierno. Tiene las patas naranjas y con el pico gira piedrecitas para comer lo que hay debajo. ¡Ay, que puedo ser yo!",
+        "ca": "És el girapedres! Ve del nord fred a passar l’hivern aquí. Té les potes taronja i amb el bec gira pedretes per menjar el que hi ha davall. Ai, que puc ser jo!",
+        "en": "It’s the turnstone! It comes from the cold north to spend the winter here. It has orange legs and flips little stones with its beak to eat what is underneath. Oh no, that could be me!"
       },
       "prompt": {
         "es": "Buscad caracolillos pegados a la roca, sin arrancarlos. ¿Hay más arriba o junto al agua?",
@@ -323,9 +323,9 @@
         "en": "Where does salt come from?"
       },
       "story": {
-        "es": "¡De aquí! Un motor coge agua del mar y la manda por un canal hasta unos estanques. Allí el sol seca el agua y queda la sal.",
-        "ca": "D’aquí! Un motor agafa aigua de la mar i l’envia per un canal fins a uns estanys. Allà el sol eixuga l’aigua i queda la sal.",
-        "en": "From here! An engine pumps water from the sea and sends it along a canal to some ponds. There the sun dries up the water and leaves the salt."
+        "es": "¡Sale de aquí mismo! Un motor coge agua del mar y la manda por un canal hasta unos estanques. Allí el sol seca el agua y queda la sal.",
+        "ca": "Surt d’aquí mateix! Un motor agafa aigua de la mar i l’envia per un canal fins a uns estanys. Allà el sol eixuga l’aigua i queda la sal.",
+        "en": "It comes from right here! An engine pumps water from the sea and sends it along a canal to some ponds. There the sun dries up the water and leaves the salt."
       },
       "prompt": {
         "es": "Mojaos un dedo en el mar y probadlo. ¿A qué comida os recuerda?",
@@ -341,9 +341,9 @@
         "en": "Who holds up the dunes?"
       },
       "story": {
-        "es": "¡Las plantas! El viento trae la arena, y ellas la paran grano a grano. Cuando la duna sube, la planta también crece para no quedar enterrada.",
-        "ca": "Les plantes! El vent du l’arena, i elles l’aturen gra a gra. Quan la duna puja, la planta també creix per no quedar enterrada.",
-        "en": "Plants! The wind brings the sand, and they stop it grain by grain. As the dune gets higher, the plant grows too, so it is never buried."
+        "es": "¡Son las plantas! El viento trae la arena, y ellas la paran grano a grano. Cuando la duna sube, la planta también crece para no quedar enterrada.",
+        "ca": "Són les plantes! El vent du l’arena, i elles l’aturen gra a gra. Quan la duna puja, la planta també creix per no quedar enterrada.",
+        "en": "The plants do it! The wind brings the sand, and they stop it grain by grain. As the dune gets higher, the plant grows too, so it is never buried."
       },
       "prompt": {
         "es": "Encontrad la planta que tiene más arena amontonada a sus pies.",

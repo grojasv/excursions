@@ -6,7 +6,7 @@
 // SHELL lists every file the app needs offline (scripts/validate.mjs checks that each one exists).
 // The recorded voice clips are not in it: kit/speech.js keeps them in its own cache, `<repo>-speech`, across releases
 // (their file names never change meaning), so this worker leaves that cache and those requests alone.
-const CACHE = 'excursions-0.8.0';
+const CACHE = 'excursions-0.9.0';
 const PHOTOS = 'excursions-photos'; // the walks' photos: stored when a walk's page is opened (walks.js), kept across versions
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fx.js', 'stamps.js', 'walks.js', 'journal.js', 'island.js', 'mascot.js', 'sound.js', 'manifest.webmanifest', 'CHANGELOG.md', 'app.json',
   'kit/core.js', 'kit/turn.js', 'kit/i18n.js', 'kit/intro.js', 'kit/update.js', 'kit/install.js', 'kit/news.js', 'kit/footer.js', 'kit/backup.js', 'kit/season.js', 'kit/secrets.js', 'kit/speech.js', 'kit/sound.js', 'kit/share.js', 'kit/kit.css',

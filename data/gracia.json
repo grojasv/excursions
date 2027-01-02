@@ -409,13 +409,13 @@
       },
       "story": {
         "es": "Hace 500 años, la gente iba en procesión a Gràcia para pedir que se acabara la peste, una enfermedad muy mala. Cuentan que esta cruz recuerda a dos mujeres que murieron por el camino. Muchos caminantes grabaron cruces pequeñas en ella.",
-        "ca": "Fa 500 anys, la gent anava en processó a Gràcia per demanar que s’acabàs la pesta, una malaltia molt dolenta. Conten que aquesta creu recorda dues dones que moriren pel camí. Molts de caminants hi gravaren creus petites.",
-        "en": "500 years ago, people walked to Gràcia together to pray for the end of the plague, a terrible illness. They say this cross remembers two women who died on the way. Many walkers scratched little crosses in the stone."
+        "ca": "Fa 500 anys, la gent anava en processó a Gràcia per demanar que s’acabàs la pesta, una malaltia molt dolenta. Conten que aquesta creu recorda dues dones que varen morir pel camí. Molts de caminants hi varen gravar creus petites.",
+        "en": "500 years ago, people walked to Gràcia together to pray for the end of the plague, a terrible illness. They say this cross is in memory of two women who died on the way. Many walkers scratched little crosses in the stone."
       },
       "prompt": {
-        "es": "Buscad cruces pequeñas en la piedra. ¿Cuántas encontráis? (Mirad, ¡pero no grabéis ninguna!)",
-        "ca": "Cercau creus petites a la pedra. Quantes en trobau? (Mirau, però no n’hi graveu cap!)",
-        "en": "Look for little crosses in the stone. How many can you find? (Look, but don’t scratch any!)"
+        "es": "Buscad cruces pequeñas en la piedra. ¿Cuántas encontráis? Mirad, ¡pero no grabéis ninguna!",
+        "ca": "Cercau creus petites a la pedra. Quantes en trobau? Mirau, però no n’hi graveu cap!",
+        "en": "Look for little crosses in the stone. How many can you find? Look, but don’t scratch any!"
       }
     },
     "gegant": {
@@ -444,13 +444,13 @@
         "en": "Sixteen bends in a row"
       },
       "story": {
-        "es": "Este camino hace dieciséis curvas seguidas. ¿Por qué no sube recto? ¡Porque sería demasiado empinado! En zigzag se anda más, pero cansa menos. La gente de Llucmajor sube por aquí desde hace más de 500 años.",
-        "ca": "Aquest camí fa setze revolts seguits. Per què no puja tot dret? Perquè seria massa costerut! Fent ziga-zagues es camina més, però cansa menys. La gent de Llucmajor hi puja des de fa més de 500 anys.",
-        "en": "This lane has sixteen bends in a row. Why doesn’t it go straight up? It would be far too steep! A zigzag is longer but less tiring. People from Llucmajor have been walking up here for more than 500 years."
+        "es": "¡Este camino parece una serpiente, y a mí las serpientes no me gustan nada! ¿Por qué no sube recto? Porque sería demasiado empinado. En zigzag se anda más, pero cansa menos. La gente de Llucmajor sube desde hace más de 500 años.",
+        "ca": "Aquest camí pareix una serp, i a mi les serps no m’agraden gens! Per què no puja tot dret? Perquè seria massa costerut. Fent ziga-zagues es camina més, però cansa menys. La gent de Llucmajor hi puja des de fa més de 500 anys.",
+        "en": "This lane looks like a snake, and I don’t like snakes at all! Why doesn’t it go straight up? It would be far too steep. A zigzag is longer but less tiring. People from Llucmajor have been walking up here for more than 500 years."
       },
       "prompt": {
         "es": "Contad las curvas en voz alta. ¿Os salen dieciséis?",
-        "ca": "Comptau els revolts en veu alta. Us en surten setze?",
+        "ca": "Comptau els revolts en veu alta. Vos en surten setze?",
         "en": "Count the bends out loud. Do you get sixteen?"
       }
     },
@@ -506,7 +506,7 @@
       },
       "story": {
         "es": "Hace unos 600 años, fray Antoni Caldés, de Llucmajor, y sus compañeros vivían bajo esta roca, en una cueva. Tenían una fuente pequeña y poco más. Después, para hacer la iglesia de ahora, ¡tuvieron que romper la roca con explosiones!",
-        "ca": "Fa uns 600 anys, fra Antoni Caldés, de Llucmajor, i els seus companys vivien davall aquesta roca, dins una cova. Tenien una font petita i poca cosa més. Després, per fer l’església d’ara, hagueren de rompre la roca amb explosions!",
+        "ca": "Fa uns 600 anys, fra Antoni Caldés, de Llucmajor, i els seus companys vivien davall aquesta roca, dins una cova. Tenien una font petita i poc més. Després, per fer l’església d’ara, varen haver de rompre la roca amb explosions!",
         "en": "About 600 years ago, a friar from Llucmajor, Antoni Caldés, and his companions lived under this rock, in a cave. They had a little spring and not much else. Later, to build today’s church, people had to blow up bits of the rock!"
       },
       "prompt": {

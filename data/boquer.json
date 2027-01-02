@@ -292,9 +292,9 @@
         "en": "A name three thousand years old"
       },
       "story": {
-        "es": "Bóquer viene de Bocchoris. Así se llamaba un pueblo que nació en este valle hace unos tres mil años. Más adelante buscaremos sus piedras.",
-        "ca": "Bóquer ve de Bocchoris. Així es deia un poble que va néixer en aquesta vall fa uns tres mil anys. Més endavant en cercarem les pedres.",
-        "en": "The name Bóquer comes from Bocchoris, a town that began in this valley about three thousand years ago. We will look for its stones later on."
+        "es": "Escuchad bien esto: ¡Bocchoris! No, no he estornudado. Así se llamaba un pueblo que nació en este valle hace unos tres mil años. De aquel nombre viene Bóquer. Más adelante buscaremos sus piedras.",
+        "ca": "Escoltau bé això: Bocchoris! No, no he esternudat. Així es deia un poble que va néixer en aquesta vall fa uns tres mil anys. D’aquell nom ve Bóquer. Més endavant en cercarem les pedres.",
+        "en": "Listen to this: Bocchoris! No, I didn’t sneeze. It was the name of a town that began in this valley about three thousand years ago. Bóquer comes from that name. We will look for the town’s stones later on."
       },
       "prompt": {
         "es": "Si hoy hicierais un pueblo aquí, ¿qué nombre le pondríais?",
@@ -328,7 +328,7 @@
         "en": "The broom palm"
       },
       "story": {
-        "es": "Esta palmera bajita se llama palmito; aquí le dicen «garballó». Con sus hojas secas, la gente hacía escobas, esteras y capazos.",
+        "es": "Esta palmera bajita es el palmito, y aquí la llaman garballó. Con sus hojas secas, la gente hacía escobas, esteras y capazos.",
         "ca": "Aquesta palmera baixeta es diu garballó. Amb les fulles seques, la gent feia graneres, estores i senalles.",
         "en": "This short palm tree is called “garballó” here. People used its dry leaves to make brooms, mats and baskets."
       },
@@ -346,13 +346,13 @@
         "en": "The sling champions"
       },
       "story": {
-        "es": "Encima de los pinos están las piedras de Bocchoris. Sus honderos lanzaban piedras con tanta puntería que Cartago y Roma los querían en sus ejércitos.",
-        "ca": "Damunt els pins hi ha les pedres de Bocchoris. Els seus foners tiraven pedres amb tanta punteria que Cartago i Roma els volien als seus exèrcits.",
-        "en": "The stones of Bocchoris are up above the pines. Its people were such good shots with a sling that both Carthage and Rome wanted them in their armies."
+        "es": "Más arriba de los pinos están las piedras de Bocchoris. Su gente lanzaba piedras con una honda, ¡y qué puntería! Tanto Cartago como Roma los querían en sus ejércitos.",
+        "ca": "Més amunt dels pins hi ha les pedres de Bocchoris. La seva gent tirava pedres amb una fona, i quina punteria! Tant Cartago com Roma els volien als seus exèrcits.",
+        "en": "The stones of Bocchoris are up above the pines. Its people threw stones with a sling, and what good shots they were! Both Carthage and Rome wanted them in their armies."
       },
       "prompt": {
-        "es": "¿Quién encuentra primero una hilera de rocas muy grandes, encima de los pinos?",
-        "ca": "Qui troba primer una filera de roques molt grosses, damunt els pins?",
+        "es": "¿Quién encuentra primero una hilera de rocas muy grandes, más arriba de los pinos?",
+        "ca": "Qui troba primer una filera de roques molt grosses, més amunt dels pins?",
         "en": "Who can be first to spot a row of very big rocks above the pines?"
       }
     },
@@ -365,7 +365,7 @@
         "en": "The bush that wanted to be a tree"
       },
       "story": {
-        "es": "Las cabras salvajes del valle comen muchas plantas. Pero la mata, o lentisco, que suele ser un arbusto, aquí ha crecido hasta parecer un árbol.",
+        "es": "Las cabras salvajes del valle comen muchas plantas. Pero el lentisco, que suele ser un arbusto, aquí ha crecido hasta parecer un árbol.",
         "ca": "Les cabres salvatges de la vall mengen moltes plantes. Però la mata, que sol ser un arbust, aquí ha crescut fins a fer-se com un arbre.",
         "en": "The wild goats of the valley eat lots of plants. But the mastic, which is usually a bush, has grown here until it looks like a tree."
       },
@@ -383,9 +383,9 @@
         "en": "The falcon from Madagascar"
       },
       "story": {
-        "es": "El halcón de Eleonora pasa el invierno en Madagascar, una isla junto a África. Cada primavera vuelve volando para criar en los acantilados del norte de Mallorca.",
-        "ca": "El falcó marí passa l’hivern a Madagascar, una illa devora Àfrica. Cada primavera torna volant per criar als penya-segats del nord de Mallorca.",
-        "en": "Eleonora’s falcon spends the winter in Madagascar, an island near Africa. Every spring it flies back to raise its chicks on the cliffs of northern Mallorca."
+        "es": "El halcón de Eleonora pasa el invierno en Madagascar, una isla junto a África. Cada primavera vuelve volando para criar en los acantilados del norte de Mallorca. ¡Y yo me canso solo con cruzar el camino!",
+        "ca": "El falcó marí passa l’hivern a Madagascar, una illa devora Àfrica. Cada primavera torna volant per criar als penya-segats del nord de Mallorca. I jo em cans només de travessar el camí!",
+        "en": "Eleonora’s falcon spends the winter in Madagascar, an island near Africa. Every spring it flies back to raise its chicks on the cliffs of northern Mallorca. I get tired just crossing the path!"
       },
       "prompt": {
         "es": "Cerrad los ojos y respirad hondo. ¿Llega ya el olor del mar?",

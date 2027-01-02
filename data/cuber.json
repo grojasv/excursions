@@ -318,9 +318,9 @@
         "en": "The sea, up in the mountains"
       },
       "story": {
-        "es": "Estas rocas se formaron en el fondo del mar, hace millones y millones de años. Por eso tienen trocitos de concha metidos dentro.",
-        "ca": "Aquestes roques es varen fer al fons de la mar, fa milions i milions d’anys. Per això hi ha trossets de closca aficats a dins.",
-        "en": "These rocks were made at the bottom of the sea, millions and millions of years ago. That is why there are little bits of shell inside them."
+        "es": "¡Estáis pisando el fondo del mar! Estas rocas se formaron allí hace millones y millones de años. Por eso tienen trocitos de concha metidos dentro.",
+        "ca": "Estau trepitjant el fons de la mar! Aquestes roques s’hi varen fer fa milions i milions d’anys. Per això tenen trossets de closca aficats a dins.",
+        "en": "You are standing on the bottom of the sea! These rocks were made there, millions and millions of years ago. That is why they have little bits of shell inside them."
       },
       "prompt": {
         "es": "Buscad una raya blanca y curva. ¿Podría ser una concha?",
@@ -336,9 +336,9 @@
         "en": "The water slide"
       },
       "story": {
-        "es": "Una parte del agua que beben en Palma viene de aquí. No necesita ningún motor para llegar: todo el camino es cuesta abajo.",
-        "ca": "Una part de l’aigua que beuen a Palma ve d’aquí. No li cal cap motor per arribar-hi: tot el camí fa baixada.",
-        "en": "Some of the water people drink in Palma comes from here. It needs no engine to get there: it is downhill all the way."
+        "es": "Una parte del agua que beben en Palma viene de aquí. ¿Y cómo llega? ¡Como por un tobogán! No necesita ningún motor, porque todo el camino es cuesta abajo.",
+        "ca": "Una part de l’aigua que beuen a Palma ve d’aquí. I com hi arriba? Com per un tobogan! No li cal cap motor, perquè tot el camí fa baixada.",
+        "en": "Some of the water people drink in Palma comes from here. And how does it get there? Like going down a slide! It needs no engine, because it is downhill all the way."
       },
       "prompt": {
         "es": "La presa mide 200 metros de largo. Adivinad: ¿cuántos pasos vuestros son?",
@@ -355,9 +355,9 @@
         "en": "The biggest wings"
       },
       "story": {
-        "es": "El buitre negro es el ave rapaz más grande de Europa. Con las alas abiertas mide dos metros y medio, y a menudo vuela por encima de Cúber.",
-        "ca": "El voltor negre és l’ocell de presa més gros d’Europa. Amb les ales obertes fa dos metres i mig, i sovint vola per damunt Cúber.",
-        "en": "The black vulture is the biggest bird of prey in Europe. Its open wings measure two and a half metres, and it often flies over Cúber."
+        "es": "El buitre negro es el ave rapaz más grande de Europa. ¡Con las alas abiertas mide dos metros y medio! A menudo vuela por encima de Cúber, y yo, por si acaso, me escondo debajo de una piedra.",
+        "ca": "El voltor negre és l’ocell de presa més gros d’Europa. Amb les ales obertes fa dos metres i mig! Sovint vola per damunt Cúber, i jo, per si de cas, m’amag davall una pedra.",
+        "en": "The black vulture is the biggest bird of prey in Europe. Its open wings measure two and a half metres! It often flies over Cúber, so I hide under a stone, just in case."
       },
       "prompt": {
         "es": "Poneos en fila con los brazos abiertos. ¿Cuántos tenéis que ser para hacer un buitre?",
@@ -392,9 +392,9 @@
         "en": "Very old horns"
       },
       "story": {
-        "es": "Las vacas mallorquinas tienen los cuernos como los toros de Costitx. Son tres cabezas de bronce que la gente de aquí hizo hace más de dos mil años.",
-        "ca": "Les vaques mallorquines tenen les banyes com els bous de Costitx. Són tres caps de bronze que la gent d’aquí va fer fa més de dos mil anys.",
-        "en": "Mallorcan cows have horns like the bulls of Costitx. Those are three bronze heads that people on this island made more than two thousand years ago."
+        "es": "Hace más de dos mil años, la gente de aquí hizo tres cabezas de toro de bronce. Son los toros de Costitx. ¿Y sabéis qué? ¡Las vacas mallorquinas todavía tienen unos cuernos como los suyos!",
+        "ca": "Fa més de dos mil anys, la gent d’aquí va fer tres caps de bou de bronze. Són els bous de Costitx. I sabeu què? Les vaques mallorquines encara tenen unes banyes com les seves!",
+        "en": "More than two thousand years ago, people on this island made three bull’s heads out of bronze. They are the bulls of Costitx. And guess what? Mallorcan cows still have horns like theirs!"
       },
       "prompt": {
         "es": "Dibujad con el dedo, en el aire, la forma de unos cuernos.",

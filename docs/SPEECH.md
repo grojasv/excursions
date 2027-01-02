@@ -3,6 +3,24 @@
 Every RV Labs app speaks through `kit/speech.js`. A line that has a **recording** plays it; every other text is read by the
 **best voice the phone has**. The app only ever calls `Kit.speech.say(text, { lang })` (the skeleton does it through `Sound.speak`).
 
+## Sargui's voice
+Sargui has a voice of his own, the same one in the three languages, and it tells the stories of the stops too (`speech/phrases.mjs`). The
+rest of this page is the kit's, for every app; here only its player and its `--check` are used (`"provider": "external"`).
+
+- **Who he is:** a young adventure guide, light, cheerful and playful: a voice invented from a description, nobody's real one
+  (`speech/sargui.flac`). The family chose it by ear among three, on 1 January 2027. Changing that file, or the `settings` in
+  `speech/config.json`, records everything again.
+- **How he speaks:** Spanish and English with Chatterbox, where an exclamation gets more life (`lively`) than a fact (`calm`). Catalan
+  with F5-CaTTS, so that it is really Catalan, and Chatterbox then gives it Sargui's voice. All of it on this computer: nothing is sent.
+- **Recording:** `speech/setup.sh` once (about 12 GB outside the repo, needs `uv`), then `npm run speech -- ca`, `es` or `en`, and commit
+  `speech/`. Half a minute a sentence on six cores, 6 GB of memory, one language at a time. It can be stopped and run again.
+- **The check:** Whisper listens to every take, writing its numbers in words, and up to four are tried. After its last word the voice
+  sometimes adds an echo or nonsense: it is cut off where there is a pause, or the take is not used. What is still doubtful is kept in `speech/takes.json`, with
+  what was heard: `-- --doubts` lists it, to listen to, and `-- --redo <key>` tries others.
+- **Numbers and hard names** are spelt for the voice in `respell` (`speech/config.json`). A number with no words there stops the recorder.
+- **In the app** (`Sound.keep`): his own lines come down when the app opens, and a walk's stories when its page is opened.
+- **Licences:** `speech/LICENSE.md`, and the credit in the footer's More.
+
 ## How a line is said
 1. A line is said sentence by sentence. `speech/manifest.json` maps the key of each sentence (a hash of its exact text) to a clip.
    When every sentence of the line has one, the clips play one after another; otherwise the phone reads the whole line, so a line
@@ -93,7 +111,7 @@ keeps the skeleton's voice as it is. Pick one in `speech/config.json` (`provider
 
 | Mascot | App | Voice | Speaker | Speed | Why |
 |---|---|---|---|---|---|
-| Sargui | excursions | `es_ES-davefx-medium` | | 1 | the template's default: change it in a new app |
+| Sargui | excursions | a voice of his own (above) | | | a young guide, light and cheerful, in the three languages |
 | Bolo | padel-score | `es_ES-davefx-medium` | | 1.1 | a bouncy ball calling the score: lively |
 | El Titán | gym-coach | kokoro `em_santa` (`es-419`, delivery); EN kokoro `am_santa` (`en-us`, delivery); no Catalan clips | | shout 1.28 × 1.04, calm 1.05 × 0.97 | a luchador coach: big, warm, shouting the hype and steady on the form |
 | Sello | bitacora | `es_ES-sharvard-medium` | 1 (female) | 0.92 | an old travel journal: calm, unhurried |

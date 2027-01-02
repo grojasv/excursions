@@ -1,9 +1,38 @@
 {
- "langs":["es","ca","en"],
- "provider":"piper",
- "voices":{
-  "es":{"voice":"es_ES-davefx-medium"},
-  "ca":{"voice":"ca_ES-upc_pau-x_low"},
-  "en":{"provider":"kokoro","voice":"am_michael"}
- }
+  "langs": [],
+  "voices": {
+    "es": {
+      "provider": "external",
+      "voice": "sargui chatterbox-es-es",
+      "settings": { "lively": 0.85, "calm": 0.6, "cfg": 0.5, "rms": 0.1, "peak": 0.89 },
+      "respell": {
+        "15": "quince", "22": "veintidós", "41": "cuarenta y uno", "46 km²": "cuarenta y seis kilómetros cuadrados", "50": "cincuenta", "200": "doscientos", "300": "trescientos",
+        "500": "quinientos", "543": "quinientos cuarenta y tres", "600": "seiscientos", "700": "setecientos", "1394": "mil trescientos noventa y cuatro", "1612": "mil seiscientos doce",
+        "1804": "mil ochocientos cuatro", "1826": "mil ochocientos veintiséis", "1910": "mil novecientos diez", "1977": "mil novecientos setenta y siete", "2001": "dos mil uno",
+        "150": "ciento cincuenta", "1500": "mil quinientos", "1696": "mil seiscientos noventa y seis", "1871": "mil ochocientos setenta y uno", "1940": "mil novecientos cuarenta", "2014": "dos mil catorce"
+      }
+    },
+    "ca": {
+      "provider": "external",
+      "voice": "sargui f5-cattts-small",
+      "settings": { "speed": 0.9, "cfg": 1.2, "steps": 16, "rms": 0.1, "peak": 0.89 },
+      "respell": {
+        "15": "quinze", "22": "vint-i-dos", "41": "quaranta-un", "46 km²": "quaranta-sis quilòmetres quadrats", "50": "cinquanta", "200": "dos-cents", "300": "tres-cents",
+        "500": "cinc-cents", "543": "cinc-cents quaranta-tres", "600": "sis-cents", "700": "set-cents", "1394": "mil tres-cents noranta-quatre", "1612": "mil sis-cents dotze",
+        "1804": "mil vuit-cents quatre", "1826": "mil vuit-cents vint-i-sis", "1910": "mil nou-cents deu", "1977": "mil nou-cents setanta-set", "2001": "dos mil u",
+        "150": "cent cinquanta", "1500": "mil cinc-cents", "1696": "mil sis-cents noranta-sis", "1871": "mil vuit-cents setanta-un", "1940": "mil nou-cents quaranta", "2014": "dos mil catorze"
+      }
+    },
+    "en": {
+      "provider": "external",
+      "voice": "sargui chatterbox-v3",
+      "settings": { "lively": 0.85, "calm": 0.6, "cfg": 0.5, "rms": 0.1, "peak": 0.89 },
+      "respell": {
+        "15": "fifteen", "22": "twenty-two", "41": "forty-one", "46 km²": "forty-six square kilometres", "50": "fifty", "200": "two hundred", "300": "three hundred",
+        "500": "five hundred", "543": "five hundred and forty-three", "600": "six hundred", "700": "seven hundred", "1394": "thirteen ninety-four", "1612": "sixteen twelve",
+        "1804": "eighteen oh four", "1826": "eighteen twenty-six", "1910": "nineteen ten", "1977": "nineteen seventy-seven", "2001": "two thousand and one",
+        "150": "a hundred and fifty", "1,500": "one thousand five hundred", "1696": "sixteen ninety-six", "1871": "eighteen seventy-one", "1940": "nineteen forty", "2014": "twenty fourteen"
+      }
+    }
+  }
 }

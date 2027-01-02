@@ -2,6 +2,23 @@
 
 All notable changes to Excursions. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/). New feature = minor, fix or content tweak = patch.
 
+## [0.9.0] - 2027-01-02
+### Added
+- **Sargui has a voice of his own**, the same one in Catalan, Spanish and English: a young guide, light and cheerful, invented from a description, as the puppets of Laboratorio Mellis are. An exclamation is said with more life than a fact, and a recogniser listens to every sentence (`speech/record.mjs`, `speech/voice.py`, `docs/SPEECH.md`).
+- **The stories of every stop are recorded**, about 440 sentences a language; until now the phone's voice read them. A walk's recordings come down when its page is opened, to have them with no signal; when the app opens, only Sargui's own lines do.
+- More to say when he is tapped (eight lines, not two) and when a stamp is won.
+- The credit of the voice, in the footer's More.
+- **Swipe from photo to photo**: a walk's photos are side by side and follow the finger. Tapping one still enlarges it, and then the finger moves about it. The arrows stay, for a computer or a screen reader.
+### Changed
+- **The stories were reviewed to be heard**, not only read: 49 of the 73 stops have new wording in the three languages, with shorter sentences, no brackets and a few jokes of Sargui's own. The same pass corrected mistakes (Spanish "caló" for a cove, stones that seemed to be on top of the pines, a name explained in only one language). Only the lizards of sa Dragonera say less than before: it is their kind that lives nowhere else, as the species also lives on Cabrera.
+- "1.500" is written "1500" in Spanish and Catalan: a voice took its dot for the end of the sentence.
+- Service worker cache `excursions-0.9.0`.
+### Fixed
+- A walk says that it works with no signal once its stories are stored too, not only its photos.
+- With large text, an open photo no longer pushes its buttons off a small screen.
+### Removed
+- The GitHub workflow that recorded the old voices (Piper and Kokoro): these are recorded by hand.
+
 ## [0.8.0] - 2027-01-01
 ### Added
 - Delete walks: folded away at the end of the footer's More, a list of the saved visits, each with its button. It asks first. When a place has no visit left, the island shows it in pencil again and the app forgets the route it was on.

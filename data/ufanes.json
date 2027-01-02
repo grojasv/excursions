@@ -248,9 +248,9 @@
         "en": "Two estates, one landscape"
       },
       "story": {
-        "es": "Las casas de Gabellí Gran y Gabellí Petit eran el corazón de dos fincas agrícolas. Las fuentes y su entorno están protegidos desde 2001.",
-        "ca": "Les cases de Gabellí Gran i Gabellí Petit eren el cor de dues finques agrícoles. Les fonts i el seu entorn estan protegits des del 2001.",
-        "en": "Gabellí Gran and Gabellí Petit each had a farmhouse where people ran the estate. The springs and the land around them have been protected since 2001."
+        "es": "Gabellí Gran y Gabellí Petit parecen dos hermanos, ¡pero son dos fincas! Cada una tenía sus casas y sus campos. Las fuentes y sus alrededores están protegidos desde 2001.",
+        "ca": "Gabellí Gran i Gabellí Petit pareixen dos germans, però són dues finques! Cada una tenia les seves cases i els seus camps. Les fonts i els voltants estan protegits des del 2001.",
+        "en": "Gabellí Gran and Gabellí Petit sound like two brothers, Big and Little, but they are two estates! Each had its own farmhouse and fields. The springs and the land around them have been protected since 2001."
       },
       "prompt": {
         "es": "¿Veis dónde terminan los campos y empieza el bosque?",
@@ -267,9 +267,9 @@
         "en": "Who’s rustling the leaves?"
       },
       "story": {
-        "es": "Un mirlo busca comida en el suelo. Entre los arbustos, el chochín esconde un nido redondo cubierto de musgo y líquenes.",
-        "ca": "Una mèl·lera cerca menjar a terra. Entre les mates, el passaforadí amaga un niu rodó cobert de molsa i líquens.",
-        "en": "A blackbird may be hunting under the leaves. In the low bushes a tiny wren hides its ball-shaped nest under moss and lichens."
+        "es": "¡Esta vez no soy yo! Será un mirlo, que busca comida en el suelo. Entre los arbustos, el chochín esconde un nido redondo cubierto de musgo y líquenes.",
+        "ca": "Aquesta vegada no som jo! Deu ser una mèl·lera, que cerca menjar a terra. Entre les mates, el passaforadí amaga un niu rodó cobert de molsa i líquens.",
+        "en": "It’s not me this time! It may be a blackbird, looking for food on the ground. In the low bushes, a tiny wren hides a round nest covered in moss and lichen."
       },
       "prompt": {
         "es": "Quedaos en silencio diez segundos. ¿Cuántos cantos distinguís?",
@@ -285,9 +285,9 @@
         "en": "From sheep shelter to museum"
       },
       "story": {
-        "es": "Aquí descansaban las ovejas. Hoy hay exposiciones y baños. En el desvío, tres grandes losas forman la puerta que queda del antiguo talayot.",
-        "ca": "Aquí descansaven les ovelles. Avui hi ha exposicions i banys. Al desviament, tres grans lloses formen el portal que queda de l’antic talaiot.",
-        "en": "Sheep once rested here. Today the building houses exhibits and toilets. On the side trail, three huge slabs still frame the entrance to a prehistoric stone tower called a talayot."
+        "es": "Aquí dormían la siesta las ovejas. Hoy hay exposiciones y baños, ¡pero para personas! En el desvío, tres losas enormes todavía forman la puerta de un talayot, una torre prehistórica.",
+        "ca": "Aquí feien la sesta les ovelles. Avui hi ha exposicions i banys, però per a persones! Al desviament, tres lloses enormes encara formen el portal d’un talaiot, una torre prehistòrica.",
+        "en": "Sheep used to take their naps here. Today there are exhibits and toilets, but only for people! On the side trail, three huge slabs still form the doorway of a talayot, a prehistoric tower."
       },
       "prompt": {
         "es": "¿Cómo levantaríais la piedra de arriba sin una grúa?",
@@ -304,9 +304,9 @@
         "en": "Where does the water hide?"
       },
       "story": {
-        "es": "La lluvia de una zona de 46 km² alimenta las fuentes. Las dos salidas principales se llaman s’Ufana Grossa y s’Ufana Petita.",
-        "ca": "La pluja d’una zona de 46 km² alimenta les fonts. Les dues sortides principals s’anomenen s’Ufana Grossa i s’Ufana Petita.",
-        "en": "Rain falling across 46 km² feeds the springs. The two main outlets are called s’Ufana Grossa and s’Ufana Petita."
+        "es": "¡La lluvia se mete bajo tierra, viaja a escondidas y sale por aquí cuando quiere! Cae en una zona de cuarenta y seis kilómetros cuadrados. Las dos salidas principales se llaman s’Ufana Grossa y s’Ufana Petita.",
+        "ca": "La pluja es fica davall terra, viatja d’amagat i surt per aquí quan vol! Cau en una zona de quaranta-sis quilòmetres quadrats. Les dues sortides principals es diuen s’Ufana Grossa i s’Ufana Petita.",
+        "en": "Rain slips under the ground, travels in secret and comes out here when it likes! It falls on an area of forty-six square kilometres. The two main springs are called s’Ufana Grossa and s’Ufana Petita."
       },
       "prompt": {
         "es": "¿Qué dibujo se parece más a lo que veis hoy?",
@@ -322,9 +322,9 @@
         "en": "A tree in your ice cream?"
       },
       "story": {
-        "es": "El algarrobo crece con poca agua. Sus vainas se usaban para alimentar al ganado. Hoy la harina de sus semillas ayuda a espesar algunos helados.",
-        "ca": "El garrover creix amb poca aigua. Les garroves servien per alimentar el bestiar. Avui la farina de garroví ajuda a espessir alguns gelats.",
-        "en": "Carob trees need little water. Farmers once fed the pods to livestock. Today the seeds make a thickener used in some ice creams."
+        "es": "El algarrobo crece con poca agua. Antes, sus vainas eran comida para el ganado. Hoy, la harina de sus semillas hace más espesos algunos helados. ¡Yo quiero uno de escarabajo!",
+        "ca": "El garrover creix amb poca aigua. Abans, les garroves eren menjar per al bestiar. Avui, la farina de les llavors fa més espessos alguns gelats. Jo en vull un d’escarabat!",
+        "en": "Carob trees need little water. Farmers once fed the pods to their animals. Today, flour from the seeds makes some ice creams thicker. I’d like a beetle one, please!"
       },
       "prompt": {
         "es": "Buscad una vaina larga y curva sin arrancarla.",
@@ -340,9 +340,9 @@
         "en": "All the way to s’Albufera"
       },
       "story": {
-        "es": "El agua sigue el torrent de Teló. Cerca de la ermita se une a otros torrentes y cruza el llano de Sa Pobla hacia s’Albufera. Una parte llega al mar.",
-        "ca": "L’aigua segueix el torrent de Teló. Devora l’ermita s’ajunta amb altres torrents i travessa el pla de sa Pobla cap a s’Albufera. Una part arriba a la mar.",
-        "en": "The water runs down Torrent de Teló. Near the chapel it joins other streams and crosses the Sa Pobla plain to the wetlands of s’Albufera. Some reaches the sea."
+        "es": "¡Menudo viaje hace el agua! Baja por el torrente de Teló y, cerca de la ermita, se une a otros torrentes. Juntos cruzan el llano de sa Pobla hacia s’Albufera. ¡Una parte llega al mar!",
+        "ca": "Quin viatge que fa l’aigua! Baixa pel torrent de Teló i, devora l’ermita, s’ajunta amb altres torrents. Plegats travessen el pla de sa Pobla cap a s’Albufera. Una part arriba a la mar!",
+        "en": "What a journey the water makes! It runs down Torrent de Teló and joins other streams near the chapel. Together they cross the Sa Pobla plain to the wetlands of s’Albufera. Some of it even reaches the sea!"
       },
       "prompt": {
         "es": "Trazad con el dedo el viaje de una gota hasta el mar.",

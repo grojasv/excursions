@@ -296,9 +296,9 @@
         "en": "Once upon a time, a dragon…"
       },
       "story": {
-        "es": "La isla parece un dragón dormido. Pero el nombre viene de traconaria, una palabra latina: hablaba de las cuevas donde los marineros buscaban agua dulce.",
-        "ca": "L’illa sembla un drac adormit. Però el nom ve de traconaria, una paraula llatina: parlava de les coves on els mariners cercaven aigua dolça.",
-        "en": "The island looks like a sleeping dragon. But its name comes from traconaria, a Latin word for the caves where sailors looked for fresh water."
+        "es": "La isla parece un dragón dormido. ¡No lo despertemos! Pero el nombre viene de una palabra latina, traconaria. Así llamaban a las cuevas donde los marineros buscaban agua dulce.",
+        "ca": "L’illa sembla un drac adormit. No el despertem! Però el nom ve d’una paraula llatina, traconaria. Era el nom de les coves on els mariners cercaven aigua dolça.",
+        "en": "The island looks like a sleeping dragon. Let’s not wake it up! But its name comes from a Latin word, traconaria. That was the word for the caves where sailors looked for fresh water."
       },
       "prompt": {
         "es": "¿Dónde tiene la cabeza el dragón? ¿Y la cola?",
@@ -314,9 +314,9 @@
         "en": "A king rested here too"
       },
       "story": {
-        "es": "Cuando el rey Jaume I iba a conquistar Mallorca, sus barcos pararon primero aquí. Querían descansar y coger agua.",
-        "ca": "Quan el rei Jaume I anava a conquerir Mallorca, els seus vaixells es varen aturar primer aquí. Volien descansar i agafar aigua.",
-        "en": "When King Jaume I was on his way to conquer Mallorca, his ships stopped here first. They wanted to rest and fetch water."
+        "es": "Cuando el rey Jaume Primero iba a conquistar Mallorca, sus barcos hicieron aquí la primera parada. Querían descansar y coger agua. ¡Los reyes también tienen sed!",
+        "ca": "Quan el rei Jaume Primer anava a conquerir Mallorca, els seus vaixells varen fer aquí la primera aturada. Volien descansar i agafar aigua. Els reis també tenen set!",
+        "en": "When King Jaume the First was on his way to conquer Mallorca, his ships made their first stop here. They wanted to rest and fetch water. Kings get thirsty too!"
       },
       "prompt": {
         "es": "Imaginad la cala llena de barcos de madera. ¿Cuántos cabrían?",
@@ -333,9 +333,9 @@
         "en": "Sargui’s family"
       },
       "story": {
-        "es": "Estas lagartijas no viven en ningún otro lugar del mundo. Hay cientos en un trozo como un campo de fútbol, y comen insectos, fruta y flores.",
-        "ca": "Aquestes sargantanes no viuen enlloc més del món. N’hi ha centenars dins un tros com un camp de futbol, i mengen insectes, fruita i flors.",
-        "en": "These lizards live nowhere else in the world. There are hundreds in a space the size of a football pitch, and they eat insects, fruit and flowers."
+        "es": "¡Estas son mis primas! Son de una clase que no vive en ningún otro lugar del mundo. Hay cientos en un trozo como un campo de fútbol, y comen insectos, fruta y flores.",
+        "ca": "Aquestes són les meves cosines! Són d’una casta que no viu enlloc més del món. N’hi ha centenars dins un tros com un camp de futbol, i mengen insectes, fruita i flors.",
+        "en": "Meet my cousins! Their kind lives nowhere else in the world. There are hundreds in a space the size of a football pitch, and they eat insects, fruit and flowers."
       },
       "prompt": {
         "es": "Quedaos quietos como una piedra durante un minuto. ¿Cuántas salen?",
@@ -388,9 +388,9 @@
         "en": "Falcon mountain"
       },
       "story": {
-        "es": "El halcón de Eleonora cría aquí más que en ningún otro lugar de Baleares. En la Edad Media, la gente ya cogía halcones de esta isla para ir a cazar.",
-        "ca": "El falcó marí cria aquí més que enlloc de les Balears. A l’edat mitjana, la gent ja agafava falcons d’aquesta illa per anar a caçar.",
-        "en": "More Eleonora’s falcons nest here than anywhere else in the Balearics. In the Middle Ages, people took falcons from this island to go hunting with them."
+        "es": "¡Aquí arriba, los vecinos tienen alas! El halcón de Eleonora cría aquí más que en ningún otro lugar de Baleares. En la Edad Media, la gente ya cogía halcones de esta isla para cazar con ellos.",
+        "ca": "Aquí dalt, els veïns tenen ales! El falcó marí cria aquí més que enlloc de les Balears. A l’edat mitjana, la gent ja agafava falcons d’aquesta illa per anar a caçar amb ells.",
+        "en": "Up here, the neighbours have wings! More Eleonora’s falcons nest here than anywhere else in the Balearics. In the Middle Ages, people took falcons from this island to go hunting with them."
       },
       "prompt": {
         "es": "Mirad arriba. ¿Qué pájaro vuela sin batir las alas?",
@@ -406,9 +406,9 @@
         "en": "The island people saved"
       },
       "story": {
-        "es": "En 1977 querían hacer aquí una urbanización. Unas 50 personas vinieron y se quedaron días para decir que no. Hoy es un parque natural.",
-        "ca": "El 1977 volien fer-hi una urbanització. Unes 50 persones hi varen venir i s’hi varen quedar dies per dir que no. Avui és un parc natural.",
-        "en": "In 1977 there was a plan to build houses here. About 50 people came and stayed for days to say no. Today it is a nature park."
+        "es": "En 1977 querían hacer aquí una urbanización. Pero unas 50 personas vinieron, se quedaron días y dijeron que no. Hoy es un parque natural. ¡Gracias, de parte de todas las lagartijas!",
+        "ca": "El 1977 hi volien fer una urbanització. Però unes 50 persones varen venir, s’hi varen quedar dies i varen dir que no. Avui és un parc natural. Gràcies, de part de totes les sargantanes!",
+        "en": "In 1977 there was a plan to build houses here. But about 50 people came, stayed for days and said no. Today it is a nature park. Thank you, from all the lizards!"
       },
       "prompt": {
         "es": "¿Qué lugar querríais guardar vosotros para siempre?",

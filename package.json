@@ -9,7 +9,7 @@
     "og": "node scripts/og.mjs",
     "cards": "node scripts/cards.mjs",
     "shots": "node scripts/shots.mjs",
-    "speech": "node kit/tools/speech.mjs"
+    "speech": "node speech/record.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.58.2",

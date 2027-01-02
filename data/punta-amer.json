@@ -301,9 +301,9 @@
         "en": "There are hotels in Cala Millor on one side and in sa Coma on the other. There are none in between, because about forty years ago lots of people stood up for this place."
       },
       "prompt": {
-        "es": "Mirad hacia atrás y luego hacia delante. ¿Qué hay allí que aquí no está?",
-        "ca": "Mirau enrere i després endavant. Què hi ha allà que aquí no hi és?",
-        "en": "Look back, then look ahead. What is there that isn’t here?"
+        "es": "Mirad hacia atrás y luego hacia delante. ¿Qué hay detrás que no hay delante?",
+        "ca": "Mirau enrere i després endavant. Què hi ha darrere que no hi ha davant?",
+        "en": "Look back, then look ahead. What can you see behind you that isn’t in front?"
       }
     },
     "path": {
@@ -351,9 +351,9 @@
         "en": "A message made of smoke"
       },
       "story": {
-        "es": "Si venían barcos enemigos, los torreros avisaban a las otras torres con humo de día y con fuego de noche. Tenían que encender un fuego por cada barco.",
-        "ca": "Si venien vaixells enemics, els torrers avisaven les altres torres amb fum de dia i amb foc de nit. Havien d’encendre un foc per cada vaixell.",
-        "en": "If enemy ships came, the lookouts warned the other towers with smoke by day and fire by night. They had to light one fire for each ship."
+        "es": "¿Cómo avisaríais a las otras torres, sin teléfono? Si venían barcos enemigos, los torreros hacían humo de día y fuego de noche. ¡Tenían que encender un fuego por cada barco!",
+        "ca": "Com avisaríeu les altres torres, sense telèfon? Si venien vaixells enemics, els torrers feien fum de dia i foc de nit. Havien d’encendre un foc per cada vaixell!",
+        "en": "How would you warn the other towers without a phone? If enemy ships came, the lookouts made smoke by day and fire by night. They had to light one fire for each ship!"
       },
       "prompt": {
         "es": "Contad los barcos que veis ahora. ¿Cuántos fuegos encenderíais?",
@@ -369,9 +369,9 @@
         "en": "Long before the pirates"
       },
       "story": {
-        "es": "Estas piedras son lo que queda de un talayot. Lo hicieron miles de años antes que el castillo, y también en un buen lugar para vigilar.",
-        "ca": "Aquestes pedres són el que queda d’un talaiot. El varen fer milers d’anys abans que el castell, i també en un lloc bo per vigilar.",
-        "en": "These stones are what is left of a talayot. It was built thousands of years before the castle, and it was a good place to keep watch too."
+        "es": "Estas piedras son lo que queda de un talayot. Lo hicieron miles de años antes que el castillo, y también en un buen lugar para vigilar. Y para tomar el sol, ¡todavía mejor!",
+        "ca": "Aquestes pedres són el que queda d’un talaiot. El varen fer milers d’anys abans que el castell, i també en un lloc bo per vigilar. I per prendre el sol, encara millor!",
+        "en": "These stones are what is left of a talayot. It was built thousands of years before the castle, and it was a good place to keep watch too. And for lying in the sun, it’s even better!"
       },
       "prompt": {
         "es": "Elegid la piedra más grande. ¿Cuántos como vosotros harían falta para moverla?",

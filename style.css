@@ -217,10 +217,15 @@ body.all-colour[data-route="home"] .brand { color: #fff; text-shadow: 0 1px 4px 
 .viewer .dismiss { flex: 0 0 44px; margin-left: auto; font-size: 1.55rem; }
 .viewer-actions { margin: 12px 0 0; }
 .viewer .zoom { white-space: nowrap; padding-inline: 12px; }
-.viewer .frame { overflow: auto; max-height: 60dvh; cursor: zoom-in; }
-.frame img { width: 100%; display: block; max-height: 60dvh; object-fit: contain; }
-.frame.enlarged { cursor: zoom-out; }
-.frame.enlarged img { width: 225%; max-height: none; max-width: none; }
+.viewer .credit { min-height: 2.6em; } /* two lines always: the photo does not jump from one to the next */
+.viewer .frame { display: flex; gap: 12px; background: var(--tint); border-radius: 12px; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; cursor: zoom-in; }
+.viewer { --tall: min(60dvh, 94dvh - 11.5rem); } /* with large text, a lower photo: the buttons stay in sight */
+.slide { flex: 0 0 100%; max-height: var(--tall); display: grid; align-items: center; scroll-snap-align: center; scroll-snap-stop: always; }
+.frame img { width: 100%; display: block; max-height: var(--tall); object-fit: contain; }
+.frame.first:not(:has(.enlarged)) { touch-action: pan-right pan-y pinch-zoom; } /* a swipe back from the first photo is not the browser's Back */
+.frame:has(.enlarged) { overflow: hidden; cursor: zoom-out; } /* a finger now moves about the large photo, not to the next one */
+.slide.enlarged { display: block; overflow: auto; overscroll-behavior: contain; }
+.slide.enlarged img { width: 225%; max-height: none; max-width: none; }
 body:has(.viewer[open]) { overflow: hidden; }
 
 /* ---------- the scrapbook ---------- */

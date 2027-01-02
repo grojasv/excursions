@@ -21,7 +21,8 @@ A family opens the app, sees Mallorca in pencil, taps a place and in five second
 3. `walks.js`: add `{ id: '<id>' }` to `LIST`. For a place that is not written yet: `{ id, soon: { name, town, at: [lat, lon] } }`, with no JSON. When it is, delete `soon`.
 4. `sw.js`: add `data/<id>.json` to `SHELL` (not the photos).
 5. `npm run cards` makes its page for chats in `w/<id>/` (again after changing its name, facts, tagline or cover).
-6. `node scripts/validate.mjs` says what is missing. Look at `?done=<id>` at 360×640: if the stamp sits badly on the picture, give the JSON an `at`.
+6. `npm run speech -- ca` (then `es` and `en`) records what Sargui tells at its stops (docs/SPEECH.md). Until then the phone’s voice reads it.
+7. `node scripts/validate.mjs` says what is missing. Look at `?done=<id>` at 360×640: if the stamp sits badly on the picture, give the JSON an `at`.
 
 Every text is `{ es, ca, en }`. No invented facts: each one comes from a page listed in `sources`.
 

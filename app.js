@@ -7,7 +7,7 @@
 //   App.need('file', fallback)                a data/file.json to load before the first render
 //   Object.assign(App.T, { key: { es, ca, en } })  strings
 window.App = (() => {
-  const VERSION = '0.8.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
+  const VERSION = '0.9.0'; // keep in sync with CHANGELOG.md and CACHE in sw.js (scripts/validate.mjs checks)
   // The names below come from app.json (node kit/tools/app-json.mjs checks that they agree, and --write sets them).
   const ID = 'excursions'; // the repo name: intro key, cache name, URL
   const STORE = 'excursions'; // the storage prefix: the repo name too, unless an older app keeps its own
@@ -20,6 +20,11 @@ window.App = (() => {
     mute: { es: 'Sonido', ca: 'So', en: 'Sound' },
     mascotLabel: { es: 'Sargui, la lagartija balear', ca: 'Sargui, la sargantana', en: 'Sargui, the Balearic lizard' },
     hello: { es: '¡Hola! Soy Sargui. ¿Vamos de excursión?', ca: 'Hola! Sóc en Sargui. Anam d’excursió?', en: 'Hi! I am Sargui. Ready for a walk?' },
+    voiceCredit: {
+      es: 'La voz de Sargui está hecha con ordenador: no lee ninguna persona. Es una voz inventada con Qwen3-TTS (Alibaba), y habla con Chatterbox (Resemble AI). El catalán es de F5-CaTTS (Barcelona Supercomputing Center) y parte de una voz pública de OpenSLR 69 (© 2018, 2019 Google, CC BY-SA 4.0), modificada: esas grabaciones se comparten con la misma licencia.',
+      ca: 'La veu d’en Sargui està feta amb ordinador: no hi llegeix cap persona. És una veu inventada amb Qwen3-TTS (Alibaba), i parla amb Chatterbox (Resemble AI). El català és de F5-CaTTS (Barcelona Supercomputing Center) i parteix d’una veu pública d’OpenSLR 69 (© 2018, 2019 Google, CC BY-SA 4.0), modificada: aquestes gravacions es comparteixen amb la mateixa llicència.',
+      en: 'Sargui’s voice is made by a computer: nobody is reading. It is a voice invented with Qwen3-TTS (Alibaba), and it speaks with Chatterbox (Resemble AI). The Catalan comes from F5-CaTTS (Barcelona Supercomputing Center) and is based on a public voice from OpenSLR 69 (© 2018, 2019 Google, CC BY-SA 4.0), modified: those recordings are shared under the same licence.'
+    },
     updated: { es: '¡Nueva versión {v}! Mira las novedades.', ca: 'Versió nova {v}! Mira les novetats.', en: 'New version {v}! Have a look at what’s new.' },
   };
 
@@ -125,6 +130,11 @@ window.App = (() => {
 
   // ---------- shell: footer (version, What's new, More, RV Labs, install), mute, language ----------
   const footer = Kit.footer.mount(foot, { name: NAME, version: VERSION, news: { href: '#/news', unseen: () => news.unseen() } });
+  // The credit of the recorded voice, under the kit's voice picker (speech/LICENSE.md).
+  const sources = { 'F5-CaTTS': 'https://huggingface.co/BSC-LT/F5-CaTTS', 'OpenSLR 69': 'https://www.openslr.org/69/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/' };
+  Kit.more.add({ id: 'voice-credit', order: 21, render(box) {
+    box.innerHTML = `<small>${Object.entries(sources).reduce((text, [name, url]) => text.replace(name, `<a href="${url}" target="_blank" rel="noopener">${name}</a>`), t('voiceCredit'))}</small>`;
+  } });
   // The island has no footer: its share button is up here (style.css hides it on every other page).
   $('shareBtn').innerHTML = '<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.6 10.7l6.8-3.9M8.6 13.3l6.8 3.9"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/></svg>';
   const renderShare = () => $('shareBtn').setAttribute('aria-label', Kit.t('saShare'));
@@ -135,7 +145,9 @@ window.App = (() => {
     b.setAttribute('aria-pressed', m ? 'false' : 'true'); // the button says "Sound": pressed while the sound is on
   }
   L.switcher(document.querySelector('.langs')); // the kit builds the switch: CA · ES · EN, its size and tap areas
-  L.onChange(() => { renderShare(); renderMute(); route(); }); // the footer redraws itself on a language change
+  // Sargui's own lines, recorded, come down once the page has settled; a walk's stories when its page is opened (walks.js).
+  const keepLines = () => setTimeout(() => window.Sound?.keep(Object.values(data.lines || {}).flatMap((x) => x[L.lang] || []), L.lang), 2500);
+  L.onChange(() => { renderShare(); renderMute(); route(); keepLines(); }); // the footer redraws itself on a language change
   window.addEventListener('hashchange', () => { document.querySelector('dialog.kit-sheet')?.close(); route(); }); // Back leaves no sheet open
 
   // ---------- updates: the kit checks on return and reloads once, never while busy (App.busy) ----------

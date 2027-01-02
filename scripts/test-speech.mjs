@@ -71,8 +71,7 @@ test('respell: whole words only, case-sensitive, next to punctuation, with accen
 });
 test('tags: an old config keeps its tag; the sound changes it; a respelling does not, except for the sentences it changes', () => {
   const piper = { provider: 'piper', voice: 'es_ES-davefx-medium', model: undefined, style: undefined, speed: undefined, language: undefined, settings: undefined, speaker: undefined };
-  const recorded = Object.values(JSON.parse(readFileSync(join(ROOT, 'speech/manifest.json'), 'utf8')).clips.es || {})[0];
-  if (recorded) assert.equal(Tool.voiceTag(piper), recorded.match(/-([0-9a-f]{6})\./)[1], 'the tag of the clips this app has');
+  assert.equal(Tool.voiceTag(piper), '4ea44f', 'the tag of the clips this app had until 0.8.0');
   assert.equal(Tool.voiceTag({ provider: 'piper', voice: 'es_ES-sharvard-medium', speed: 0.95, speaker: 0 }), Tool.voiceTag({ provider: 'piper', voice: 'es_ES-sharvard-medium', model: undefined, speed: 0.95, speaker: 0 }));
   const delivery = { shout: { speed: 1.28, varispeed: 1.04 }, calm: { speed: 1.05, varispeed: 0.97 }, compress: { threshold: 0.2, ratio: 3 }, normalize: -1 };
   const kokoro = { provider: 'kokoro', voice: 'em_santa', model: 'kokoro-multi-lang-v1_0', lang: 'es-419', delivery };
